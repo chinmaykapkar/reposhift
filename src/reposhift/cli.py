@@ -1,4 +1,5 @@
 import json
+import subprocess
 from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
@@ -6,6 +7,8 @@ from typing import Annotated
 import typer
 
 from reposhift.analysis import analyze as inventory
+
+from .pipeline import characterize as capture
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -26,3 +29,18 @@ def analyze(
     typer.echo(json.dumps(asdict(result), indent=2))
     if result.issues:
         raise typer.Exit(2)
+
+
+@app.command()
+def characterize(
+    path: Path,
+    image: Annotated[str, typer.Option()],
+    out: Annotated[Path, typer.Option()],
+) -> None:
+    """Freeze repeatable GET observations from a reviewed Docker fixture."""
+    try:
+        count = capture(path, image, out)
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError) as error:
+        typer.echo(f"Blocked: {error}", err=True)
+        raise typer.Exit(2) from error
+    typer.echo(f"Baseline replay passed for {count} case(s) in {out}")

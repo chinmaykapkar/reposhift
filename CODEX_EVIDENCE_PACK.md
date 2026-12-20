@@ -1,6 +1,6 @@
-# RepoShift | Codex evidence pack
+﻿# RepoShift | Codex evidence pack
 
-Submission scope is static Flask migration assessment. The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
+Submission scope covers static Flask migration assessment and isolated characterization of reviewed samples. The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
 
 ## 1. Lifecycle coverage and depth (30%)
 
@@ -21,7 +21,7 @@ Submission scope is static Flask migration assessment. The [development log](EVI
 
 ## 2. Codex capability use and fit (25%)
 
-Codex inspected source and Git state, wrote regression cases, ran local commands, interpreted failures and revised the implementation. AST inspection avoids importing subject code. A test includes a top-level exception to expose accidental execution. The runtime scanner uses deterministic Python. No model call or container run is claimed.
+Codex inspected source and Git state, wrote regression cases, ran local commands, interpreted failures and revised the implementation. AST inspection avoids importing subject code. A test includes a top-level exception to expose accidental execution. The runtime scanner uses deterministic Python. Phase 4 adds Docker checks in private CI. No runtime model calls are made.
 
 [FILL IN: session excerpt showing the change from failing tests to verified behavior]
 
@@ -43,6 +43,14 @@ A fresh local clone of df418ef installed from uv.lock, passed 13 tests and retur
 
 ## 5. Problem and originality (10%)
 
-A route decorator in a source file does not prove the running app imports that file. RepoShift pairs route discovery with dependency reachability so reviewers can see this gap before estimating a migration. The result is an inspectable shortlist of blockers. Actual behavioral equivalence remains unverified until a future characterization and replay stage.
+A route decorator in a source file does not prove the running app imports that file. RepoShift pairs route discovery with dependency reachability so reviewers can see this gap before estimating a migration. The result is an inspectable shortlist of blockers. Comparisons against a migrated FastAPI app remain future work.
 
 [FILL IN: maintainer feedback or a measured example, if available]
+
+## Phase 4 evidence | Docker and characterization
+
+The [runner](src/reposhift/runner.py) isolates one digest-checked fixture at a time. The [harness](src/reposhift/harness.py) compares JSON types, array order, selected headers and status. Two matching observations must pass a fresh replay. A changing UUID exercises rejection. The generated pytest uses the same frozen baseline.
+
+Local verification passed 22 unit tests. The Windows Docker daemon was unavailable, so hosted integration evidence is recorded separately. Recommended High for isolation and oracle design and Medium for CLI wiring.
+
+[FILL IN: Phase 4 session prompt, actual model and effort from session history]

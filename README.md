@@ -1,4 +1,4 @@
-# RepoShift
+﻿# RepoShift
 
 **Find Flask migration blockers before rewriting a single file.**
 
@@ -47,7 +47,7 @@ The example reports one GET route at /hello/<name>. Exit 0 means a static candid
 
 Python AST and graphlib power analysis. Typer exposes the CLI, dataclasses define the report, and pytest and Ruff verify it. The analyzer assumes the selected directory is the import root. It includes nested imports conservatively. It cannot confirm third-party availability, runtime registration, conditional execution or arbitrary re-exports. Unknown external module names can include misspellings.
 
-This submission implements the repository intelligence stage. Characterization tests against running Flask apps, automated FastAPI rewrites, repair loops and verified patches remain future work. The test suite validates the scanner itself.
+Static analysis and Docker characterization of reviewed fixtures are implemented. Automated FastAPI rewrites, repair loops and verified patches remain future work.
 
 ## Static report demo
 
@@ -56,3 +56,17 @@ This submission implements the repository intelligence stage. Characterization t
 Open dist/index.html locally. The builder writes two synthetic JSON reports and a self-contained comparison page. Relative links work under a project subdirectory. The demo never uploads a visitor's repository.
 
 The [Pages workflow](.github/workflows/deploy.yml) verifies pushes to main. Artifact upload and deployment require public visibility. Keep the repository private until the owner approves launch. After approval, enable GitHub Actions under Settings > Pages > Build and deployment > Source. Run the workflow from main and use the deployment URL shown by GitHub.
+
+## Characterize a reviewed Flask fixture
+
+Use a Linux Docker engine with approved image storage. On the restricted Windows workspace, use the private Actions job for image preparation and execution unless Docker storage is also authorized. Never install the Flask requirements into the controller. The following commands are for a Docker-enabled development environment with the local launcher.
+
+    docker build -t reposhift-flask:local sandbox
+    $env:REPOSHIFT_IMAGE = docker image inspect reposhift-flask:local --format '{{.Id}}'
+    .\dev.cmd run --locked pytest -q tests/integration
+    .\dev.cmd run --locked reposhift characterize fixtures/flask_demo --image $env:REPOSHIFT_IMAGE --out runs/demo
+    .\dev.cmd run --locked pytest -q runs/demo/test_characterization.py
+
+Use an unused output directory for each run. The image ID must come from the reviewed Dockerfile build. The Python base is pinned by digest and pip verifies wheel hashes. Execution never pulls an image. The demo GET /hello/Ada must produce the same observations twice and pass a third fresh replay. Inspect baseline.json and report.md under runs/demo. Keep these files private and retain the same local image for replay.
+
+The flask_flaky fixture changes a UUID on each request and must be blocked with exit 2. Only these two reviewed app.py files are eligible. An unavailable engine, drift, failed request or incomplete baseline cannot pass. A matching sample does not establish equivalence across all inputs.

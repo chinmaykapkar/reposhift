@@ -71,3 +71,11 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Added a second fixture and Pages workflow. Both upload and deployment require public main. Local private work remains unpublished.
 - .\dev.cmd run --locked python tools/build_demo.py emitted index.html and two JSON files. Ruff I001 on the new fixture was fixed via ruff check --fix. Formatting, lint, pytest and CLI checks passed on rerun. The new test verifies relative links, escaped HTML and both status values.
 - GitHub-hosted execution remains unverified until authentication and push. The static site cannot run Python analysis for visitors.
+
+## 007 - Test / Implement / Debug - Docker characterization
+
+- Recommended High for isolation, output bounds and baseline integrity. Medium for CLI and workflow wiring. Actual effort unknown.
+- docker version found no local daemon. Initial pytest -q tests/unit/test_baseline.py failed collection before runner existed. Used uv pip compile with Linux target and hashes for image-only dependencies.
+- Implemented reviewed fixture hashes, locked image build, disposable non-root runs, stable case IDs, two observations, canonical digest and fresh replay plus generated pytest. Only the single source file is mounted.
+- Local pytest -q produced 22 passes and one Docker skip. The CLI returned blocked for the missing daemon. Ruff flagged import order, dictionary construction, subprocess check and exec. Fixed the first three and documented a narrow exception for executing the verified source buffer in the isolated worker.
+- .\dev.cmd run --locked pytest -q tests/unit passed 22. Ruff lint passed across src tests fixtures tools sandbox. Private CI must verify stable replay and reject the flaky fixture. No raw reports uploaded.
