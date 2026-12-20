@@ -1,14 +1,26 @@
-# RepoShift
+﻿# RepoShift
 
 ### Upgrade a Flask API without losing the behavior your users depend on.
 
-[See the repair run](https://github.com/chinmaykapkar/reposhift/actions/runs/50661624576) &nbsp; &middot; &nbsp; [Try it locally](#try-it-locally) &nbsp; &middot; &nbsp; [Build a rule](#fork-it-and-teach-it-one-more-rule) &nbsp; &middot; &nbsp; [Codex evidence](CODEX_EVIDENCE_PACK.md)
+[See the repair run](https://github.com/chinmaykapkar/reposhift/actions/runs/50661624576) &nbsp; &middot; &nbsp; [Watch the walkthrough](#watch-the-checkout-recover) &nbsp; &middot; &nbsp; [Build a rule](#fork-it-and-teach-it-one-more-rule) &nbsp; &middot; &nbsp; [Codex evidence](CODEX_EVIDENCE_PACK.md)
 
 Your team wants to move an old checkout service to FastAPI. The developer who wrote it has left. The only test checks whether the server returns **200 OK**.
 
 Would you ship the upgrade?
 
 ![Two notebooks cost $29 after discount and shipping. A FastAPI rewrite hides the total in a list. RepoShift restores the object the checkout expects.](docs/checkout.svg)
+
+## Watch the checkout recover
+
+Build a single offline HTML file with **no Docker or API key required** for the walkthrough.
+
+    uv run --locked python tools/build_dashboard.py
+
+Open **build/dashboard.html** in a browser and press **Play walkthrough**. Pause on step 4. The customer loses the total even though the server returns 200. Select shipping to see the unaffected request. Choose **Show repair**, then **Verify patch** and **View patch** to inspect the exact change.
+
+![RepoShift dashboard showing the missing checkout total while shipping still passes](docs/dashboard.png)
+
+The walkthrough illustrates a reviewed run. It does not execute a repository in your browser. After the [Docker demo](#run-the-docker-demo), choose **Open report** and select runs/checkout/report.json. The dashboard compares the completed checkout trace and code hashes with the example. Other scenarios and incomplete reports are rejected. This consistency check does not authenticate the report. File contents stay in your browser.
 
 ## The bug your smoke test misses
 
@@ -74,7 +86,7 @@ uv run --locked pytest -q tests/unit
 
 Look for two GET routes and a `candidate` result. Try `fixtures/flask_blocked` next to see why a mixed GET/POST route needs review. Analysis reads Python source without importing the application.
 
-**Want a visual introduction?** Run `uv run --locked python tools/build_demo.py` and open `dist/index.html`. The offline greeting example lets you simulate a renamed field. The checkout demonstration below uses real containers.
+**Prefer a smaller example?** Run `uv run --locked python tools/build_demo.py` and open `dist/index.html`. The offline greeting example lets you simulate a renamed field. The checkout demonstration below uses real containers.
 
 ## Run the Docker demo
 

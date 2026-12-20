@@ -94,3 +94,9 @@ Protect the local end-to-end path first. Track route coverage separately from ca
 ## Submission automation
 
 Use .\dev.cmd run --locked python tools/build_demo.py to generate dist/index.html locally. Include tools alongside src tests fixtures in both Ruff checks. Keep the two synthetic fixture reports as the only Pages data. Never stage dist or a local checkout report. The Pages workflow tests main and skips upload and deployment unless the repository is public. Manual publication requires separate owner approval.
+
+## Phase 7 dashboard
+
+Build the local walkthrough with .\dev.cmd run --locked python tools/build_dashboard.py and open build/dashboard.html. Source files live in tools/dashboard/. Keep build/ ignored and separate from dist/. The dashboard reads only a user-selected checkout report in browser memory. Never embed run data or credentials in the build. Treat report files as untrusted. Preserve the no-network policy and the distinction between illustration and actual execution.
+
+The private workflow uses Playwright in an isolated uv environment to check the dashboard with runs/checkout/report.json. For local checks keep PLAYWRIGHT_BROWSERS_PATH, TEMP, TMP and the disposable profile under .local and run .\dev.cmd run --locked --with playwright==1.55.0 python tools/check_dashboard.py after installing the Chromium headless shell there. The optional report path enables patch byte comparison. Capture README screenshots only from the synthetic walkthrough before report import.

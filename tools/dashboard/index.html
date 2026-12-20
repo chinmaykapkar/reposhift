@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RepoShift | Checkout migration</title>
+<style><!--style.css--></style></head>
+<body>
+<aside>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#beef82"/><path d="M7 14h21l-6-6m7 14H8l6 6" stroke="#152e29" stroke-width="3" stroke-linejoin="round"/></svg>RepoShift</div>
+<div class="sideLabel">Migration steps</div>
+<nav aria-label="Migration steps" id="steps"></nav>
+<div class="safe"><svg width="20" height="22" fill="none" viewBox="0 0 20 22" aria-hidden="true"><path d="M10 2 2 5v6q1 6 8 9 7-3 8-9V5Z M6 10l3 3 5-6" stroke="currentColor" stroke-width="1.7"/></svg>
+<div><b>Offline walkthrough</b><small>Files stay on your device</small></div></div>
+</aside>
+<main>
+<header><div class="crumb">Projects &nbsp; / &nbsp; <b>flask_checkout</b></div>
+<div class="actions"><button id="open" class="outline"><span aria-hidden="true">&#8593;</span> Open report</button>
+<input type="file" hidden id="file" accept=".json,application/json">
+<button id="play" class="primary">&#9654; Play walkthrough</button></div></header>
+<div class="wrap">
+<div id="notice" role="status" hidden></div>
+<div class="title"><div><div id="mode" class="eyebrow">Guided example</div><h1>Checkout migration</h1></div>
+<div class="frameworks"><b>Flask</b> <span>&rarr;</span> <b>FastAPI</b></div></div>
+<div class="stage">
+<div class="scene">
+<div class="sceneLabel" id="sceneLabel">Customer view</div>
+<div class="receipt">
+<div class="shop"><svg width="28" height="29" viewBox="0 0 28 29" aria-hidden="true"><path d="M5 8h18l2 18H3Z M10 12V7a4 4 0 0 1 8 0v5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg> Paper &amp; Co.</div>
+<div class="slip">ORDER #007</div>
+<div class="line"><span>2 &times; Notebook</span><b>$30.00</b></div>
+<div class="line"><span>Discount</span><b>&minus;$5.00</b></div>
+<div class="line"><span>Shipping</span><b>$4.00</b></div>
+<div class="line total"><b>Total</b><b id="price">$29.00</b></div>
+<div class="barcode"></div>
+</div>
+<div id="stamp"></div>
+</div>
+<div class="story" aria-live="polite">
+<div class="topline"><span id="counter"></span><span id="badge"></span></div>
+<h2 id="headline"></h2><p id="copy"></p>
+<pre id="snippet"></pre>
+<div class="controls"><button id="prev" aria-label="Previous step">&larr;</button><button class="primary" id="next"></button><button id="diff" class="text">View patch</button></div>
+</div>
+</div>
+<div class="lower"><h2>Request checks</h2><small>Select a request to compare replies</small></div>
+<div class="checks"><div class="matrix" id="matrix"></div>
+<div class="compare"><div class="topline"><b id="route"></b><span>200 OK</span></div>
+<div class="payload"><div><small>Original Flask</small><code id="original"></code></div><div><small id="targetLabel"></small><code id="target"></code></div></div>
+<p id="note"></p></div></div>
+<footer>Replays the reviewed two-route checkout example. No server runs in this page. <button class="text" id="help">How to run it</button></footer>
+</div></main>
+<dialog id="modal"><div class="topline"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">&times;</button></div><pre id="content"></pre><a class="primary" id="download" download="migration.patch">Download patch &darr;</a></dialog>
+<script id="sample" type="application/json"><!--sample--></script>
+<script><!--app.js--></script></body></html>

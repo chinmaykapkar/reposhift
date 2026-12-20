@@ -79,3 +79,11 @@ The phone reads hello from the response. A rename to name would leave HTTP statu
 | Originality | Checkout and shipping both return HTTP 200. Only checkout loses the named total because a Flask status tuple becomes a JSON list. The engine verifies the inner object and status before editing how the response is returned. |
 
 The first FastAPI run matched 1 of 2 cases. A single rule moved the status to the decorator. The second run and the fresh Git patch each matched 2 of 2 cases. Changing a price is outside this rule. The test does not claim that all checkout inputs or applications are covered.
+
+## Phase 7 | A walkthrough for judges
+
+[Start with the dashboard](README.md#watch-the-checkout-recover). The receipt makes the failure visible without reading a traceback. Step 4 puts the missing total next to the unchanged shipping request. Steps 5 and 6 show the single repair and clean patch replay. The offline guide is separate from Docker execution.
+
+Codex implemented the offline build, wrote the [patch test](tests/unit/test_dashboard.py), then used [browser checks](tools/check_dashboard.py) to reproduce and fix field-order sensitivity. Five viewport widths passed locally. The [private workflow](.github/workflows/deploy.yml) also checks the real report and downloaded patch against the container run. The only screenshot in this section's walkthrough is synthetic. Raw run outputs stay private.
+
+Recommended Medium for interface design and High for report consistency and isolation. [FILL IN: Phase 7 session prompt, model and actual reasoning effort]

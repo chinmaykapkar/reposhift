@@ -50,6 +50,11 @@ jobs:
           uv run --locked reposhift migrate fixtures/flask_checkout --goal flask-to-fastapi --out runs/checkout
           uv run --locked pytest -q runs/checkout/tests
           git diff --exit-code -- fixtures
+      - name: Check offline dashboard against the real checkout run
+        run: |
+          uv run --locked python tools/build_dashboard.py
+          uv run --locked --with playwright==1.55.0 python -m playwright install chromium --only-shell
+          uv run --locked --with playwright==1.55.0 python tools/check_dashboard.py runs/checkout/report.json
       - run: uv run --locked python tools/build_demo.py
       - uses: actions/upload-pages-artifact@v4
         if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'

@@ -111,3 +111,11 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - gh run view 50661624576 --log confirmed 38 unit passes, one unstable integration pass, two end-to-end passes and three generated pytest passes. The private Docker run matched 1/2, applied one repair for GET /checkout/7, then matched 2/2 staged and 2/2 patched. The exported checkout test passed. Deployment and artifact upload were skipped.
 - Added a receipt graphic and pitch-led README with links to the fixture, rule and executable tests. The graphic abbreviates the JSON and shows a hypothetical client display. The API response shape was verified in containers. No mobile UI was tested.
 - Recommended Medium for the product explanation and Low for recording CI metadata. Actual settings unavailable. Local pytest -q passed 38 with three Docker skips. Hosted Docker results are authoritative for those checks.
+
+## 013 - Build / Test / Debug - Offline judge dashboard
+
+- Recommended Medium for the receipt, navigation and responsive layout. High for separating run inputs from Pages and matching untrusted reports. Actual model and effort unavailable.
+- Initial pytest -q tests/unit/test_dashboard.py failed because the builder was missing. Implemented a self-contained guided checkout example with code-generated patch, endpoint comparison, local report matching and download. The patch test applies the exported text to a fresh copy.
+- Browser regression reproduced "Equivalent JSON key order rejected". Replaced serialized text comparison with structural comparison. Reordered keys now match. A changed shipping amount fails.
+- .\dev.cmd run --locked python tools/build_dashboard.py and .\dev.cmd run --locked --with playwright==1.55.0 python tools/check_dashboard.py passed in offline Chromium. Tested six stages at widths 320, 390, 768, 1024 and 1440, playback controls, request selection, patch download and malformed report rejection. Reviewed desktop and mobile captures.
+- .\dev.cmd run --locked pytest -q passed 39 tests with three local Docker skips. Ruff passed. The private workflow additionally supplies the fresh checkout report and compares the download to the migration patch. No browser screenshot or run report is uploaded by CI.
