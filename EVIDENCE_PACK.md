@@ -158,3 +158,8 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Recommended High for defining comparison populations, controls and isolation. Medium for adapters. Actual session model and effort unavailable.
 - Selected public HTTPBin 0.10.3 and 0.10.4 and Datasette 0.65.6 and 0.65.7. Inspected wheel metadata and source as ZIP data without importing on the host. SHA-256 hashes matched the package registry. The legacy Flask extension imports Markup, so both release sets use compatible Flask 2.2.5 and Werkzeug 2.3.8.
 - uv pip compile resolved shared Linux binary dependencies with hashes. Ruff lint and format passed for validation/. Registered the expected metadata change, UUID block and unchanged controls in validation/README.md before the first CI run. No upstream source edits, live services, raw response publication or external adopter claims.
+
+## 020 - Debug - Release trial collection
+
+- gh run view 50666937626 --log-failed showed HTTPBin 0.10.3 collection blocked by ModuleNotFoundError before any comparison. The original filter removed the missing module name. Record no rates for this attempt. The ordinary build passed.
+- Recommended High for dependency diagnosis, actual effort unknown. Added a restricted missing-module diagnostic and run Datasette independently even on earlier failure. No response values printed. Validation must still fail if either study fails.

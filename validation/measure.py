@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import sqlite3
 import statistics
 import subprocess
@@ -53,6 +54,13 @@ def probe(
     elapsed = time.perf_counter() - start
     if run.returncode:
         for line in (run.stdout + run.stderr).splitlines():
+            missing = re.search(r"No module named '([a-zA-Z0-9_.]+)'", line)
+            if missing:
+                print("Missing module", missing[1], flush=True)
+            if line.startswith("E   ") and "Error:" in line:
+                print("Failure type", line.split(":")[0], flush=True)
+            if line.startswith(("/opt/", "/usr/local/lib/")):
+                print(line.split(":")[0][:140], flush=True)
             if line.startswith(
                 ("ERROR ", "FAILED ", "E   ", "ImportError", "ModuleNotFoundError")
             ):
@@ -175,6 +183,8 @@ if __name__ == "__main__":
         "CREATE TABLE products(id INTEGER PRIMARY KEY, category TEXT, price INTEGER); INSERT INTO products VALUES (1,'book',15),(2,'pen',4),(3,'book',8);"
     )
     db.close()
-    evaluate("httpbin", "0.10.3", "0.10.4")
-    unstable()
-    evaluate("datasette", "0.65.6", "0.65.7")
+    try:
+        evaluate("httpbin", "0.10.3", "0.10.4")
+        unstable()
+    finally:
+        evaluate("datasette", "0.65.6", "0.65.7")
