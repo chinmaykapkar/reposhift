@@ -74,6 +74,17 @@ jobs:
           uv run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/migration
           uv run --locked pytest -q runs/migration/tests
           git diff --exit-code -- fixtures
+      - name: Benchmark Docker Awesome Compose migration
+        timeout-minutes: 3
+        run: |
+          set -o pipefail
+          uv run --locked reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose
+          uv run --locked pytest -q runs/compose/tests
+          git diff --exit-code -- fixtures
+          jq -e '.status == "passed" and .cases == 1 and .skipped_routes == 0 and .repairs == [] and [.history[].passed] == [1,1]' runs/compose/report.json
+          git diff --no-index --numstat fixtures/awesome_compose/app.py runs/compose/patched/app.py || test "$?" = 1
+          trap 'docker rm -f compose-test >/dev/null 2>&1 || true' EXIT
+          timeout 30 docker run --name compose-test --rm --pull=never --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --user=65534:65534 --cpus=1 --memory=128m --pids-limit=32 --tmpfs=/tmp:rw,noexec,nosuid,nodev,size=8m --log-driver=none -v "$PWD/runs/compose/patched/app.py:/subject.py:ro" -v "$PWD/validation/startup.py:/startup.py:ro" --entrypoint python "$REPOSHIFT_TARGET_IMAGE" -IB /startup.py | head -c 65536
       - name: Detect checkout regression, repair and replay
         run: |
           uv run --locked reposhift migrate fixtures/flask_checkout --goal flask-to-fastapi --out runs/checkout

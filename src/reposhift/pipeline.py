@@ -8,6 +8,7 @@ from .runner import observe
 
 ROOT = Path(__file__).resolve().parents[2]
 REVIEWED = {
+    "awesome_compose": "9f1f837182dcaae5eaeaa143f50d279368c02840d1a0d32fc312b3ae52836076",
     "flask_checkout": "a45e8bd2039823b8f2998840c5790261956b59a3ac4fd814d6f0760a6b5c8661",
     "flask_demo": "3698c89db792646c9a553f8156100a1309fba769d57d25ea5cf5e44e10fd8662",
     "flask_flaky": "9cfed924ee963c88dd9a4c4bd55bb96e865fd76170099a3120dcad1308813157",

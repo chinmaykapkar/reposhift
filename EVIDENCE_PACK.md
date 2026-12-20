@@ -175,3 +175,9 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Repeatability false alerts were 0/36 over three repeats of 12 cases. One of 12 predeclared compatible upgrade cases incurred unnecessary review. Do not combine these denominators. The earlier failed runs and partial measurements are excluded.
 - Plain and checked median suite times were 469/506 ms for HTTPBin and 900/895 ms for Datasette. Plain probes had 22 and 23 nonblank lines. Each needed one parameter and one call. See docs/release-validation.md for raw timings, setup work and limits. No outside user adoption claim.
 - Local Ruff checked 45 files. pytest -q passed 68 with 3 Docker skips. Private CI ran external packages. Recommended High for classifying false positives and Medium for documenting the findings. Actual effort settings unknown.
+
+## 023 | Phase 11 | Understand and test
+High recommended for attribution, source review and benchmark design. Selected docker/awesome-compose at 2fee7d3 using the entire Flask app.py. Count manual input edits, engine extensions, dependency changes, automated repairs and post-generation edits separately. Require every declared GET, patch replay and generated tests. No external user participation assumed.
+
+## 024 | Phase 11 | Implement and debug
+High recommended for startup semantics. The analyze command found one candidate. pytest -q tests/unit/test_migration.py -k compose reproduced a rejected main guard. Added guarded Uvicorn startup and HTML response handling, changed the observer to load as a module and pinned Uvicorn via dev.cmd pip compile. dev.cmd run --locked pytest -q gave 72 passed and 3 Docker skips. Ruff check passed. Format check flagged a mixed newline in validation/measure.py. Ruff format normalized it and all 46 checked files passed. Excluded only the byte-preserved upstream module from Ruff.

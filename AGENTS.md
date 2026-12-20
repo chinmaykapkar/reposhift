@@ -121,3 +121,7 @@ Use .\dev.cmd run --locked reposhift init --dry-run and .\dev.cmd run --locked p
 ## Independent release validation
 
 validation/ holds test probes and pinned requirements for HTTPBin and Datasette. Treat source as untrusted. Use the minimal CI Docker context, immutable image ID and offline container limits in .github/workflows/deploy.yml. Do not run probes on the host. Test only reviewed endpoints over synthetic data. Keep capture files on tmpfs. Log aggregate counts, timings and case paths only. Report blocked runs independently of mismatches. Maintain the classification criteria in validation/README.md before interpreting any new version pair.
+
+## Phase 11 migration benchmark
+
+The migration and replay commands above are implemented. The reviewed Docker Awesome Compose Flask app is the sole additional third-party fixture. Preserve upstream bytes, including tabs. Never blanket-approve a checkout. Review new hashes explicitly. Keep startup testing in the offline target container. Run Ruff on validation too. Follow the benchmark step in .github/workflows/deploy.yml for reproduction. Keep the two Pages examples synthetic.

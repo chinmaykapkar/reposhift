@@ -12,7 +12,7 @@ def main() -> None:
     source = Path("/subject.py").read_text(encoding="utf-8")
     if hashlib.sha256(source.encode()).hexdigest() != sys.argv[1]:
         raise ValueError("Source changed")
-    scope = {"__name__": "__main__", "__file__": "/subject.py"}
+    scope = {"__name__": "subject", "__file__": "/subject.py"}
     exec(compile(source, "/subject.py", "exec"), scope)  # noqa: S102 - execute only the digest-checked buffer inside Docker
     fastapi = os.getenv("REPOSHIFT_TARGET") == "fastapi"
     if fastapi:

@@ -73,3 +73,20 @@ def test_target_drift(monkeypatch, tmp_path: Path):
     fields = json.loads((tmp_path / "report.json").read_text())["history"][0]["fields"]
     assert {field["path"] for field in fields} == {"/body/hello", "/body/name"}
     assert not (tmp_path / "patched").exists()
+
+
+UPSTREAM = Path("fixtures/awesome_compose/app.py").read_text()
+
+
+def test_compose_migration():
+    result = rewrite(UPSTREAM)
+    assert "response_class=HTMLResponse" in result
+    assert "uvicorn.run(app, host=" in result
+    assert "port=8000" in result
+    assert "app.run(" not in result
+
+
+@pytest.mark.parametrize("change", ["debug=True", "port=get_port()", "**options"])
+def test_reject_unknown_launch(change):
+    with pytest.raises(ValueError):
+        rewrite(UPSTREAM.replace("port=8000", change))
