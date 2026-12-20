@@ -16,3 +16,9 @@ This test uses released HTTPBin and Datasette wheels in an offline, disposable c
 - Hold shared dependencies fixed, including Flask 2.2.5 and Werkzeug 2.3.8 for the legacy extension. The images use pinned SHA-256 hashes and install both release pairs in distinct import directories. The probes use fixed synthetic inputs, no network, no host mounts, no credentials, no uploaded reports. The same runtime environment is reused across subprocesses.
 
 See reference.txt, candidate.txt and requirements.txt for exact wheel and dependency pins. The CI job provides the reproduction commands. Run only on an authorized Docker engine.
+
+## Compatibility note
+
+Both HTTPBin versions use the same Flasgger 0.9.7.1. Its older 0.9.5 wheel imported imp, blocking collection on Python 3.12. Build the pinned source release as an unprivileged user offline. To regenerate the shared dependency file, use the command below. The excluded application wheels are pinned in reference.txt and candidate.txt. The excluded Flasgger distribution is pinned in Dockerfile.
+
+    uv pip compile validation/requirements.in --no-emit-package httpbin --no-emit-package datasette --no-emit-package flasgger --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --only-binary :all: --generate-hashes --no-header -o validation/requirements.txt

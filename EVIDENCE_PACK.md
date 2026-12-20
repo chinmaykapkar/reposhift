@@ -163,3 +163,8 @@ Append entries in execution order. Keep failures visible and link fixes to their
 
 - gh run view 50666937626 --log-failed showed HTTPBin 0.10.3 collection blocked by ModuleNotFoundError before any comparison. The original filter removed the missing module name. Record no rates for this attempt. The ordinary build passed.
 - Recommended High for dependency diagnosis, actual effort unknown. Added a restricted missing-module diagnostic and run Datasette independently even on earlier failure. No response values printed. Validation must still fail if either study fails.
+
+## 021 - Debug - Python 3.12 compatibility
+
+- gh run view 50667677418 --log identified the missing imp import inside Flasgger 0.9.5. HTTPBin remained blocked. Datasette completed with 18/18 unchanged controls and only its expected version field change. Keep that partial run separate from the final trial.
+- Recommended High for dependency compatibility, actual settings unavailable. Inspected Flasgger 0.9.7.1 source metadata, pinned its archive hash and added a non-root offline wheel build. Kept both application versions and all comparison criteria fixed.
