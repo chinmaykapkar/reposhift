@@ -49,3 +49,11 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - .\dev.cmd run --locked reposhift analyze fixtures/flask_demo exited 0 with one entry, one route /hello/<name> at line 6 and no issues.
 - Limits. Static declarations only. No Docker, model calls or migration tests executed. Next milestone covers dependency resolution and isolated execution.
 - Debug. Final pytest rerun passed 5 tests in 0.26s and Ruff confirmed 6 formatted files. Git flagged mixed CRLF endings in the staged diff. Added repository line-ending rules and normalized the index.
+
+## 004 - Test / Implement / Debug - Repository intelligence
+
+- Recommended High for import semantics, cycle membership and route visibility. Medium for the typed JSON summary. Actual session settings unverified.
+- .\dev.cmd run --locked pytest -q --tb=no initially produced 6 new failures and 5 passes. Added AST import resolution, dependency-first ordering, cyclic groups, alias-aware discovery, skip reasons and readiness.
+- First rerun passed 11 tests. Ruff reported two I001 errors, corrected with ruff check src tests fixtures --fix.
+- Regression. A detached views module returned candidate. pytest -q --tb=short reproduced 1 failure and 12 passes. Traverse dependencies from entry files and block unreachable route declarations.
+- Verification via .\dev.cmd run --locked with pytest -q, ruff check src tests fixtures, ruff format --check src tests fixtures and reposhift analyze fixtures/flask_demo passed. 13 tests. Static candidate only. No application runtime involved.
