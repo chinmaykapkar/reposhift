@@ -54,3 +54,5 @@ The [runner](src/reposhift/runner.py) isolates one digest-checked fixture at a t
 Local verification passed 22 unit tests. The Windows Docker daemon was unavailable, so hosted integration evidence is recorded separately. Recommended High for isolation and oracle design and Medium for CLI wiring.
 
 [FILL IN: Phase 4 session prompt, actual model and effort from session history]
+
+[Verified Docker run at afd11cf](https://github.com/chinmaykapkar/reposhift/actions/runs/50659973155) passed 22 unit tests, one unstable-response integration test and one generated replay test. The stable case was GET /hello/Ada. The first two responses agreed, the frozen baseline passed a third observation and the generated pytest exercised a fourth fresh container. This verifies characterization of the reviewed Flask fixture only.

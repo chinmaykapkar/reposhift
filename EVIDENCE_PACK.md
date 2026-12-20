@@ -79,3 +79,9 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Implemented reviewed fixture hashes, locked image build, disposable non-root runs, stable case IDs, two observations, canonical digest and fresh replay plus generated pytest. Only the single source file is mounted.
 - Local pytest -q produced 22 passes and one Docker skip. The CLI returned blocked for the missing daemon. Ruff flagged import order, dictionary construction, subprocess check and exec. Fixed the first three and documented a narrow exception for executing the verified source buffer in the isolated worker.
 - .\dev.cmd run --locked pytest -q tests/unit passed 22. Ruff lint passed across src tests fixtures tools sandbox. Private CI must verify stable replay and reject the flaky fixture. No raw reports uploaded.
+
+## 008 - Verify - Private Docker run
+
+- [Actions 50659973155](https://github.com/chinmaykapkar/reposhift/actions/runs/50659973155) completed successfully at afd11cf. Verified with gh run view 50659973155 --log.
+- uv run --locked pytest -q tests/unit passed 22. Docker build succeeded. uv run --locked pytest -q tests/integration passed the changing UUID rejection test. The characterize command froze and replayed one GET case. uv run --locked pytest -q runs/demo/test_characterization.py passed one generated test.
+- Recommended Low for checking logs and recording results. Actual effort unavailable. This covers only the reviewed Flask examples. No FastAPI equivalence claim.
