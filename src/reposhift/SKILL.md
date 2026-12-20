@@ -30,4 +30,4 @@ On the candidate, run the same tests using `python -m pytest -p reposhift.pytest
 
 Report the command, case count, changed paths, missing cases, uncertainties and next safe action. Avoid raw response values. Diagnose whether the behavior change is intended before modifying business logic. If a fix is authorized, add a regression test and rerun against the unchanged baseline. Never remove cases, weaken checks or refresh expectations to turn a failure green.
 
-The Docker migration demo runs only on digest-approved synthetic examples in the RepoShift source checkout. Its report format is separate from portable captures. Do not claim arbitrary automatic migration support. Do not stage captures, publish results or push without authorization.
+The Docker migration demo runs only on digest-approved examples (synthetic fixtures and the reviewed Docker Awesome Compose Flask module) in the RepoShift source checkout. Its report format is separate from portable captures. Do not claim arbitrary automatic migration support. Do not stage captures, publish results or push without authorization.

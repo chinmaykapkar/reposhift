@@ -121,3 +121,9 @@ Six seeded changes and one reordered-key control produced 1/6 detections for sta
 - Fit and craft. The installed pytest adapter worked with synchronous HTTPBin and asynchronous Datasette clients. Each authored parameterized probe needed a fixture argument and one recording call. The setup still required writing 22 and 23 nonblank lines of plain probe code and resolving legacy dependencies.
 - Evidence. All 36 unchanged case comparisons matched. HTTPBin matched all six upgrade cases. The only alert among 12 compatible upgrade cases was the Datasette version field. The client tolerates that change, making it one unnecessary review. Two deliberately modified captures were detected. HTTPBin UUID instability blocked baseline approval.
 - Limits. This is third-party software tested by us, not independent endorsement, migration coverage or production defect-rate evidence. Recommended High for trial design and classification. [FILL IN: Phase 10 session model and actual effort if available]
+
+## Phase 11 | Complete open-source application module
+
+[Benchmark and trial](docs/compose-benchmark.md) ? [Private Actions run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668959924)
+
+Recommended High for AST and runtime behavior, Medium for test automation, Low for logging. Actual model and effort [FILL IN: session settings]. Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.

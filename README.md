@@ -81,6 +81,8 @@ Each parameterized test needed one fixture argument and one recording call. Writ
 
 [Read the measurements, controls and limitations](docs/release-validation.md) | [Inspect the hosted run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668000569)
 
+**Can it migrate someone else's code?** We tried [Docker's nine-line Flask app](fixtures/awesome_compose). The first rewrite failed at startup code. After two engine changes, RepoShift preserved the HTML greeting and started the patched FastAPI server on port 8000. [See the intervention counts and try the independent developer trial](docs/compose-benchmark.md).
+
 ## When should an upgrade fix itself?
 
 **A changed price needs human judgment. A misplaced status code can be mechanically repaired.** Here is a second, real Docker example with the same $29 cart. During a Flask-to-FastAPI migration the quote is correct but the client loses access to it.
@@ -218,7 +220,7 @@ $env:REPOSHIFT_TARGET_IMAGE = docker image inspect reposhift-fastapi:local --for
 ## Where it stops
 
 - **Static inspection** maps local imports, cycles and Flask routes. Dynamic registration, database access, sessions and blueprints need review.
-- **Application execution** is restricted to reviewed single-file fixtures. Greeting and checkout migrate. An unstable UUID example stops before rewriting. Arbitrary production apps are outside the current demo.
+- **Application execution** is restricted to reviewed single-file fixtures. Greeting, checkout and the pinned Docker Awesome Compose Flask app migrate. An unstable UUID example stops before rewriting. Arbitrary production apps are outside the current demo.
 - **Repair** is deterministic and handles one observed response pattern. Unknown changes, a repeated failure, lack of progress or three repairs stop the loop. A matching sample cannot prove every input works.
 - **Migration exit codes** are `0` for verified patch replay, `1` for unresolved drift and `2` for an incomplete or blocked run. Keep raw run files private.
 

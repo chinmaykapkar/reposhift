@@ -181,3 +181,9 @@ High recommended for attribution, source review and benchmark design. Selected d
 
 ## 024 | Phase 11 | Implement and debug
 High recommended for startup semantics. The analyze command found one candidate. pytest -q tests/unit/test_migration.py -k compose reproduced a rejected main guard. Added guarded Uvicorn startup and HTML response handling, changed the observer to load as a module and pinned Uvicorn via dev.cmd pip compile. dev.cmd run --locked pytest -q gave 72 passed and 3 Docker skips. Ruff check passed. Format check flagged a mixed newline in validation/measure.py. Ruff format normalized it and all 46 checked files passed. Excluded only the byte-preserved upstream module from Ruff.
+
+## 025 | Phase 11 | Verify and automate
+
+[Benchmark and trial](docs/compose-benchmark.md) ? [Private Actions run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668959924)
+
+Recommended High for AST and runtime behavior, Medium for test automation, Low for logging. Actual model and effort [FILL IN: session settings]. Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.
