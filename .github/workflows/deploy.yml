@@ -45,6 +45,11 @@ jobs:
           uv run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/migration
           uv run --locked pytest -q runs/migration/tests
           git diff --exit-code -- fixtures
+      - name: Detect checkout regression, repair and replay
+        run: |
+          uv run --locked reposhift migrate fixtures/flask_checkout --goal flask-to-fastapi --out runs/checkout
+          uv run --locked pytest -q runs/checkout/tests
+          git diff --exit-code -- fixtures
       - run: uv run --locked python tools/build_demo.py
       - uses: actions/upload-pages-artifact@v4
         if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'

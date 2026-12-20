@@ -63,6 +63,16 @@ def migrate(
     except (ValueError, OSError, subprocess.SubprocessError, KeyError) as error:
         typer.echo(f"Blocked: {error}", err=True)
         raise typer.Exit(2) from error
+    report_path = out / "report.json"
+    if report_path.exists():
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        for i, run in enumerate(report["history"]):
+            typer.echo(
+                f"Run {i + 1} ({run['stage']}): {run['passed']}/{report['cases']} matched"
+            )
+            if i < len(report["repairs"]):
+                repair = report["repairs"][i]
+                typer.echo(f"Repair {repair['case']}: {repair['rule']}")
     if code:
         typer.echo(f"Response changed. Inspect {out}/report.json")
         raise typer.Exit(code)

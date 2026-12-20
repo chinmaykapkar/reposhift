@@ -9,6 +9,7 @@ from pathlib import Path
 from .harness import canonical, validate, verify
 from .migration import rewrite
 from .pipeline import characterize, reviewed
+from .repair import StopPolicy, repair
 from .runner import observe
 from .workspace import apply_patch, make_patch, snapshot
 
@@ -61,6 +62,22 @@ def save(out: Path, report: dict) -> None:
         "",
     ]
     lines.extend(f"- {stage}: {state}" for stage, state in report["checks"].items())
+    for i, run in enumerate(report["history"], 1):
+        lines.append(
+            f"- Run {i} ({run['stage']}): {run['passed']}/{report['cases']} matched"
+        )
+        for expected, actual in run["differences"]:
+            lines.append(
+                f"  - {expected['id']}: expected {canonical(expected)}, received {canonical(actual)}"
+            )
+    for change in report["repairs"]:
+        lines.append(f"- Repair for {change['case']}: {change['rule']}")
+    if "stop" in report:
+        lines.append("- Stopped: " + report["stop"])
+    if report["status"] != "passed":
+        lines.append("Incomplete run. No verified regression suite.")
+        (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return
     lines.extend(
         [
             "",
@@ -89,6 +106,8 @@ def migrate(folder: Path, legacy: str, target: str, out: Path) -> int:
         "changed_files": ["app.py"],
         "checks": {"Flask replay": "passed"},
         "attempts": 0,
+        "repairs": [],
+        "history": [],
         "skipped_routes": 0,
         "command": f"uv run --locked pytest -q {out.as_posix()}/tests",
     }
@@ -98,30 +117,77 @@ def migrate(folder: Path, legacy: str, target: str, out: Path) -> int:
         if original != frozen["source"] or checksum(before) != original:
             raise ValueError("source changed")
         after = rewrite(before)
-        report["target_sha256"] = checksum(after)
-        staged = snapshot(out / "staged", after)
-        patch = out / "migration.patch"
-        make_patch(before, after, patch)
-        for stage in ("staged", "patched"):
+        policy = StopPolicy()
+        stage = "staged"
+        while True:
             report["checks"][stage] = "incomplete"
-            path = (
-                staged
-                if stage == "staged"
-                else apply_patch(source, patch, out / "patched")
-            )
+            report["target_sha256"] = checksum(after)
+            if stage == "staged":
+                folder_name = (
+                    "staged"
+                    if not report["repairs"]
+                    else f"repair-{len(report['repairs'])}"
+                )
+                path = snapshot(out / folder_name, after)
+            else:
+                patch = out / "migration.patch"
+                make_patch(before, after, patch)
+                path = apply_patch(source, patch, out / "patched")
             if path.read_text(encoding="utf-8") != after:
                 raise ValueError("patch did not reproduce staged code")
             report["attempts"] += 1
             actual = observe(
                 path.resolve(), target, frozen["cases"], report["target_sha256"]
             )
-            if canonical(actual) != canonical(frozen["expected"]):
+            expected = frozen["expected"]
+            if len(actual) != count or [r.get("id") for r in actual] != [
+                r["id"] for r in expected
+            ]:
+                raise ValueError("incomplete replay")
+            differences = [
+                (a, b)
+                for a, b in zip(expected, actual, strict=True)
+                if canonical(a) != canonical(b)
+            ]
+            report["history"].append(
+                {
+                    "stage": stage,
+                    "sha256": checksum(after),
+                    "passed": count - len(differences),
+                    "differences": differences,
+                }
+            )
+            if not differences:
+                report["checks"][stage] = "passed"
+                if stage == "patched":
+                    break
+                stage = "patched"
+                continue
+            report["checks"][stage] = "different"
+            reason = (
+                "patched replay changed"
+                if stage == "patched"
+                else policy.stop(differences, len(differences))
+            )
+            wanted, observed = differences[0]
+            fixed = None if reason else repair(after, wanted, observed)
+            if fixed is None or fixed == after:
                 report.update(
-                    status="drift", expected=frozen["expected"], actual=actual
+                    status="drift",
+                    expected=expected,
+                    actual=actual,
+                    stop=reason or "no matching rule",
                 )
-                report["checks"][stage] = "different"
                 return 1
-            report["checks"][stage] = "passed"
+            report["repairs"].append(
+                {
+                    "case": wanted["id"],
+                    "rule": "Move Flask tuple status to FastAPI decorator",
+                    "before": checksum(after),
+                    "after": checksum(fixed),
+                }
+            )
+            after = fixed
         tests = out / "tests"
         tests.mkdir()
         (tests / "test_fastapi.py").write_text(TEST, encoding="utf-8")

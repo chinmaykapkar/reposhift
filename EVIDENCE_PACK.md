@@ -98,3 +98,10 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - gh run view 50660713597 --log confirmed 30 unit passes plus four separate pytest passes for flaky rejection, legacy replay, migration and exported target replay. Both Docker images built on the private runner. git diff --exit-code -- fixtures passed.
 - Replaced the scan-first demo with an offline greeting comparison and a simulated field rename. The displayed source is generated from the same migration engine. .\dev.cmd run --locked python tools/build_demo.py and pytest -q tests/unit/test_pages.py passed. The demo test checks the generated HTML and source snippets. Browser interaction was not manually verified.
 - Recommended Medium for the explanation and Low for recording run metadata. Actual session settings unavailable. Scope remains one stable synthetic GET. No repair or general repository execution.
+
+## 011 - Test / Implement - Bounded autonomous repair
+
+- Recommended High for the response-shape and source checks and Medium for CLI reporting. Actual model and effort unverified.
+- A reviewed cart computes two notebooks at USD 15 less USD 5 plus USD 4 shipping. The Flask handler returns a quote and HTTP status. A second shipping endpoint is the unchanged control.
+- Initial pytest -q tests/unit/test_repair.py failed collection before repair.py existed. Added a tuple-specific rule, exact typed comparisons, source-span edits, a three-repair cap and stop checks for repeated failure or no progress.
+- Ruff corrected import ordering. .\dev.cmd run --locked pytest -q tests/unit passed 38 tests. Private CI must observe a genuine first-pass mismatch, one repair and successful fresh patch replay without changing the original or baseline.
