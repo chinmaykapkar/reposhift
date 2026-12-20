@@ -1,0 +1,35 @@
+﻿# RepoShift Codex Evidence Pack
+
+Append entries in execution order. Keep failures visible and link fixes to their original observations. Use git log --oneline -- EVIDENCE_PACK.md to locate milestone commits.
+
+## Judging map
+
+| User-supplied criterion | Weight | Evidence to collect |
+| --- | --- | --- |
+| Lifecycle coverage | 30% | Planning decisions, incremental commits, failing tests and refactors |
+| Codex use and fit | 25% | Codex tasks, graph output, isolated replay and repair traces |
+| Model and effort discipline | 20% | Recommended and actual settings with reasons for transitions |
+| Working result | 15% | Fresh checkout replay, patch validation and automated tests |
+| Problem and originality | 10% | Demonstrated silent API regression and measured coverage gaps |
+
+## Entry template
+
+- Milestone ID, date and phase (Plan / Scaffold / Implement / Test / Debug / Refactor)
+- Task and acceptance criteria
+- Codex contribution and human decisions
+- Recommended reasoning effort and rationale
+- Actual model and effort if observable
+- Verification commands, exit status and relevant output
+- Failure, diagnosis, change and rerun
+- Artifacts, limitations and next gate
+
+## 001 — Plan — Planning and foundation
+
+- Task. Define a four-week solo migration demo with measurable behavior preservation. Deliver a contributor guide and audit log before writing code.
+- Codex contribution. Inspected the workspace, proposed a Flask-to-FastAPI vertical slice, specified module boundaries, frozen baseline checks, isolation, bounded repair and clean patch replay. The user supplied the rubric and required stack approval.
+- Recommended reasoning effort. High for architecture and failure semantics because an unstable baseline can hide regressions. Low for directory listings and Markdown formatting. Use Medium for routine adapter implementation in later phases.
+- Actual settings. Codex session. Exact model selection and effort transitions were not verified.
+- Verification. The first sandbox launch failed with Windows access error 0x80070005. An approved shell retry found an empty workspace. Git 2.45.1.windows.1 and docker.exe were present. Get-Command python,py,docker returned exit 1 because neither Python launcher was found. Docker daemon availability remains untested.
+- Verification. git init -b main succeeded. git add -- AGENTS.md followed by git diff --cached --check returned 0 with no whitespace errors. Git warned of future LF to CRLF conversion.
+- Commit preparation. git var GIT_AUTHOR_IDENT returned 128 because no author was configured. Use a one-command Codex identity for this documentation commit.
+- Artifacts. AGENTS.md and EVIDENCE_PACK.md only. No application tests apply yet. Stack approval gates Phase 2.
