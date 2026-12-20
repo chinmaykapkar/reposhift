@@ -152,3 +152,9 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - The synthetic consumer captured two Flask cases twice, accepted the compatible FastAPI version and passed ordinary HTTP checks on the changed version. The in-memory comparison then exited 1 and identified team /body/limits/seats. The container used no host mounts or execution network.
 - Read the project skill and followed its file-based workflow using .\dev.cmd run --locked reposhift check with the consumer baseline and --json. The seeded candidate matched 2/3 and flagged discount-threshold /body/total. The control matched 3/3. Baseline bytes were unchanged. Automatic skill selection in a new Codex session and external adoption remain unverified.
 - Recommended Medium for developer documentation and Low for verified metrics. Actual settings unknown.
+
+## 019 - Plan / Implement - External release comparison
+
+- Recommended High for defining comparison populations, controls and isolation. Medium for adapters. Actual session model and effort unavailable.
+- Selected public HTTPBin 0.10.3 and 0.10.4 and Datasette 0.65.6 and 0.65.7. Inspected wheel metadata and source as ZIP data without importing on the host. SHA-256 hashes matched the package registry. The legacy Flask extension imports Markup, so both release sets use compatible Flask 2.2.5 and Werkzeug 2.3.8.
+- uv pip compile resolved shared Linux binary dependencies with hashes. Ruff lint and format passed for validation/. Registered the expected metadata change, UUID block and unchanged controls in validation/README.md before the first CI run. No upstream source edits, live services, raw response publication or external adopter claims.

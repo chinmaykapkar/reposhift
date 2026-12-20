@@ -1,0 +1,8 @@
+httpbin==0.10.3
+datasette==0.65.6
+pytest==9.2.0
+typer==0.29.5
+httpx==0.28.1
+setuptools==80.9.0
+flask==2.2.5
+werkzeug==2.3.8
