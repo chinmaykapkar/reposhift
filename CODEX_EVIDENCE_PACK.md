@@ -1,6 +1,6 @@
 ﻿# RepoShift | Codex evidence pack
 
-RepoShift migrates reviewed Flask examples to FastAPI, repairs a demonstrated response mismatch and verifies the exported patch. The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
+RepoShift is an installable Python CLI for checking API upgrades from JSON test captures. A bounded Docker workflow also migrates reviewed Flask examples, repairs a demonstrated mismatch and verifies the exported patch. See the [judge guide](docs/judge-guide.md). The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
 
 ## 1. Lifecycle coverage and depth (30%)
 
@@ -15,15 +15,15 @@ RepoShift migrates reviewed Flask examples to FastAPI, repairs a demonstrated re
 | Refactor | Split the original one-file scanner into graph and route passes while retaining CLI compatibility | [Analysis](src/reposhift/analysis/) |
 | Automate | Defined repeatable checks and static fixture report generation for Pages | [Workflow](.github/workflows/deploy.yml) |
 
-[FILL IN: original planning prompt and Codex session link or screenshot]
+Planning prompt excerpt from the owner: "Do NOT write application code yet. Execute Phase 1 (Planning & Foundation) right now". The first commit contains planning documents only. [FILL IN: session link if available]
 
-[FILL IN: implementation prompt, failing-test transcript and follow-up debugging prompt]
+Implementation prompt excerpt: "Demonstrate detecting a breaking change, repairing it and rerunning tests." The [engineering log](EVIDENCE_PACK.md) records failing collection, implemented rules and the successful retry.
 
 ## 2. Codex capability use and fit (25%)
 
 Codex inspected source and Git state, wrote regression cases, ran local commands, interpreted failures and revised the implementation. AST inspection avoids importing subject code. A test includes a top-level exception to expose accidental execution. The runtime scanner uses deterministic Python. Phase 4 adds Docker checks in private CI. No runtime model calls are made.
 
-[FILL IN: session excerpt showing the change from failing tests to verified behavior]
+The concrete migration trace appears in [the private run](https://github.com/chinmaykapkar/reposhift/actions/runs/50663739197). Checkout first matched 1/2 cases and then matched 2/2 twice after a single repair.
 
 ## 3. Model and reasoning discipline (20%)
 
@@ -37,7 +37,7 @@ Recommendations below are planning guidance. Record only actual choices supporte
 
 ## 4. Working result and craft (15%)
 
-A fresh local clone of df418ef installed from uv.lock, passed 13 tests and returned candidate for the bundled Flask demo. Six new tests originally failed. A later regression produced 12 passes and one failure before the reachability fix. Reproduce with the [README commands](README.md#quick-start). The local audit checked tracked paths and common secret patterns. It is not a guarantee against every possible secret format.
+A fresh local clone of df418ef installed from uv.lock, passed 13 tests and returned candidate for the bundled Flask demo. Six new tests originally failed. A later regression produced 12 passes and one failure before the reachability fix. Reproduce with the [README commands](README.md#try-the-price-regression-in-three-commands). The local audit checked tracked paths and common secret patterns. It is not a guarantee against every possible secret format.
 
 [FILL IN: final public commit URL, successful Actions run and demo link after publication]
 
@@ -45,7 +45,7 @@ A fresh local clone of df418ef installed from uv.lock, passed 13 tests and retur
 
 A route decorator in a source file does not prove the running app imports that file. RepoShift pairs route discovery with dependency reachability so reviewers can see this gap before estimating a migration. The result is an inspectable shortlist of blockers. The reviewed greeting route now also passes a FastAPI comparison after fresh patch application.
 
-[FILL IN: maintainer feedback or a measured example, if available]
+The controlled Phase 8 comparison below provides a measured example. External adoption has not been measured.
 
 ## Phase 4 evidence | Docker and characterization
 
@@ -59,7 +59,7 @@ Local verification passed 22 unit tests. The Windows Docker daemon was unavailab
 
 ## Phase 5 | What changed for Ada?
 
-The phone reads hello from the response. A rename to name would leave HTTP status 200 unchanged while breaking that lookup. The [walkthrough](README.md#one-request-three-checks) shows the real match and a simulated mismatch side by side.
+The phone reads hello from the response. A rename to name would leave HTTP status 200 unchanged while breaking that lookup. The [walkthrough](README.md#watch-the-checkout-recover) shows the real match and a simulated mismatch side by side.
 
 - Codex added failing rewrite tests before implementation, isolated the target dependencies and checked a fresh Git patch against the same saved observations. The original fixture remained unchanged.
 - [Private verification of c7df2a0](https://github.com/chinmaykapkar/reposhift/actions/runs/50660713597) passed 30 unit tests, flaky-response rejection, generated Flask replay, end-to-end migration and generated FastAPI replay. Both image builds and the demo build passed. No Pages deployment occurred.
@@ -89,3 +89,17 @@ Codex implemented the offline build, wrote the [patch test](tests/unit/test_dash
 Recommended Medium for interface design and High for report consistency and isolation. [FILL IN: Phase 7 session prompt, model and actual reasoning effort]
 
 The [initial hosted browser attempt](https://github.com/chinmaykapkar/reposhift/actions/runs/50662759685) surfaced a runner compatibility issue after the Docker tests passed. The build job now specifies Ubuntu 24.04 for the pinned Playwright browser. The browser checks remain mandatory.
+
+## Phase 8 | Would a single prompt be enough?
+
+The owner asked whether a small AI-written smoke test already solved the problem. The review exposed a real adoption gap. Prior runtime execution depended on digest-approved examples. We kept that boundary and added a reusable data-only path in e73ebe3. It needs two legacy captures and one candidate export from the team's tests. It cannot infer requests from missing tests.
+
+| Criterion | Evidence |
+| --- | --- |
+| Lifecycle | Retrospective, red tests, CLI implementation, diagnostic integration, clean installation and [automated verification](https://github.com/chinmaykapkar/reposhift/actions/runs/50663739197). |
+| Codex fit | Codex inspected product boundaries, implemented the commands, ran the [seeded experiment](tools/compare_checks.py), tested a clean Windows install, and verified Linux and Docker checks. |
+| Reasoning discipline | Recommended High for handling untrusted captures and refusal semantics. Medium for packaging. Low for checklist edits. Actual model and effort are not observable in this record. |
+| Craft | 58 unit tests and 6 integration, end-to-end and generated tests passed. Browser and wheel checks passed separately. |
+| Originality | Two decisions on the same cart. Flag a changed discount for human review. Repair a known status tuple only if the underlying quote is unchanged. |
+
+Six seeded changes and one reordered-key control produced 1/6 detections for status, 4/6 for status plus a price assertion, 6/6 for equality and 6/6 for RepoShift. All accepted the control. No language model was benchmarked. These results demonstrate a repeatable process and do not establish broader detection superiority.

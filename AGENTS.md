@@ -2,7 +2,7 @@
 
 ## Mission and scope
 
-Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 6 adds a bounded repair for Flask JSON and HTTP status tuples. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
+Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 8 delivers a portable JSON comparison CLI alongside the bounded Docker migration demo. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
 
 Start with local Flask applications using a module-level app, literal GET routes, simple path parameters and JSON responses. Support one goal, Flask to FastAPI. Flag factories, blueprints, sessions, database dependencies and dynamic registration for manual review. A skipped route prevents a full success claim. Add public GitHub snapshots after the local flow works.
 
@@ -100,3 +100,14 @@ Use .\dev.cmd run --locked python tools/build_demo.py to generate dist/index.htm
 Build the local walkthrough with .\dev.cmd run --locked python tools/build_dashboard.py and open build/dashboard.html. Source files live in tools/dashboard/. Keep build/ ignored and separate from dist/. The dashboard reads only a user-selected checkout report in browser memory. Never embed run data or credentials in the build. Treat report files as untrusted. Preserve the no-network policy and the distinction between illustration and actual execution.
 
 The private workflow uses Playwright in an isolated uv environment to check the dashboard with runs/checkout/report.json. For local checks keep PLAYWRIGHT_BROWSERS_PATH, TEMP, TMP and the disposable profile under .local and run .\dev.cmd run --locked --with playwright==1.55.0 python tools/check_dashboard.py after installing the Chromium headless shell there. The optional report path enables patch byte comparison. Capture README screenshots only from the synthetic walkthrough before report import.
+
+## Portable comparison and distribution
+
+gate.py validates JSON captures, checks baseline integrity and computes typed field differences. gate_cli.py handles terminal and JSON output. verification.py shares the path comparison with the Docker pipeline. Keep freeze and check offline. Never load application code, capture credentials, or execute a user-provided client. Accept regular files below the working directory only. Keep real captures and frozen answers in ignored private storage. Case labels and keys can appear in output. Never echo raw values. Nonempty stable 2xx baseline data is required. Fail closed for coverage changes and malformed captures. Do not regenerate the baseline in a candidate job.
+
+    .\dev.cmd run --locked python tools/compare_checks.py
+    .\dev.cmd run --locked reposhift freeze examples/checkout/old-a.json examples/checkout/old-b.json --out runs/approved.json
+    .\dev.cmd run --locked reposhift check runs/approved.json examples/checkout/new.json --json
+    .\dev.cmd build --wheel --out-dir build/wheels
+
+The example check intentionally returns 1. Use a fresh filename for each freeze. Verify the wheel independently of the editable checkout. Only the comparison commands and the static scanner are intended for installed use. Do not claim universal migration support or superiority over AI-generated tests. The [judge guide](docs/judge-guide.md) explains the two distinct examples.

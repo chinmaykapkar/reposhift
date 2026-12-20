@@ -132,3 +132,9 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Initial pytest -q tests/unit/test_gate.py produced eight failures. Eight negative cases already exited 2 because commands were missing, so those were not evidence of valid rejection. Tests passed after implementation. Added status, header and result-limit checks.
 - uv run --locked python tools/compare_checks.py measured 1/6 status, 4/6 status plus one price assertion, 6/6 full equality and 6/6 RepoShift. All accepted reordered keys. This is a controlled example and no model comparison was performed.
 - .\dev.cmd build --wheel --out-dir build/wheels succeeded. uv warned about a local cache in the project. Inspected archive entries and found only package files and distribution metadata. Installed the wheel in a separate environment under build/consumer-* and ran its Windows launcher outside the source directories. Clean, changed and absent inputs returned 0, 1 and 2. The discount-threshold example identified /body/total with 2/3 cases matching. No customer values were printed.
+
+## 016 - Verify / Document - Submission rehearsal
+
+- gh run view 50663739197 --log verified e73ebe3. The clean Linux wheel check passed. Hosted pytest stages passed 58 unit, one integration, two end-to-end and three generated tests. Chromium checked the dashboard and real Docker output. Pages upload and deployment stayed off.
+- Added a three-minute rehearsal, a capture adapter example, baseline handling instructions and the honest comparison to snapshot equality. Updated the README, guide and judging pack. Recommended Medium for positioning and Low for metadata, actual effort unverified.
+- Remaining evidence depends on owner session records and publication approval. No external adoption claim. Local files remain under the workspace. The package and local walkthrough are intended for private review.

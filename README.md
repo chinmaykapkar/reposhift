@@ -1,14 +1,59 @@
 ﻿# RepoShift
 
-### Upgrade a Flask API without losing the behavior your users depend on.
+### Would you ship an upgrade that passes every status check and charges a customer $5 too much?
 
-[See the repair run](https://github.com/chinmaykapkar/reposhift/actions/runs/50661624576) &nbsp; &middot; &nbsp; [Watch the walkthrough](#watch-the-checkout-recover) &nbsp; &middot; &nbsp; [Build a rule](#fork-it-and-teach-it-one-more-rule) &nbsp; &middot; &nbsp; [Codex evidence](CODEX_EVIDENCE_PACK.md)
+A cart reaches the $30 discount threshold. Yesterday it cost $29 after shipping. Today it costs $34. Every request still returns **200 OK**. The response still contains a number called `total`.
 
-Your team wants to move an old checkout service to FastAPI. The developer who wrote it has left. The only test checks whether the server returns **200 OK**.
+**RepoShift is an installable Python CLI for checking API behavior across upgrades.** Save two stable sets of replies from your existing tests. Check every proposed change against them. Get a case name, the field that changed and an exit code your CI job can enforce.
 
-Would you ship the upgrade?
+[Try your own API](docs/using-reposhift.md) | [Watch the migration](#watch-the-checkout-recover) | [Judge guide](docs/judge-guide.md) | [Verified build](https://github.com/chinmaykapkar/reposhift/actions/runs/50663739197)
 
-![Two notebooks cost $29 after discount and shipping. A FastAPI rewrite hides the total in a list. RepoShift restores the object the checkout expects.](docs/checkout.svg)
+## Try the price regression in three commands
+
+From this checkout with uv and Python 3.12. On Windows in the prepared workspace use `.\dev.cmd` in place of `uv`.
+
+```sh
+uv run --locked reposhift freeze examples/checkout/old-a.json examples/checkout/old-b.json --out runs/approved.json
+uv run --locked reposhift check runs/approved.json examples/checkout/old-b.json
+uv run --locked reposhift check runs/approved.json examples/checkout/new.json
+```
+
+The second command passes. The third intentionally exits 1. The baseline is write-once, so reuse it for later checks.
+
+```text
+DRIFT | 2/3 cases matched
+discount-threshold  /body/total  value
+```
+
+The regular cart and shipping still match. The discount case needs a decision. **RepoShift flags the change and leaves the pricing policy to you.** This example uses synthetic JSON and requires no Docker or API key.
+
+## Why use this if AI can write a smoke test?
+
+It can. If you already know the bug, ask for a focused assertion and keep it. For an old service with sparse tests, the hard part is deciding what to check before you know what will break.
+
+We [ran four checks](tools/compare_checks.py) against six seeded changes in the same three cases. Run `uv run --locked python tools/compare_checks.py` to reproduce the result.
+
+| Check | Changes flagged | What it missed |
+| --- | ---: | --- |
+| HTTP 200 on every request | 1/6 | Five successful responses with changed data |
+| HTTP 200 plus the discount total | 4/6 | Currency and shipping changes |
+| Full response equality | 6/6 | None in this example |
+| RepoShift | 6/6 | None in this example |
+
+All accepted a control with reordered object keys. This small experiment compares assertions, not AI models. Good snapshot tests are a valid alternative. RepoShift packages the repeated work of confirming stable captures, checking for dropped cases, identifying fields and producing a consistent CI result. A difference can be intentional.
+
+## When should an upgrade fix itself?
+
+**A changed price needs human judgment. A misplaced status code can be mechanically repaired.** Here is a second, real Docker example with the same $29 cart. During a Flask-to-FastAPI migration the quote is correct but the client loses access to it.
+
+![A $29 receipt becomes unreadable after a framework upgrade. A verified repair restores the total.](docs/checkout.svg)
+
+| What ships | What it can do today |
+| --- | --- |
+| **Python 3.12 wheel** | Run `freeze` and `check` on your own sanitized JSON captures from any framework. Run `analyze` on local Flask source. |
+| **Source checkout and Docker** | Characterize reviewed samples, migrate greeting and checkout, repair one proven tuple pattern, export a patch and rerun generated tests. |
+| **Offline dashboard** | Walk through the checkout recovery and match a completed checkout report. The CLI performs execution. |
+
 
 ## Watch the checkout recover
 
@@ -133,7 +178,7 @@ $env:REPOSHIFT_TARGET_IMAGE = docker image inspect reposhift-fastapi:local --for
 ## Where it stops
 
 - **Static inspection** maps local imports, cycles and Flask routes. Dynamic registration, database access, sessions and blueprints need review.
-- **Execution** is restricted to reviewed single-file fixtures. Greeting and checkout migrate. An unstable UUID example stops before rewriting. Arbitrary production apps are outside the current demo.
+- **Application execution** is restricted to reviewed single-file fixtures. Greeting and checkout migrate. An unstable UUID example stops before rewriting. Arbitrary production apps are outside the current demo.
 - **Repair** is deterministic and handles one observed response pattern. Unknown changes, a repeated failure, lack of progress or three repairs stop the loop. A matching sample cannot prove every input works.
 - **Migration exit codes** are `0` for verified patch replay, `1` for unresolved drift and `2` for an incomplete or blocked run. Keep raw run files private.
 
