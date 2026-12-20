@@ -6,7 +6,7 @@ A cart reaches the $30 discount threshold. Yesterday it cost $29 after shipping.
 
 **RepoShift is an installable Python CLI for checking API behavior across upgrades.** Save two stable sets of replies from your existing tests. Check every proposed change against them. Get a case name, the field that changed and an exit code your CI job can enforce.
 
-[Add to pytest](docs/pytest-integration.md) | [Use JSON files](docs/using-reposhift.md) | [Watch the migration](#watch-the-checkout-recover) | [Judge guide](docs/judge-guide.md) | [Verified build](https://github.com/chinmaykapkar/reposhift/actions/runs/50665647231)
+[Add to pytest](docs/pytest-integration.md) | [Use JSON files](docs/using-reposhift.md) | [Watch the migration](#watch-the-checkout-recover) | [Judge guide](docs/judge-guide.md) | [Verified build](https://github.com/chinmaykapkar/reposhift/actions/runs/50668000569)
 
 ## Already using pytest?
 
@@ -28,7 +28,7 @@ python -m pytest -p reposhift.pytest_plugin --reposhift-check .reposhift/approve
 
 **What this catches.** Our [subscription example](examples/subscription/test_plans.py) moved from a Flask test client to a FastAPI test client. Identical behavior passed. When the team plan dropped from five seats to three, both HTTP assertions still passed. RepoShift identified `team /body/limits/seats value` and failed the comparison. This is a controlled example using real test clients.
 
-[Install and capture your first baseline](docs/pytest-integration.md) | [See the verified run](https://github.com/chinmaykapkar/reposhift/actions/runs/50665647231)
+[Install and capture your first baseline](docs/pytest-integration.md) | [See the verified run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668000569)
 
 In an initialized Codex project, try this prompt after creating the reference.
 
@@ -67,6 +67,19 @@ We [ran four checks](tools/compare_checks.py) against six seeded changes in the 
 | RepoShift | 6/6 | None in this example |
 
 All accepted a control with reordered object keys. This small experiment compares assertions, not AI models. Good snapshot tests are a valid alternative. RepoShift packages the repeated work of confirming stable captures, checking for dropped cases, identifying fields and producing a consistent CI result. A difference can be intentional.
+
+## What happened on two open-source upgrades?
+
+We ran RepoShift against released HTTPBin and Datasette packages. All **36 unchanged comparisons** matched. Across 12 upgrade cases, the only alert was Datasette reporting its new version number. That was a real field change and an unnecessary review for our sample storefront.
+
+| Upgrade | Exact matches | Review needed |
+| --- | ---: | --- |
+| HTTPBin 0.10.3 to 0.10.4 | 6/6 | None |
+| Datasette 0.65.6 to 0.65.7 | 5/6 | One compatible metadata change |
+
+Each parameterized test needed one fixture argument and one recording call. Writing the probes and resolving a legacy dependency took additional work. We tested the comparison workflow on these projects. The automatic source rewrite remains limited to reviewed examples.
+
+[Read the measurements, controls and limitations](docs/release-validation.md) | [Inspect the hosted run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668000569)
 
 ## When should an upgrade fix itself?
 

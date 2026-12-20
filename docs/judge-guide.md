@@ -25,7 +25,7 @@ Open the [private Actions log](https://github.com/chinmaykapkar/reposhift/action
 | Can I use it on my own project? | Add a recording call to a trusted pytest suite or bring sanitized JSON from your test client. See [the integration guide](pytest-integration.md). The comparison works across frameworks. Arbitrary source migration is outside the reviewed fixture scope. |
 | What if the original behavior is wrong? | The baseline preserves observations. Product owners still decide correctness. |
 | How is Codex involved? | Codex assisted design, implementation, debugging, packaging, tests and verification. The runtime is deterministic. No live model is necessary. |
-| What is left to validate? | Adoption by another maintainer, realistic capture costs and false positives on changing data. The six changes do not measure real-world defect frequency. |
+| What is left to validate? | External adoption and broader error rates. [Two released projects](release-validation.md) showed 0/36 unchanged alerts and one compatible metadata alert across 12 upgrade cases. The sample is small. |
 
 ## Before public submission
 

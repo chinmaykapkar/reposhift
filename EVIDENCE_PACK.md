@@ -168,3 +168,10 @@ Append entries in execution order. Keep failures visible and link fixes to their
 
 - gh run view 50667677418 --log identified the missing imp import inside Flasgger 0.9.5. HTTPBin remained blocked. Datasette completed with 18/18 unchanged controls and only its expected version field change. Keep that partial run separate from the final trial.
 - Recommended High for dependency compatibility, actual settings unavailable. Inspected Flasgger 0.9.7.1 source metadata, pinned its archive hash and added a non-root offline wheel build. Kept both application versions and all comparison criteria fixed.
+
+## 022 - Test / Measure - First complete independent release trial
+
+- gh run view 50668000569 --log at 7845e8c confirmed both projects passed the predeclared checks. HTTPBin 0.10.3 to 0.10.4 matched 6/6. Datasette 0.65.6 to 0.65.7 matched 5/6. The single changed value was /body/datasette/version. Both baseline files stayed unchanged. Two seeded differences were detected and the separate changing UUID was blocked.
+- Repeatability false alerts were 0/36 over three repeats of 12 cases. One of 12 predeclared compatible upgrade cases incurred unnecessary review. Do not combine these denominators. The earlier failed runs and partial measurements are excluded.
+- Plain and checked median suite times were 469/506 ms for HTTPBin and 900/895 ms for Datasette. Plain probes had 22 and 23 nonblank lines. Each needed one parameter and one call. See docs/release-validation.md for raw timings, setup work and limits. No outside user adoption claim.
+- Local Ruff checked 45 files. pytest -q passed 68 with 3 Docker skips. Private CI ran external packages. Recommended High for classifying false positives and Medium for documenting the findings. Actual effort settings unknown.

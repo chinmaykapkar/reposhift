@@ -112,3 +112,12 @@ Six seeded changes and one reordered-key control produced 1/6 detections for sta
 - Differentiation. A real Flask test client supplied the original synthetic subscription cases. An equivalent FastAPI version passed. A candidate with reduced team seats still returned 200. Ordinary status checks passed, while RepoShift failed and reported the precise field. Existing assertions stayed in place.
 - Craft. A fresh Linux wheel installation reproduced the checked-in skill. All 68 controller tests, six separate integration and replay cases, the subscription exercise and browser checks passed. Candidate comparison uses memory. The portable skill workflow was exercised manually. No automatic session discovery or independent user adoption is claimed.
 - Recommended High for preventing false passes and protecting baselines. Medium for onboarding and instructions. [FILL IN: actual Phase 9 model and reasoning effort from session history]
+
+## Phase 10 | Does the tool cause unnecessary reviews?
+
+[Measured results and effort](docs/release-validation.md) | [Predeclared criteria](https://github.com/chinmaykapkar/reposhift/blob/a55255f/validation/README.md) | [First complete run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668000569)
+
+- Lifecycle. Codex selected two independent releases per application, pinned the wheels, built a disposable offline test harness, diagnosed two blocked trials and fixed the shared dependency without changing application code or expected outcomes.
+- Fit and craft. The installed pytest adapter worked with synchronous HTTPBin and asynchronous Datasette clients. Each authored parameterized probe needed a fixture argument and one recording call. The setup still required writing 22 and 23 nonblank lines of plain probe code and resolving legacy dependencies.
+- Evidence. All 36 unchanged case comparisons matched. HTTPBin matched all six upgrade cases. The only alert among 12 compatible upgrade cases was the Datasette version field. The client tolerates that change, making it one unnecessary review. Two deliberately modified captures were detected. HTTPBin UUID instability blocked baseline approval.
+- Limits. This is third-party software tested by us, not independent endorsement, migration coverage or production defect-rate evidence. Recommended High for trial design and classification. [FILL IN: Phase 10 session model and actual effort if available]
