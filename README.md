@@ -1,27 +1,50 @@
 # RepoShift
 
-Phase 2 provides a static Flask inventory for a future Flask-to-FastAPI migration. It does not execute applications or rewrite files.
+**Find Flask migration blockers before rewriting a single file.**
 
-## Windows quick start
+A Flask app can look straightforward until a route is registered in a different module, an import closes a cycle, or a handler accepts methods the migration cannot preserve. RepoShift inventories Python source without importing the app. It gives a maintainer a dependency order and a list of decisions to resolve before moving to FastAPI.
 
-From D:\Codex in PowerShell, use the provisioned local tools.
+[Live demo URL placeholder](#demo) ? [Contributor guide](AGENTS.md) ? [Codex evidence pack](CODEX_EVIDENCE_PACK.md) ? [Development log](EVIDENCE_PACK.md)
 
+## Demo
+
+[FILL IN: public GitHub Pages URL after publication approval]
+
+The static demo compares two bundled synthetic projects. Run the CLI locally to inspect your own source. No API key, Flask installation or backend is required for analysis.
+
+## Quick start
+
+Use Python 3.12 and uv (tested with 0.14.0). In a fresh checkout with uv available, run these commands from the repository root.
+
+    uv sync --locked --python 3.12
+    uv run --locked reposhift analyze fixtures/flask_demo
+    uv run --locked pytest -q
+    uv run --locked ruff check src tests fixtures
+    uv run --locked ruff format --check src tests fixtures
+
+On the original Windows workspace, keep installs and cache local. Place the official Windows x64 uv.exe in .local/bin and create .local/tmp if absent. Use the launcher in PowerShell.
+
+    .\dev.cmd python install 3.12 --no-bin
     .\dev.cmd sync --locked
     .\dev.cmd run --locked reposhift analyze fixtures/flask_demo
     .\dev.cmd run --locked pytest -q
-    .\dev.cmd run --locked ruff check src tests fixtures
-    .\dev.cmd run --locked ruff format --check src tests fixtures
 
-For a fresh checkout, create .local\tmp and .local\bin first. Place uv.exe from the official uv 0.14.0 Windows x64 distribution in .local\bin. Run the following before syncing.
+## Interpret the JSON
 
-    .\dev.cmd python install 3.12 --no-bin
+| Field | What to check |
+| --- | --- |
+| files | Imports, Flask app variables and literal GET handlers with line numbers |
+| graph.dependencies | Each source file and the local modules it imports |
+| graph.cycles | Groups of mutually dependent modules, including self-imports |
+| graph.order | Dependencies first, empty if cycles exist |
+| graph.external | Imports outside the local graph and Python standard library |
+| readiness | Candidate or blocked, entry locations, supported GETs and skipped declarations |
+| issues | Review reasons including dynamic registration, blueprints, sessions and database imports |
 
-The launcher sets project-local Python, cache, virtual environment and temporary directories for each invocation. It runs from the repository root. Keep analysis inputs within the authorized workspace.
+The example reports one GET route at /hello/<name>. Exit 0 means a static candidate. Exit 2 means inspection is blocked or incomplete. Resolve reported issues and rerun before planning changes.
 
-## Reading the inventory
+## Scope and technology
 
-The demo should report app.py, the flask import, entry app and GET /hello/<name>. Exit 2 means the command encountered a problem such as a parse error, ambiguous entry point or no supported route. Exit 0 only describes the declarations found.
+Python AST and graphlib power analysis. Typer exposes the CLI, dataclasses define the report, and pytest and Ruff verify it. The analyzer assumes the selected directory is the import root. It includes nested imports conservatively. It cannot confirm third-party availability, runtime registration, conditional execution or arbitrary re-exports. Unknown external module names can include misspellings.
 
-The scanner recognizes direct module-level Flask assignments and literal @app.get or @app.route declarations with default or explicit GET methods. It omits nested imports, factories and indirect registrations. Dynamic behavior and blueprint coverage require manual review. Treat this as an inventory, never as proof of migration readiness.
-
-The controller has no Flask or FastAPI dependency. Future container images will supply those runtimes. The dashboard and optional OpenAI-assisted repairs with deterministic fallback are planned after the local workflow.
+This submission implements the repository intelligence stage. Characterization tests against running Flask apps, automated FastAPI rewrites, repair loops and verified patches remain future work. The test suite validates the scanner itself.

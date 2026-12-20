@@ -2,7 +2,7 @@
 
 ## Mission and scope
 
-Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 2 implements static inventory only. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
+Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 3 implements static repository intelligence. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
 
 Start with local Flask applications using a module-level app, literal GET routes, simple path parameters and JSON responses. Support one goal, Flask to FastAPI. Flag factories, blueprints, sessions, database dependencies and dynamic registration for manual review. A skipped route prevents a full success claim. Add public GitHub snapshots after the local flow works.
 
@@ -14,7 +14,7 @@ Start with local Flask applications using a module-level app, literal GET routes
 - Run subject code in disposable Docker containers. Use subprocess only to invoke trusted tools. Render JSON and Markdown reports. Add the approved dashboard after the core workflow.
 - Codex assists development, fixture design, debugging and review. The first runtime uses deterministic transformation and repair rules. Add optional OpenAI-assisted repair with deterministic fallback later. Require explicit data-sharing consent before transmitting repository content.
 
-## Planned layout and ownership
+## Architecture and layout
 
     pyproject.toml, uv.lock       Packaging and reproducible controller environment
     src/reposhift/
@@ -33,7 +33,7 @@ Start with local Flask applications using a module-level app, literal GET routes
     fixtures/                     Small synthetic apps with known behaviors
     runs/<id>/                    Ignored output outside input tree
 
-Keep dependencies pointed toward contracts. The pipeline calls stage interfaces. Only workspace manages source copies and Git. Only runner executes subject code. Reporting reads results without changing them.
+Implemented modules include cli.py, contracts.py, analysis/__init__.py for scanning, analysis/graph.py for import resolution and analysis/routes.py for Flask readiness. Other pipeline stages are planned. The analyze command exits 0 for a static candidate or 2 for blockers. The replay contract below applies only to future migration runs. Keep dependencies pointed toward contracts. The pipeline calls stage interfaces. Only workspace manages source copies and Git. Only runner executes subject code. Reporting reads results without changing them.
 
 ## Execution contract
 
@@ -78,7 +78,7 @@ Keep uv.lock committed. Run .\dev.cmd lock when changing dependencies. Document 
 
 ## Milestone discipline
 
-Update this guide whenever commands, safety rules or boundaries change. Append to EVIDENCE_PACK.md at every major task transition. Record actual commands, failures, fixes and reruns. Distinguish recommended effort from observed settings. Use Low for mechanical work, Medium for routine implementation and High for architecture, dependency resolution and ambiguous failures. Stage only relevant files, inspect the staged diff and commit each verified milestone locally. Keep failed experiments in the audit trail.
+Update this guide whenever commands, safety rules or boundaries change. Keep CODEX_EVIDENCE_PACK.md aligned with verified milestones. Append to EVIDENCE_PACK.md at every major task transition. Record actual commands, failures, fixes and reruns. Distinguish recommended effort from observed settings. Use Low for mechanical work, Medium for routine implementation and High for architecture, dependency resolution and ambiguous failures. Stage only relevant files, inspect the staged diff and commit each verified milestone locally. Keep failed experiments in the audit trail.
 
 ## Four-week roadmap
 

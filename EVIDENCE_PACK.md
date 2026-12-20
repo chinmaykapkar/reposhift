@@ -57,3 +57,10 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - First rerun passed 11 tests. Ruff reported two I001 errors, corrected with ruff check src tests fixtures --fix.
 - Regression. A detached views module returned candidate. pytest -q --tb=short reproduced 1 failure and 12 passes. Traverse dependencies from entry files and block unreachable route declarations.
 - Verification via .\dev.cmd run --locked with pytest -q, ruff check src tests fixtures, ruff format --check src tests fixtures and reposhift analyze fixtures/flask_demo passed. 13 tests. Static candidate only. No application runtime involved.
+
+## 005 - Audit / Document - Submission preparation
+
+- Recommended Medium for clean-clone verification and Low for documentation formatting. Actual effort unavailable.
+- git log --all --name-only and git ls-files showed no tracked .env files. git grep -IlEi against all three commits found no common token, private key or credential URL patterns. git check-ignore confirmed local tooling, .env variants and private key exclusions.
+- git clone --no-hardlinks into .local, uv sync --locked, uv run --locked pytest -q and the demo CLI passed at df418ef using a fresh environment. 13 passed. No application code executed from the fixture.
+- Prepared the five-criterion submission pack. Owner requested a private repository pending later publication approval.

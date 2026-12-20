@@ -8,3 +8,10 @@ runs/
 .env*
 dist/
 *.egg-info/
+*.pem
+*.key
+*.pfx
+*.p12
+.coverage
+htmlcov/
+build/
