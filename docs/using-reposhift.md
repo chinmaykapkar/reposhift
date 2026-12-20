@@ -1,4 +1,4 @@
-# Use RepoShift with your existing tests
+﻿# Use RepoShift with your existing tests
 
 Use this when you have stable HTTP examples and a risky upgrade. It is particularly useful when teams know what requests to send but have not written detailed assertions for every response. If an existing contract or snapshot suite already checks the same cases, keep it. A focused unit test is usually cheaper for a single known bug.
 
@@ -11,11 +11,13 @@ From the source checkout with uv available, build and install into a dedicated e
 ```sh
 uv build --wheel --out-dir build/wheels
 uv venv build/consumer-env --python 3.12
-uv pip install --python build/consumer-env/bin/python build/wheels/reposhift-0.1.0-py3-none-any.whl
+uv pip install --python build/consumer-env/bin/python build/wheels/reposhift-0.2.0-py3-none-any.whl
 build/consumer-env/bin/reposhift --help
 ```
 
 On Windows use `.\dev.cmd` in place of uv and `Scripts\python.exe` in place of bin/python. The installed command is `build\consumer-env\Scripts\reposhift.exe`. From the checkout, you can skip installation and use `uv run --locked reposhift` or `.\dev.cmd run --locked reposhift`.
+
+Using pytest? The [opt-in fixture and Codex skill](pytest-integration.md) handle the JSON export and in-memory comparison for you.
 
 ## Export from your own test client
 

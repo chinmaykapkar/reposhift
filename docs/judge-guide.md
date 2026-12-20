@@ -14,7 +14,7 @@ Open the offline dashboard. Press **Play walkthrough**. Pause at step 4 and swit
 
 ### 1:45 to 2:30 | Show the proof
 
-Open the [private Actions log](https://github.com/chinmaykapkar/reposhift/actions/runs/50663739197). Expand **Detect checkout regression, repair and replay**. The real Flask and FastAPI samples went from one of two matches to two of two after a single repair. The fresh Git patch matched again. The browser job checks that the download is byte-identical to that patch.
+Open the [private Actions log](https://github.com/chinmaykapkar/reposhift/actions/runs/50665647231). Expand **Detect checkout regression, repair and replay**. The real Flask and FastAPI samples went from one of two matches to two of two after a single repair. The fresh Git patch matched again. The browser job checks that the download is byte-identical to that patch.
 
 ### 2:30 to 3:00 | Answer the difficult questions
 
@@ -22,7 +22,7 @@ Open the [private Actions log](https://github.com/chinmaykapkar/reposhift/action
 | --- | --- |
 | Could a prompt write these tests? | Yes. A full comparison script caught the same six seeded changes. RepoShift supplies the reusable CLI, baseline checks, missing-case detection and separate patch replay. |
 | What would make this unnecessary? | A team that already does stable snapshots and controlled migration replay may have little reason to adopt it. |
-| Can I use it on my own project? | Bring sanitized JSON from your test client. The comparison works across frameworks. Arbitrary source migration is outside the reviewed fixture scope. |
+| Can I use it on my own project? | Add a recording call to a trusted pytest suite or bring sanitized JSON from your test client. See [the integration guide](pytest-integration.md). The comparison works across frameworks. Arbitrary source migration is outside the reviewed fixture scope. |
 | What if the original behavior is wrong? | The baseline preserves observations. Product owners still decide correctness. |
 | How is Codex involved? | Codex assisted design, implementation, debugging, packaging, tests and verification. The runtime is deterministic. No live model is necessary. |
 | What is left to validate? | Adoption by another maintainer, realistic capture costs and false positives on changing data. The six changes do not measure real-world defect frequency. |

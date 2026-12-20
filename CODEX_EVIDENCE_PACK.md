@@ -103,3 +103,12 @@ The owner asked whether a small AI-written smoke test already solved the problem
 | Originality | Two decisions on the same cart. Flag a changed discount for human review. Repair a known status tuple only if the underlying quote is unchanged. |
 
 Six seeded changes and one reordered-key control produced 1/6 detections for status, 4/6 for status plus a price assertion, 6/6 for equality and 6/6 for RepoShift. All accepted the control. No language model was benchmarked. These results demonstrate a repeatable process and do not establish broader detection superiority.
+
+## Phase 9 | Can an existing test catch a lost entitlement?
+
+[Integration guide](docs/pytest-integration.md) | [Project skill](.agents/skills/reposhift/SKILL.md) | [Private CI evidence](https://github.com/chinmaykapkar/reposhift/actions/runs/50665647231)
+
+- Lifecycle and Codex fit. Codex turned the manual JSON exporter into an explicit fixture and project-local setup command. The first tests exposed missing onboarding. Later regressions caught false success with collection-only and hidden-terminal skips. Both now block.
+- Differentiation. A real Flask test client supplied the original synthetic subscription cases. An equivalent FastAPI version passed. A candidate with reduced team seats still returned 200. Ordinary status checks passed, while RepoShift failed and reported the precise field. Existing assertions stayed in place.
+- Craft. A fresh Linux wheel installation reproduced the checked-in skill. All 68 controller tests, six separate integration and replay cases, the subscription exercise and browser checks passed. Candidate comparison uses memory. The portable skill workflow was exercised manually. No automatic session discovery or independent user adoption is claimed.
+- Recommended High for preventing false passes and protecting baselines. Medium for onboarding and instructions. [FILL IN: actual Phase 9 model and reasoning effort from session history]

@@ -145,3 +145,10 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Initial pytest -q tests/unit/test_adoption.py yielded 3 failures and 4 incidental passes before the plugin existed. After implementation 7 passed. Additional tests reproduced two false successes under collection-only and disabled terminal reporting. Removed the quiet flag that masked the latter, blocked collection-only mode and tracked skip events independently of terminal output. All 10 adoption cases passed.
 - .\dev.cmd build --wheel --out-dir build/phase9 produced 0.2.0. Checked the archive for the skill and installed it into a separate local consumer environment. reposhift init created project-local files, git check-ignore confirmed baseline exclusion, and the synthetic CLI comparison found discount-threshold /body/total. No Codex session auto-discovery claim.
 - Ruff format and lint passed on 41 files. pytest -q passed 68 with 3 local Docker skips. A private Docker job now exercises real client adapters with a synthetic subscription example. Hosted status pending verification.
+
+## 018 - Verify / Document - Adoption rehearsal
+
+- gh run view 50665647231 --log confirmed 68 controller passes, six additional integration, end-to-end and generated checks, browser verification, a fresh installed skill comparison and the isolated subscription scenario. Pages was skipped.
+- The synthetic consumer captured two Flask cases twice, accepted the compatible FastAPI version and passed ordinary HTTP checks on the changed version. The in-memory comparison then exited 1 and identified team /body/limits/seats. The container used no host mounts or execution network.
+- Read the project skill and followed its file-based workflow using .\dev.cmd run --locked reposhift check with the consumer baseline and --json. The seeded candidate matched 2/3 and flagged discount-threshold /body/total. The control matched 3/3. Baseline bytes were unchanged. Automatic skill selection in a new Codex session and external adoption remain unverified.
+- Recommended Medium for developer documentation and Low for verified metrics. Actual settings unknown.

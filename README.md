@@ -6,7 +6,33 @@ A cart reaches the $30 discount threshold. Yesterday it cost $29 after shipping.
 
 **RepoShift is an installable Python CLI for checking API behavior across upgrades.** Save two stable sets of replies from your existing tests. Check every proposed change against them. Get a case name, the field that changed and an exit code your CI job can enforce.
 
-[Try your own API](docs/using-reposhift.md) | [Watch the migration](#watch-the-checkout-recover) | [Judge guide](docs/judge-guide.md) | [Verified build](https://github.com/chinmaykapkar/reposhift/actions/runs/50663739197)
+[Add to pytest](docs/pytest-integration.md) | [Use JSON files](docs/using-reposhift.md) | [Watch the migration](#watch-the-checkout-recover) | [Judge guide](docs/judge-guide.md) | [Verified build](https://github.com/chinmaykapkar/reposhift/actions/runs/50665647231)
+
+## Already using pytest?
+
+Keep the HTTP assertion you already have. Add the fixture and tell it which response to check.
+
+```diff
+-def test_team(client):
++def test_team(client, reposhift):
+     reply = client.get("/plans/team")
+     assert reply.status_code == 200
++    reposhift("team", reply)
+```
+
+After installing the wheel, run `reposhift init` in the project. It adds the [Codex skill](.agents/skills/reposhift/SKILL.md) and a local ignore rule for captures. Load the plugin explicitly with `-p reposhift.pytest_plugin` or register it in the root conftest.py. Save two trusted runs once. Then check responses in memory on each proposed change.
+
+```sh
+python -m pytest -p reposhift.pytest_plugin --reposhift-check .reposhift/approved.json
+```
+
+**What this catches.** Our [subscription example](examples/subscription/test_plans.py) moved from a Flask test client to a FastAPI test client. Identical behavior passed. When the team plan dropped from five seats to three, both HTTP assertions still passed. RepoShift identified `team /body/limits/seats value` and failed the comparison. This is a controlled example using real test clients.
+
+[Install and capture your first baseline](docs/pytest-integration.md) | [See the verified run](https://github.com/chinmaykapkar/reposhift/actions/runs/50665647231)
+
+In an initialized Codex project, try this prompt after creating the reference.
+
+> $reposhift Check the candidate against .reposhift/approved.json. Explain changed fields and missing cases. Keep the baseline and existing assertions intact.
 
 ## Try the price regression in three commands
 
@@ -51,6 +77,7 @@ All accepted a control with reordered object keys. This small experiment compare
 | What ships | What it can do today |
 | --- | --- |
 | **Python 3.12 wheel** | Run `freeze` and `check` on your own sanitized JSON captures from any framework. Run `analyze` on local Flask source. |
+| **Optional pytest plugin and Codex skill** | Record existing JSON responses, compare against a trusted baseline and guide a review. |
 | **Source checkout and Docker** | Characterize reviewed samples, migrate greeting and checkout, repair one proven tuple pattern, export a patch and rerun generated tests. |
 | **Offline dashboard** | Walk through the checkout recovery and match a completed checkout report. The CLI performs execution. |
 

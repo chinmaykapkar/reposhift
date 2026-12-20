@@ -2,7 +2,7 @@
 
 ## Mission and scope
 
-Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 8 delivers a portable JSON comparison CLI alongside the bounded Docker migration demo. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
+Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 9 adds project-local onboarding, a Codex skill and an opt-in pytest plugin. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
 
 Start with local Flask applications using a module-level app, literal GET routes, simple path parameters and JSON responses. Support one goal, Flask to FastAPI. Flag factories, blueprints, sessions, database dependencies and dynamic registration for manual review. A skipped route prevents a full success claim. Add public GitHub snapshots after the local flow works.
 
@@ -110,4 +110,10 @@ gate.py validates JSON captures, checks baseline integrity and computes typed fi
     .\dev.cmd run --locked reposhift check runs/approved.json examples/checkout/new.json --json
     .\dev.cmd build --wheel --out-dir build/wheels
 
-The example check intentionally returns 1. Use a fresh filename for each freeze. Verify the wheel independently of the editable checkout. Only the comparison commands and the static scanner are intended for installed use. Do not claim universal migration support or superiority over AI-generated tests. The [judge guide](docs/judge-guide.md) explains the two distinct examples.
+The example check intentionally returns 1. Use a fresh filename for each freeze. Verify the wheel independently of the editable checkout. The installed wheel supports init, comparison, pytest integration and static analysis. Docker migration requires the source checkout. Do not claim universal migration support or superiority over AI-generated tests. The [judge guide](docs/judge-guide.md) explains the two distinct examples.
+
+## Project adoption
+
+The packaged src/reposhift/SKILL.md must match .agents/skills/reposhift/SKILL.md. Keep installation project-local with reposhift init and refuse overwrites. Do not auto-register the pytest plugin. The opt-in fixture reads a synthetic response already provided by an authorized test. Never issue requests or modify an approved baseline. Use a serial test selection and stop on missing or skipped cases. The plugin does not redact response bodies.
+
+Use .\dev.cmd run --locked reposhift init --dry-run and .\dev.cmd run --locked pytest -q tests/unit/test_adoption.py. Include examples/subscription in both Ruff checks. Never run the subscription client suite on the host. Private CI builds that test image from a minimal context containing only the reviewed adapter test, script, Dockerfile, hashed requirements and wheel. It runs without network or host mounts and discards the captures. See docs/pytest-integration.md for consumer usage.
