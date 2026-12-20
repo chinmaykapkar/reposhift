@@ -22,6 +22,22 @@ jobs:
       - run: uv run --locked ruff format --check src tests fixtures tools sandbox
       - run: uv run --locked ruff check src tests fixtures tools sandbox
       - run: uv run --locked pytest -q tests/unit
+      - name: Verify installable CLI and compare regression checks
+        run: |
+          uv run --locked python tools/compare_checks.py
+          uv build --wheel --out-dir build/wheels
+          uv venv build/consumer/env --python 3.12
+          uv pip install --python build/consumer/env/bin/python build/wheels/*.whl
+          cp examples/checkout/*.json build/consumer/
+          cd build/consumer
+          env/bin/reposhift freeze old-a.json old-b.json --out baseline.json
+          env/bin/reposhift check baseline.json old-b.json
+          status=0
+          env/bin/reposhift check baseline.json new.json --json || status=$?
+          test "$status" -eq 1
+          status=0
+          env/bin/reposhift check baseline.json missing.json || status=$?
+          test "$status" -eq 2
       - name: Prepare isolated Flask runtime
         run: |
           docker build -t reposhift-flask:ci sandbox

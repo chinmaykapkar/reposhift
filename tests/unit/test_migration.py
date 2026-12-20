@@ -70,4 +70,6 @@ def test_target_drift(monkeypatch, tmp_path: Path):
     assert verification.migrate(folder, "legacy", "target", tmp_path) == 1
     assert (tmp_path / "baseline.json").read_text() == data
     assert json.loads((tmp_path / "report.json").read_text())["status"] == "drift"
+    fields = json.loads((tmp_path / "report.json").read_text())["history"][0]["fields"]
+    assert {field["path"] for field in fields} == {"/body/hello", "/body/name"}
     assert not (tmp_path / "patched").exists()

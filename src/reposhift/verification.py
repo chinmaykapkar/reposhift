@@ -6,6 +6,7 @@ import platform
 import subprocess
 from pathlib import Path
 
+from .gate import differences as field_changes
 from .harness import canonical, validate, verify
 from .migration import rewrite
 from .pipeline import characterize, reviewed
@@ -155,6 +156,11 @@ def migrate(folder: Path, legacy: str, target: str, out: Path) -> int:
                     "sha256": checksum(after),
                     "passed": count - len(differences),
                     "differences": differences,
+                    "fields": [
+                        {"case": a["id"], "path": path, "kind": kind}
+                        for a, b in differences
+                        for path, kind in field_changes(a, b)
+                    ],
                 }
             )
             if not differences:

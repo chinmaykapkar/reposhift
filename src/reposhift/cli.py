@@ -8,15 +8,20 @@ import typer
 
 from reposhift.analysis import analyze as inventory
 
+from .gate_cli import check, freeze
 from .pipeline import characterize as capture
 from .verification import migrate as execute_migration
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
 
+app.command()(freeze)
+app.command()(check)
+
+
 @app.callback()
 def main() -> None:
-    """Inspect Flask applications before migrating to FastAPI."""
+    """Check API behavior across upgrades and migrate reviewed Flask samples."""
 
 
 @app.command()
@@ -38,7 +43,7 @@ def characterize(
     image: Annotated[str, typer.Option()],
     out: Annotated[Path, typer.Option()],
 ) -> None:
-    """Freeze repeatable GET observations from a reviewed Docker fixture."""
+    """Freeze repeatable GET observations from a reviewed Docker fixture (source checkout only)."""
     try:
         count = capture(path, image, out)
     except (ValueError, OSError, subprocess.SubprocessError, KeyError) as error:
@@ -55,7 +60,7 @@ def migrate(
     image: Annotated[str, typer.Option(envvar="REPOSHIFT_IMAGE")],
     target_image: Annotated[str, typer.Option(envvar="REPOSHIFT_TARGET_IMAGE")],
 ) -> None:
-    """Rewrite a reviewed Flask sample and verify a freshly applied patch."""
+    """Rewrite a reviewed Flask sample and verify its patch (source checkout only)."""
     if goal != "flask-to-fastapi":
         raise typer.BadParameter("expected flask-to-fastapi")
     try:
@@ -70,6 +75,8 @@ def migrate(
             typer.echo(
                 f"Run {i + 1} ({run['stage']}): {run['passed']}/{report['cases']} matched"
             )
+            for field in run["fields"]:
+                typer.echo(f"  {field['case']}  {field['path']}  {field['kind']}")
             if i < len(report["repairs"]):
                 repair = report["repairs"][i]
                 typer.echo(f"Repair {repair['case']}: {repair['rule']}")

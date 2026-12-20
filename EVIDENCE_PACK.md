@@ -124,3 +124,11 @@ Append entries in execution order. Keep failures visible and link fixes to their
 
 - gh run view 50662759685 --log-failed showed all 45 pytest cases passed across the hosted stages. The Playwright 1.55.0 browser installer rejected ubuntu26.04-x64 before launching. The hosted browser comparison remained unverified on that run.
 - Recommended Medium for environment compatibility. Actual setting unavailable. Pin only the build job to ubuntu-24.04 for the existing Chromium shell. Retain the full browser regression suite, real report import and byte comparison. Rerun via push.
+
+## 015 - Retrospect / Implement - A reusable check beyond the migration demo
+
+- Question. Can a good prompt write a smoke test? Yes. The previous fixture allowlist meant teams could not check their own responses. Preserve the sandbox boundary and accept sanitized data from existing suites through freeze and check instead.
+- Recommended High for baseline validation, path and coverage semantics. Medium for packaging and diagnostics. Actual session effort unavailable.
+- Initial pytest -q tests/unit/test_gate.py produced eight failures. Eight negative cases already exited 2 because commands were missing, so those were not evidence of valid rejection. Tests passed after implementation. Added status, header and result-limit checks.
+- uv run --locked python tools/compare_checks.py measured 1/6 status, 4/6 status plus one price assertion, 6/6 full equality and 6/6 RepoShift. All accepted reordered keys. This is a controlled example and no model comparison was performed.
+- .\dev.cmd build --wheel --out-dir build/wheels succeeded. uv warned about a local cache in the project. Inspected archive entries and found only package files and distribution metadata. Installed the wheel in a separate environment under build/consumer-* and ran its Windows launcher outside the source directories. Clean, changed and absent inputs returned 0, 1 and 2. The discount-threshold example identified /body/total with 2/3 cases matching. No customer values were printed.

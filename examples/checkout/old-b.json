@@ -1,0 +1,5 @@
+{
+  "shipping": {"body":{"standard":4},"status":200},
+  "discount-threshold": {"body":{"currency":"USD","total":29},"status":200},
+  "regular": {"body":{"currency":"USD","total":19},"status":200}
+}
