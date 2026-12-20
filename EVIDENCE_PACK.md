@@ -138,3 +138,10 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - gh run view 50663739197 --log verified e73ebe3. The clean Linux wheel check passed. Hosted pytest stages passed 58 unit, one integration, two end-to-end and three generated tests. Chromium checked the dashboard and real Docker output. Pages upload and deployment stayed off.
 - Added a three-minute rehearsal, a capture adapter example, baseline handling instructions and the honest comparison to snapshot equality. Updated the README, guide and judging pack. Recommended Medium for positioning and Low for metadata, actual effort unverified.
 - Remaining evidence depends on owner session records and publication approval. No external adoption claim. Local files remain under the workspace. The package and local walkthrough are intended for private review.
+
+## 017 - Test / Implement / Debug - Project adoption
+
+- Codex added a project-local skill, a non-overwriting init command and an explicit pytest fixture for existing synthetic JSON client responses. Recommended High for baseline separation and incomplete runs. Medium for setup and packaging. Actual settings unverified.
+- Initial pytest -q tests/unit/test_adoption.py yielded 3 failures and 4 incidental passes before the plugin existed. After implementation 7 passed. Additional tests reproduced two false successes under collection-only and disabled terminal reporting. Removed the quiet flag that masked the latter, blocked collection-only mode and tracked skip events independently of terminal output. All 10 adoption cases passed.
+- .\dev.cmd build --wheel --out-dir build/phase9 produced 0.2.0. Checked the archive for the skill and installed it into a separate local consumer environment. reposhift init created project-local files, git check-ignore confirmed baseline exclusion, and the synthetic CLI comparison found discount-threshold /body/total. No Codex session auto-discovery claim.
+- Ruff format and lint passed on 41 files. pytest -q passed 68 with 3 local Docker skips. A private Docker job now exercises real client adapters with a synthetic subscription example. Hosted status pending verification.

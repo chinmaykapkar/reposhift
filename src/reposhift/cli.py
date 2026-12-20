@@ -9,12 +9,14 @@ import typer
 from reposhift.analysis import analyze as inventory
 
 from .gate_cli import check, freeze
+from .onboarding import init
 from .pipeline import characterize as capture
 from .verification import migrate as execute_migration
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
 
+app.command()(init)
 app.command()(freeze)
 app.command()(check)
 

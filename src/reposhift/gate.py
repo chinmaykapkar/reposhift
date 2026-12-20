@@ -154,7 +154,7 @@ def compare(expected: dict, actual: dict) -> dict:
     }
 
 
-def check_files(baseline: Path, candidate: Path) -> dict:
+def check_rows(baseline: Path, candidate: dict) -> dict:
     frozen = read(baseline)
     identity = frozen.pop("digest", None)
     if (
@@ -163,4 +163,8 @@ def check_files(baseline: Path, candidate: Path) -> dict:
         or identity != digest(frozen)
     ):
         raise ValueError("invalid baseline or digest mismatch")
-    return {**compare(frozen["expected"], read(candidate)), "digest": identity}
+    return {**compare(frozen["expected"], candidate), "digest": identity}
+
+
+def check_files(baseline: Path, candidate: Path) -> dict:
+    return check_rows(baseline, read(candidate))

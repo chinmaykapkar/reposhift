@@ -19,8 +19,8 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install uv==0.14.0
       - run: uv sync --locked
-      - run: uv run --locked ruff format --check src tests fixtures tools sandbox
-      - run: uv run --locked ruff check src tests fixtures tools sandbox
+      - run: uv run --locked ruff format --check src tests fixtures tools sandbox examples/subscription
+      - run: uv run --locked ruff check src tests fixtures tools sandbox examples/subscription
       - run: uv run --locked pytest -q tests/unit
       - name: Verify installable CLI and compare regression checks
         run: |
@@ -30,6 +30,8 @@ jobs:
           uv pip install --python build/consumer/env/bin/python build/wheels/*.whl
           cp examples/checkout/*.json build/consumer/
           cd build/consumer
+          env/bin/reposhift init
+          cmp .agents/skills/reposhift/SKILL.md ../../.agents/skills/reposhift/SKILL.md
           env/bin/reposhift freeze old-a.json old-b.json --out baseline.json
           env/bin/reposhift check baseline.json old-b.json
           status=0
@@ -38,6 +40,17 @@ jobs:
           status=0
           env/bin/reposhift check baseline.json missing.json || status=$?
           test "$status" -eq 2
+      - name: Verify real pytest consumers in an isolated container
+        timeout-minutes: 5
+        run: |
+          set -o pipefail
+          mkdir -p build/subscription
+          cp examples/subscription/{Dockerfile,requirements.txt,run.sh,test_plans.py} build/subscription/
+          cp build/wheels/*.whl build/subscription/
+          docker build -t reposhift-adoption:ci build/subscription
+          image=$(docker image inspect reposhift-adoption:ci --format '{{.Id}}')
+          trap 'docker rm -f reposhift-adoption >/dev/null 2>&1 || true' EXIT
+          timeout 90 docker run --name reposhift-adoption --rm --pull=never --network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges --user=65534:65534 --cpus=1 --memory=256m --pids-limit=48 --tmpfs=/tmp:rw,noexec,nosuid,nodev,size=16m --log-driver=none "$image" | head -c 65536
       - name: Prepare isolated Flask runtime
         run: |
           docker build -t reposhift-flask:ci sandbox
