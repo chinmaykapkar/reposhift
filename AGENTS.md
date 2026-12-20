@@ -90,3 +90,7 @@ Update this guide whenever commands, safety rules or boundaries change. Keep COD
 | 4 | Add public GitHub input, patch replay, reports and demo | Reproduce from a clean checkout and audit evidence against the rubric |
 
 Protect the local end-to-end path first. Track route coverage separately from case pass rate. Show judges both successful recovery and an honest failure.
+
+## Submission automation
+
+Use .\dev.cmd run --locked python tools/build_demo.py to generate dist/index.html locally. Include tools alongside src tests fixtures in both Ruff checks. Keep the two synthetic fixture reports as the only Pages data. Never stage dist or a local checkout report. The Pages workflow tests main and skips upload and deployment unless the repository is public. Manual publication requires separate owner approval.

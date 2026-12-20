@@ -64,3 +64,10 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - git log --all --name-only and git ls-files showed no tracked .env files. git grep -IlEi against all three commits found no common token, private key or credential URL patterns. git check-ignore confirmed local tooling, .env variants and private key exclusions.
 - git clone --no-hardlinks into .local, uv sync --locked, uv run --locked pytest -q and the demo CLI passed at df418ef using a fresh environment. 13 passed. No application code executed from the fixture.
 - Prepared the five-criterion submission pack. Owner requested a private repository pending later publication approval.
+
+## 006 - Automate / Test - Static demonstration
+
+- Recommended Medium for report rendering and High for visibility boundaries. Actual model and effort unverified.
+- Added a second fixture and Pages workflow. Both upload and deployment require public main. Local private work remains unpublished.
+- .\dev.cmd run --locked python tools/build_demo.py emitted index.html and two JSON files. Ruff I001 on the new fixture was fixed via ruff check --fix. Formatting, lint, pytest and CLI checks passed on rerun. The new test verifies relative links, escaped HTML and both status values.
+- GitHub-hosted execution remains unverified until authentication and push. The static site cannot run Python analysis for visitors.

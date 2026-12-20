@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoShift | Flask readiness reports</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ee;color:#142e30;font:17px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:4vw 5vw}header{display:flex;justify-content:space-between;border-bottom:1px solid #aabbb1;padding-bottom:1rem;gap:1rem;flex-wrap:wrap}
+header span,h3,strong{font: bold 13px/1.6 monospace;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(2.2rem,5vw,4.6rem);letter-spacing:-.055em;line-height:1.05;margin-bottom:1rem}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin:2rem 0}
+article{background:white;border:1px solid #cad6cf;padding:clamp(18px,3vw,32px);border-radius:16px;overflow-wrap:anywhere;min-width:0}
+strong{padding:6px 10px;border-radius:6px}.candidate{background:#cdface}.blocked{background:#ffdfad}
+code,pre{font-size:.91em}pre{background:#112d30;color:#deffed;padding:16px;overflow:auto;border-radius:8px}summary,a{color:#006953;cursor:pointer;font-weight:600}details{margin:1.5rem 0 1rem}li{color:#7e4004}
+</style></head><body><main><header><b>RepoShift</b><span>Flask &rarr; FastAPI / Static analysis</span></header>
+<h1>Which routes need review?</h1>
+<p>Compare two sample apps scanned at build time. Both have a simple GET route. One also accepts POST on a shared path, which needs a migration decision.</p>
+<section><!--cards--></section>
+<p>Run the same check locally</p><pre>uv run --locked reposhift analyze fixtures/flask_demo</pre>
+<p>These reports describe source declarations. A candidate still needs runtime tests before migration.</p>
+</main></body></html>

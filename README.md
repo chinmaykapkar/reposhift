@@ -48,3 +48,11 @@ The example reports one GET route at /hello/<name>. Exit 0 means a static candid
 Python AST and graphlib power analysis. Typer exposes the CLI, dataclasses define the report, and pytest and Ruff verify it. The analyzer assumes the selected directory is the import root. It includes nested imports conservatively. It cannot confirm third-party availability, runtime registration, conditional execution or arbitrary re-exports. Unknown external module names can include misspellings.
 
 This submission implements the repository intelligence stage. Characterization tests against running Flask apps, automated FastAPI rewrites, repair loops and verified patches remain future work. The test suite validates the scanner itself.
+
+## Static report demo
+
+    uv run --locked python tools/build_demo.py
+
+Open dist/index.html locally. The builder writes two synthetic JSON reports and a self-contained comparison page. Relative links work under a project subdirectory. The demo never uploads a visitor's repository.
+
+The [Pages workflow](.github/workflows/deploy.yml) verifies pushes to main. Artifact upload and deployment require public visibility. Keep the repository private until the owner approves launch. After approval, enable GitHub Actions under Settings > Pages > Build and deployment > Source. Run the workflow from main and use the deployment URL shown by GitHub.
