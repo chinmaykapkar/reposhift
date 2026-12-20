@@ -85,3 +85,10 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - [Actions 50659973155](https://github.com/chinmaykapkar/reposhift/actions/runs/50659973155) completed successfully at afd11cf. Verified with gh run view 50659973155 --log.
 - uv run --locked pytest -q tests/unit passed 22. Docker build succeeded. uv run --locked pytest -q tests/integration passed the changing UUID rejection test. The characterize command froze and replayed one GET case. uv run --locked pytest -q runs/demo/test_characterization.py passed one generated test.
 - Recommended Low for checking logs and recording results. Actual effort unavailable. This covers only the reviewed Flask examples. No FastAPI equivalence claim.
+
+## 009 - Test / Implement - Flask to FastAPI
+
+- Recommended High for oracle integrity and fresh patch verification, Medium for CLI and image wiring. Actual settings unknown.
+- Initial pytest -q tests/unit/test_migration.py failed because reposhift.migration was absent. Added conservative source-span edits, syntax checks and a Git patch round trip. Seven rewrite and patch cases passed. Added a simulated changed response that must exit 1 without changing the frozen expectations.
+- Added isolated FastAPI dependencies with a hashed Linux lock. The container adapter shares media, header and JSON comparison rules across frameworks. Local pytest -q tests/unit passed 30. Ruff flagged loop binding and imports. Bound the converter map per handler and sorted imports.
+- CI builds both images and checks the staged target, patch replay, generated regression test and original input. Local Docker remains unavailable.

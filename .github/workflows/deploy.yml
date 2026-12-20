@@ -34,6 +34,17 @@ jobs:
         run: |
           uv run --locked reposhift characterize fixtures/flask_demo --image "$REPOSHIFT_IMAGE" --out runs/demo
           uv run --locked pytest -q runs/demo/test_characterization.py
+      - name: Prepare separate FastAPI runtime
+        run: |
+          docker build -f sandbox/FastAPI.Dockerfile -t reposhift-fastapi:ci sandbox
+          echo "REPOSHIFT_TARGET_IMAGE=$(docker image inspect reposhift-fastapi:ci --format '{{.Id}}')" >> "$GITHUB_ENV"
+      - name: Verify migration and replay the exported patch
+        run: |
+          test -n "$REPOSHIFT_TARGET_IMAGE"
+          uv run --locked pytest -q tests/e2e
+          uv run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/migration
+          uv run --locked pytest -q runs/migration/tests
+          git diff --exit-code -- fixtures
       - run: uv run --locked python tools/build_demo.py
       - uses: actions/upload-pages-artifact@v4
         if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'

@@ -9,6 +9,7 @@ import typer
 from reposhift.analysis import analyze as inventory
 
 from .pipeline import characterize as capture
+from .verification import migrate as execute_migration
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -44,3 +45,27 @@ def characterize(
         typer.echo(f"Blocked: {error}", err=True)
         raise typer.Exit(2) from error
     typer.echo(f"Baseline replay passed for {count} case(s) in {out}")
+
+
+@app.command()
+def migrate(
+    path: Path,
+    goal: Annotated[str, typer.Option()],
+    out: Annotated[Path, typer.Option()],
+    image: Annotated[str, typer.Option(envvar="REPOSHIFT_IMAGE")],
+    target_image: Annotated[str, typer.Option(envvar="REPOSHIFT_TARGET_IMAGE")],
+) -> None:
+    """Rewrite a reviewed Flask sample and verify a freshly applied patch."""
+    if goal != "flask-to-fastapi":
+        raise typer.BadParameter("expected flask-to-fastapi")
+    try:
+        code = execute_migration(path, image, target_image, out)
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError) as error:
+        typer.echo(f"Blocked: {error}", err=True)
+        raise typer.Exit(2) from error
+    if code:
+        typer.echo(f"Response changed. Inspect {out}/report.json")
+        raise typer.Exit(code)
+    typer.echo(
+        f"FastAPI matched the frozen Flask sample before and after patch application. See {out}/report.md"
+    )
