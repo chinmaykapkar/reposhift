@@ -92,3 +92,9 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Initial pytest -q tests/unit/test_migration.py failed because reposhift.migration was absent. Added conservative source-span edits, syntax checks and a Git patch round trip. Seven rewrite and patch cases passed. Added a simulated changed response that must exit 1 without changing the frozen expectations.
 - Added isolated FastAPI dependencies with a hashed Linux lock. The container adapter shares media, header and JSON comparison rules across frameworks. Local pytest -q tests/unit passed 30. Ruff flagged loop binding and imports. Bound the converter map per handler and sorted imports.
 - CI builds both images and checks the staged target, patch replay, generated regression test and original input. Local Docker remains unavailable.
+
+## 010 - Verify / Explain - Phase 5
+
+- gh run view 50660713597 --log confirmed 30 unit passes plus four separate pytest passes for flaky rejection, legacy replay, migration and exported target replay. Both Docker images built on the private runner. git diff --exit-code -- fixtures passed.
+- Replaced the scan-first demo with an offline greeting comparison and a simulated field rename. The displayed source is generated from the same migration engine. .\dev.cmd run --locked python tools/build_demo.py and pytest -q tests/unit/test_pages.py passed. The demo test checks the generated HTML and source snippets. Browser interaction was not manually verified.
+- Recommended Medium for the explanation and Low for recording run metadata. Actual session settings unavailable. Scope remains one stable synthetic GET. No repair or general repository execution.

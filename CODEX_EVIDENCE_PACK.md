@@ -1,6 +1,6 @@
 ﻿# RepoShift | Codex evidence pack
 
-Submission scope covers static Flask migration assessment and isolated characterization of reviewed samples. The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
+RepoShift migrates one reviewed Flask sample to FastAPI, checks the response and verifies the exported patch. The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
 
 ## 1. Lifecycle coverage and depth (30%)
 
@@ -43,7 +43,7 @@ A fresh local clone of df418ef installed from uv.lock, passed 13 tests and retur
 
 ## 5. Problem and originality (10%)
 
-A route decorator in a source file does not prove the running app imports that file. RepoShift pairs route discovery with dependency reachability so reviewers can see this gap before estimating a migration. The result is an inspectable shortlist of blockers. Comparisons against a migrated FastAPI app remain future work.
+A route decorator in a source file does not prove the running app imports that file. RepoShift pairs route discovery with dependency reachability so reviewers can see this gap before estimating a migration. The result is an inspectable shortlist of blockers. The reviewed greeting route now also passes a FastAPI comparison after fresh patch application.
 
 [FILL IN: maintainer feedback or a measured example, if available]
 
@@ -56,3 +56,12 @@ Local verification passed 22 unit tests. The Windows Docker daemon was unavailab
 [FILL IN: Phase 4 session prompt, actual model and effort from session history]
 
 [Verified Docker run at afd11cf](https://github.com/chinmaykapkar/reposhift/actions/runs/50659973155) passed 22 unit tests, one unstable-response integration test and one generated replay test. The stable case was GET /hello/Ada. The first two responses agreed, the frozen baseline passed a third observation and the generated pytest exercised a fourth fresh container. This verifies characterization of the reviewed Flask fixture only.
+
+## Phase 5 | What changed for Ada?
+
+The phone reads hello from the response. A rename to name would leave HTTP status 200 unchanged while breaking that lookup. The [walkthrough](README.md#one-request-three-checks) shows the real match and a simulated mismatch side by side.
+
+- Codex added failing rewrite tests before implementation, isolated the target dependencies and checked a fresh Git patch against the same saved observations. The original fixture remained unchanged.
+- [Private verification of c7df2a0](https://github.com/chinmaykapkar/reposhift/actions/runs/50660713597) passed 30 unit tests, flaky-response rejection, generated Flask replay, end-to-end migration and generated FastAPI replay. Both image builds and the demo build passed. No Pages deployment occurred.
+- The drift regression uses a simulated renamed field and verifies exit 1 without altering the baseline. The real container run verifies the matching greeting. Neither result establishes arbitrary application support.
+- Recommended High for preserving input and baseline integrity and Medium for demo and test wiring. [FILL IN: Phase 5 prompt, actual model and effort, session reference]

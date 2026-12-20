@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 
 from reposhift.analysis import analyze
+from reposhift.migration import rewrite
 
 OUT = Path("dist")
 
@@ -42,6 +43,10 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     cards = render("flask_demo", "candidate") + render("flask_blocked", "blocked")
     template = Path("tools/demo.html").read_text(encoding="utf-8")
+    before = Path("fixtures/flask_demo/app.py").read_text(encoding="utf-8")
+    template = template.replace("<!--before-->", escape(before)).replace(
+        "<!--after-->", escape(rewrite(before))
+    )
     (OUT / "index.html").write_text(
         template.replace("<!--cards-->", cards), encoding="utf-8"
     )

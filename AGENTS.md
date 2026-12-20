@@ -2,7 +2,7 @@
 
 ## Mission and scope
 
-Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 4 adds Docker characterization of reviewed fixtures. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
+Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 5 verifies a single-file Flask-to-FastAPI migration against a frozen response. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
 
 Start with local Flask applications using a module-level app, literal GET routes, simple path parameters and JSON responses. Support one goal, Flask to FastAPI. Flag factories, blueprints, sessions, database dependencies and dynamic registration for manual review. A skipped route prevents a full success claim. Add public GitHub snapshots after the local flow works.
 
@@ -33,7 +33,7 @@ Start with local Flask applications using a module-level app, literal GET routes
     fixtures/                     Small synthetic apps with known behaviors
     runs/<id>/                    Ignored output outside input tree
 
-Implemented modules include cli.py, contracts.py, analysis/__init__.py for scanning, analysis/graph.py for import resolution and analysis/routes.py for Flask readiness. pipeline.py coordinates characterization, harness.py freezes JSON observations and runner.py owns Docker. sandbox/observe.py runs only inside the prepared image. Migration remains planned. The analyze command exits 0 for a static candidate or 2 for blockers. The replay contract below applies only to future migration runs. Keep dependencies pointed toward contracts. The pipeline calls stage interfaces. Only workspace manages source copies and Git. Only runner executes subject code. Reporting reads results without changing them.
+Implemented modules include cli.py, contracts.py, analysis/__init__.py for scanning, analysis/graph.py for import resolution and analysis/routes.py for Flask readiness. pipeline.py coordinates characterization, harness.py freezes JSON observations and runner.py owns Docker. sandbox/observe.py runs only inside the prepared image. migration.py handles AST source spans, workspace.py creates isolated copies and runs Git, and verification.py coordinates staged and patched replay. The analyze command exits 0 for a static candidate or 2 for blockers. The migration command requires separate legacy and target image IDs. Automated repair remains planned. Keep dependencies pointed toward contracts. The pipeline calls stage interfaces. Only workspace manages source copies and Git. Only runner executes subject code. Reporting reads results without changing them.
 
 ## Execution contract
 
@@ -65,12 +65,12 @@ Working commands from the repository root in PowerShell (see README.md for boots
     .\dev.cmd run --locked pytest -q tests/unit
     .\dev.cmd run --locked reposhift analyze fixtures/flask_demo
 
-For characterization use the README Docker preparation steps on an authorized engine. Run tests/integration with REPOSHIFT_IMAGE set and replay the generated test. Include sandbox and tools in Ruff checks. Use only the reviewed Dockerfile image ID and digest-listed fixtures. Do not upload runs. The migration and e2e commands below are future work.
+For characterization use the README Docker preparation steps on an authorized engine. Run tests/integration with REPOSHIFT_IMAGE set and replay the generated test. Include sandbox and tools in Ruff checks. Use only the reviewed Dockerfile image ID and digest-listed fixtures. Do not upload runs. Build sandbox/FastAPI.Dockerfile as described in README and set REPOSHIFT_TARGET_IMAGE alongside REPOSHIFT_IMAGE. Limit migration to the digest-approved reviewed fixture. Never publish raw observations.
 
     docker info
     .\dev.cmd run --locked pytest -q tests/integration tests/e2e
     .\dev.cmd run --locked reposhift analyze fixtures/flask_demo
-    .\dev.cmd run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/demo
+    .\dev.cmd run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/migration
     git diff --check
     git diff --cached --check
 

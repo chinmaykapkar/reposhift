@@ -15,3 +15,6 @@ def test_static_reports(tmp_path: Path):
         data = json.loads((tmp_path / f"{name}.json").read_text(encoding="utf-8"))
         assert data["readiness"]["status"] == status
         assert data["readiness"]["skipped_routes"] == int(status == "blocked")
+    assert "Simulate a renamed field" in html
+    assert "FastAPI()" in html and "/hello/{name}" in html
+    assert "<!--after-->" not in html
