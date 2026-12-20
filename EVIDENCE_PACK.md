@@ -105,3 +105,9 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - A reviewed cart computes two notebooks at USD 15 less USD 5 plus USD 4 shipping. The Flask handler returns a quote and HTTP status. A second shipping endpoint is the unchanged control.
 - Initial pytest -q tests/unit/test_repair.py failed collection before repair.py existed. Added a tuple-specific rule, exact typed comparisons, source-span edits, a three-repair cap and stop checks for repeated failure or no progress.
 - Ruff corrected import ordering. .\dev.cmd run --locked pytest -q tests/unit passed 38 tests. Private CI must observe a genuine first-pass mismatch, one repair and successful fresh patch replay without changing the original or baseline.
+
+## 012 - Verify / Explain - Recovering the checkout response
+
+- gh run view 50661624576 --log confirmed 38 unit passes, one unstable integration pass, two end-to-end passes and three generated pytest passes. The private Docker run matched 1/2, applied one repair for GET /checkout/7, then matched 2/2 staged and 2/2 patched. The exported checkout test passed. Deployment and artifact upload were skipped.
+- Added a receipt graphic and pitch-led README with links to the fixture, rule and executable tests. The graphic abbreviates the JSON and shows a hypothetical client display. The API response shape was verified in containers. No mobile UI was tested.
+- Recommended Medium for the product explanation and Low for recording CI metadata. Actual settings unavailable. Local pytest -q passed 38 with three Docker skips. Hosted Docker results are authoritative for those checks.

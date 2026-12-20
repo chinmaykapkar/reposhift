@@ -1,6 +1,6 @@
 ﻿# RepoShift | Codex evidence pack
 
-RepoShift migrates one reviewed Flask sample to FastAPI, checks the response and verifies the exported patch. The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
+RepoShift migrates reviewed Flask examples to FastAPI, repairs a demonstrated response mismatch and verifies the exported patch. The [development log](EVIDENCE_PACK.md) records command outcomes and failures. Run git log --oneline --reverse to match milestones to source changes.
 
 ## 1. Lifecycle coverage and depth (30%)
 
@@ -65,3 +65,17 @@ The phone reads hello from the response. A rename to name would leave HTTP statu
 - [Private verification of c7df2a0](https://github.com/chinmaykapkar/reposhift/actions/runs/50660713597) passed 30 unit tests, flaky-response rejection, generated Flask replay, end-to-end migration and generated FastAPI replay. Both image builds and the demo build passed. No Pages deployment occurred.
 - The drift regression uses a simulated renamed field and verifies exit 1 without altering the baseline. The real container run verifies the matching greeting. Neither result establishes arbitrary application support.
 - Recommended High for preserving input and baseline integrity and Medium for demo and test wiring. [FILL IN: Phase 5 prompt, actual model and effort, session reference]
+
+## Phase 6 | The missing checkout total
+
+[See the product walkthrough](README.md) and [verified private Docker run](https://github.com/chinmaykapkar/reposhift/actions/runs/50661624576) at f9dad4b.
+
+| Judging criterion | What to inspect |
+| --- | --- |
+| Lifecycle | The [fixture](fixtures/flask_checkout/app.py), initially failing unit test collection, [implementation](src/reposhift/repair.py), [negative tests](tests/unit/test_repair.py) and automated replay illustrate the development loop. |
+| Codex fit | Codex identified a concrete framework mismatch, implemented source-span edits and inspected hosted results. The runtime uses a deterministic rule and requires no model access. |
+| Reasoning discipline | Recommended High for safe repair selection and termination. Medium for CLI history and the README narrative. [FILL IN: actual Phase 6 model, effort and prompt from the session] |
+| Craft | The hosted checks passed 38 unit tests, one flaky integration test, two end-to-end migrations and three generated regression tests. The full patch replay retained both responses. |
+| Originality | Checkout and shipping both return HTTP 200. Only checkout loses the named total because a Flask status tuple becomes a JSON list. The engine verifies the inner object and status before editing how the response is returned. |
+
+The first FastAPI run matched 1 of 2 cases. A single rule moved the status to the decorator. The second run and the fresh Git patch each matched 2 of 2 cases. Changing a price is outside this rule. The test does not claim that all checkout inputs or applications are covered.

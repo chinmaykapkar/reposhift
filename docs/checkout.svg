@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 444" role="img" aria-labelledby="title desc">
+<title id="title">RepoShift restores a missing checkout total</title>
+<desc id="desc">Two notebooks at fifteen dollars each, minus five dollars plus four shipping, total twenty-nine dollars. Flask returns an object. FastAPI initially returns an array. RepoShift repairs the response and checks a fresh copy.</desc>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#133630}
+.k{font:700 15px monospace;letter-spacing:1px}.h{font-size:48px;font-weight:bold;letter-spacing:-2px}
+.t{font-size:20px}.s{font-size:17px}.price{font-size:36px;font-weight:700}.mono{font:17px monospace}
+.white{fill:#fff}.green{fill:#c8fa89}.muted{fill:#b9d1c9}.red{fill:#993510}
+</style>
+<rect width="1000" height="444" rx="22" fill="#103532"/>
+<text x="38" y="43" class="green k">REPOSHIFT  /  CHECKOUT DEMO</text>
+<text x="961" y="43" text-anchor="end" class="muted k">GET /checkout/7</text>
+<text x="38" y="103" class="white h">Three 200s. One broken checkout.</text>
+<g transform="translate(36 137)">
+<rect width="284" height="248" rx="14" fill="#fff"/>
+<text x="20" y="34" class="k">01  /  FLASK</text>
+<text x="20" y="71" class="s">2 notebooks</text><text x="260" y="71" text-anchor="end" class="t">$30</text>
+<text x="20" y="101" class="s">Discount</text><text x="260" y="101" text-anchor="end" class="t">-$5</text>
+<text x="20" y="131" class="s">Shipping</text><text x="260" y="131" text-anchor="end" class="t">+$4</text>
+<path d="M20 151H264" stroke="#719e93" stroke-dasharray="5 4"/>
+<text x="20" y="184" class="s">Total</text><text x="260" y="190" text-anchor="end" class="price">$29</text>
+<text x="20" y="227" class="mono">200 OK</text></g>
+<g transform="translate(358 137)">
+<rect width="284" height="248" rx="14" fill="#ffdfca"/>
+<text x="20" y="34" class="k red">02  /  FIRST REWRITE</text>
+<text x="20" y="81" class="mono">[{"total":29}, 200]</text>
+<text x="20" y="121" class="s">The app gets a list.</text>
+<text x="20" y="146" class="s">It expects a named total.</text>
+<text x="20" y="190" class="price red">Missing</text>
+<text x="20" y="227" class="mono">200 OK</text></g>
+<g transform="translate(680 137)">
+<rect width="284" height="248" rx="14" fill="#c8fa89"/>
+<text x="20" y="34" class="k">03  /  REPAIRED</text>
+<text x="20" y="81" class="mono">{"total":29}</text>
+<text x="20" y="121" class="s">The status stays in HTTP.</text>
+<text x="20" y="146" class="s">The app can read the total.</text>
+<text x="20" y="190" class="price">$29</text>
+<text x="20" y="227" class="mono">200 OK</text></g>
+<path d="M327 260h22m-8-8 8 8-8 8M649 260h22m-8-8 8 8-8 8" stroke="#fff" stroke-width="2" fill="none"/>
+<text x="38" y="421" class="s muted">Response excerpts show only the total. The test compares the full quote and checks shipping separately.</text>
+</svg>

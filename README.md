@@ -1,109 +1,138 @@
-﻿# RepoShift
+# RepoShift
 
-**Can we upgrade the server without breaking the app on your phone?**
+### Upgrade a Flask API without losing the behavior your users depend on.
 
-Imagine a mobile app that greets Ada by reading a field called `hello`. One developer renames it to `name` during an upgrade. The server still says **200 OK**, but the greeting disappears.
+[See the repair run](https://github.com/chinmaykapkar/reposhift/actions/runs/50661624576) &nbsp; &middot; &nbsp; [Try it locally](#try-it-locally) &nbsp; &middot; &nbsp; [Build a rule](#fork-it-and-teach-it-one-more-rule) &nbsp; &middot; &nbsp; [Codex evidence](CODEX_EVIDENCE_PACK.md)
 
-RepoShift saves what the old server actually returned. It upgrades a copy, asks the same question again and checks the answer. You get a patch you can review before changing your project.
+Your team wants to move an old checkout service to FastAPI. The developer who wrote it has left. The only test checks whether the server returns **200 OK**.
 
-## One request, three checks
+Would you ship the upgrade?
 
-```mermaid
-flowchart LR
-    A["GET /hello/Ada"] --> B["Flask<br/>Save the reply"]
-    B --> C["FastAPI copy<br/>Compare the reply"]
-    C --> D["Apply the patch<br/>Check again"]
-    D --> E["Review the patch<br/>and regression test"]
+![Two notebooks cost $29 after discount and shipping. A FastAPI rewrite hides the total in a list. RepoShift restores the object the checkout expects.](docs/checkout.svg)
+
+## The bug your smoke test misses
+
+A customer buys two $15 notebooks. A $5 discount and $4 shipping make the final bill **$29**. The checkout screen reads `reply.total` to show the amount due.
+
+One line of Python changes meaning across frameworks.
+
+```python
+return quote, 200
 ```
 
-| What the phone receives | Status | Reply | Decision |
+Flask sends the quote as JSON and uses 200 as the HTTP status. In the first FastAPI rewrite, both values land in a JSON list. The math is right. The server is healthy. **The checkout screen can no longer find the total.**
+
+This happened in the [working example](fixtures/flask_checkout/app.py). You can inspect the [test that caught it](tests/e2e/test_migrate.py) and the [repair rule](src/reposhift/repair.py).
+
+## What if your old API could write its own regression test?
+
+RepoShift asks the original app what it does before editing a copy. That gives you a way to test the upgrade even if nobody wrote down the expected response.
+
+| Step | What RepoShift does | What you learn |
+| --- | --- | --- |
+| **1 &middot; Record** | Calls checkout and shipping twice in fresh Flask containers. Saves the replies and replays them once. | Are the answers stable enough to trust? |
+| **2 &middot; Migrate** | Rewrites a copy for FastAPI and sends both requests again. | Exactly which response changed? |
+| **3 &middot; Repair** | Checks the old reply, the new reply and the handler code before applying a narrow fix. | Can this difference be explained without changing business logic? |
+| **4 &middot; Verify** | Reruns both requests, applies the patch to a fresh copy and tests again. | Does the patch you will review actually work? |
+
+### The fix you would review
+
+```diff
+-@app.get("/checkout/{cart_id}")
++@app.get("/checkout/{cart_id}", status_code=200)
+ def checkout(cart_id: int):
+     # Pricing, discount and shipping calculations stay the same.
+-    return quote, 200
++    return quote
+```
+
+The repair moves the status code back into HTTP. It never hardcodes $29. If the total itself changes, this rule refuses to guess.
+
+### The result, measured in Docker
+
+| [Verified run](https://github.com/chinmaykapkar/reposhift/actions/runs/50661624576) | Checkout | Shipping | Matches |
 | --- | --- | --- | --- |
-| Original Flask app | 200 | `{"hello":"Ada"}` | Save this answer |
-| Migrated FastAPI app | 200 | `{"hello":"Ada"}` | Matches |
-| Fresh copy with the patch | 200 | `{"hello":"Ada"}` | Matches again |
-| Simulated field rename | 200 | `{"name":"Ada"}` | Stop and review |
+| First FastAPI rewrite | List instead of object | Unchanged | **1/2** |
+| After one automatic repair | $29 at `reply.total` | Unchanged | **2/2** |
+| Fresh copy with exported patch | $29 at `reply.total` | Unchanged | **2/2** |
 
-The first three rows were [verified in separate Docker runs](https://github.com/chinmaykapkar/reposhift/actions/runs/50660713597). The last row illustrates a deliberate failure in a unit test. The tool also compares media type, selected headers, array order and JSON value types.
+The comparison checks the full JSON response, status, media type and selected headers. The graphic abbreviates the receipt. The original code and expected answers stay untouched.
 
-## Demo
+**You leave with** a reviewable [Git patch](#run-the-docker-demo), a pytest regression test and a report showing the failure and every retry. Nothing is applied to your checkout.
 
-Run `uv run --locked python tools/build_demo.py`, open `dist/index.html` and select **Simulate a renamed field**. Expand the rewrite to see the real generated code. The page works offline. It illustrates the comparison without running a server.
+## Try it locally
 
-[FILL IN: public GitHub Pages URL after publication approval]
+### Explore without Docker
 
-[Contributor guide](AGENTS.md) | [Codex evidence pack](CODEX_EVIDENCE_PACK.md) | [Development log](EVIDENCE_PACK.md)
+From a fresh clone with [uv](https://docs.astral.sh/uv/) available, run the following from the repository root.
 
-**Current scope.** The scanner can inspect local Python projects. Automated migration is limited to the reviewed single-file Flask greeting demo. A changing response blocks the flaky sample. Mixed methods, database access and blueprints require manual review. Passing one request does not establish that an entire app is equivalent.
+```sh
+uv sync --locked --python 3.12
+uv run --locked reposhift analyze fixtures/flask_checkout
+uv run --locked pytest -q tests/unit
+```
 
-## Quick start
+Look for two GET routes and a `candidate` result. Try `fixtures/flask_blocked` next to see why a mixed GET/POST route needs review. Analysis reads Python source without importing the application.
 
-Use Python 3.12 and uv (tested with 0.14.0). In a fresh checkout with uv available, run these commands from the repository root.
+**Want a visual introduction?** Run `uv run --locked python tools/build_demo.py` and open `dist/index.html`. The offline greeting example lets you simulate a renamed field. The checkout demonstration below uses real containers.
 
-    uv sync --locked --python 3.12
-    uv run --locked reposhift analyze fixtures/flask_demo
-    uv run --locked pytest -q
-    uv run --locked ruff check src tests fixtures tools sandbox
-    uv run --locked ruff format --check src tests fixtures tools sandbox
+## Run the Docker demo
 
-On the original Windows workspace, keep installs and cache local. Place the official Windows x64 uv.exe in .local/bin and create .local/tmp if absent. Use the launcher in PowerShell.
+Use an authorized Linux Docker engine. Build the two isolated images from the repository root. These commands use Bash. The controller does not need Flask, FastAPI or an API key.
 
-    .\dev.cmd python install 3.12 --no-bin
-    .\dev.cmd sync --locked
-    .\dev.cmd run --locked reposhift analyze fixtures/flask_demo
-    .\dev.cmd run --locked pytest -q
+```bash
+docker build -t reposhift-flask:local sandbox
+docker build -f sandbox/FastAPI.Dockerfile -t reposhift-fastapi:local sandbox
+export REPOSHIFT_IMAGE=$(docker image inspect reposhift-flask:local --format '{{.Id}}')
+export REPOSHIFT_TARGET_IMAGE=$(docker image inspect reposhift-fastapi:local --format '{{.Id}}')
 
-## Interpret the JSON
+uv run --locked reposhift migrate fixtures/flask_checkout --goal flask-to-fastapi --out runs/checkout
+uv run --locked pytest -q runs/checkout/tests
+```
 
-| Field | What to check |
-| --- | --- |
-| files | Imports, Flask app variables and literal GET handlers with line numbers |
-| graph.dependencies | Each source file and the local modules it imports |
-| graph.cycles | Groups of mutually dependent modules, including self-imports |
-| graph.order | Dependencies first, empty if cycles exist |
-| graph.external | Imports outside the local graph and Python standard library |
-| readiness | Candidate or blocked, entry locations, supported GETs and skipped declarations |
-| issues | Review reasons including dynamic registration, blueprints, sessions and database imports |
+Use a new output directory each time. Open `runs/checkout/report.md` first. Inspect `migration.patch` beside `staged/app.py` and `patched/app.py`. Keep the generated tests, baseline, report and patched folder together. Replay requires the same controller and image IDs.
 
-The example reports one GET route at /hello/<name>. Exit 0 means a static candidate. Exit 2 means inspection is blocked or incomplete. Resolve reported issues and rerun before planning changes.
+<details>
+<summary><b>Windows workspace setup and verification commands</b></summary>
 
-## Scope and technology
+Place the official Windows x64 uv.exe in `.local/bin` and create `.local/tmp`. Use the launcher to keep tools and caches within the workspace. On the restricted Windows workspace, use private Actions for Docker unless engine storage is authorized.
 
-Python AST and graphlib power analysis. Typer exposes the CLI, dataclasses define the report, and pytest and Ruff verify it. The analyzer assumes the selected directory is the import root. It includes nested imports conservatively. It cannot confirm third-party availability, runtime registration, conditional execution or arbitrary re-exports. Unknown external module names can include misspellings.
+```powershell
+.\dev.cmd python install 3.12 --no-bin
+.\dev.cmd sync --locked
+.\dev.cmd run --locked reposhift analyze fixtures/flask_checkout
+.\dev.cmd run --locked pytest -q tests/unit
+.\dev.cmd run --locked ruff check src tests fixtures tools sandbox
+.\dev.cmd run --locked ruff format --check src tests fixtures tools sandbox
+```
 
-The rewrite engine edits only supported source spans. An unsupported declaration stops the run. Automatic repair is future work.
+After building both images on an approved engine, use PowerShell to select the immutable IDs.
 
-## Static report demo
+```powershell
+$env:REPOSHIFT_IMAGE = docker image inspect reposhift-flask:local --format '{{.Id}}'
+$env:REPOSHIFT_TARGET_IMAGE = docker image inspect reposhift-fastapi:local --format '{{.Id}}'
+.\dev.cmd run --locked reposhift characterize fixtures/flask_demo --image $env:REPOSHIFT_IMAGE --out runs/demo
+.\dev.cmd run --locked reposhift migrate fixtures/flask_checkout --goal flask-to-fastapi --out runs/checkout
+.\dev.cmd run --locked pytest -q tests/integration tests/e2e runs/checkout/tests
+```
 
-    uv run --locked python tools/build_demo.py
+</details>
 
-Open dist/index.html locally. The builder writes two synthetic JSON reports and a self-contained comparison page. Relative links work under a project subdirectory. The demo never uploads a visitor's repository.
+## Where it stops
 
-The [Pages workflow](.github/workflows/deploy.yml) verifies pushes to main. Artifact upload and deployment require public visibility. Keep the repository private until the owner approves launch. After approval, enable GitHub Actions under Settings > Pages > Build and deployment > Source. Run the workflow from main and use the deployment URL shown by GitHub.
+- **Static inspection** maps local imports, cycles and Flask routes. Dynamic registration, database access, sessions and blueprints need review.
+- **Execution** is restricted to reviewed single-file fixtures. Greeting and checkout migrate. An unstable UUID example stops before rewriting. Arbitrary production apps are outside the current demo.
+- **Repair** is deterministic and handles one observed response pattern. Unknown changes, a repeated failure, lack of progress or three repairs stop the loop. A matching sample cannot prove every input works.
+- **Migration exit codes** are `0` for verified patch replay, `1` for unresolved drift and `2` for an incomplete or blocked run. Keep raw run files private.
 
-## Characterize a reviewed Flask fixture
+## Fork it and teach it one more rule
 
-Use a Linux Docker engine with approved image storage. On the restricted Windows workspace, use the private Actions job for image preparation and execution unless Docker storage is also authorized. Never install the Flask requirements into the controller. The following commands are for a Docker-enabled development environment with the local launcher.
+Have a framework quirk that broke your migration? Turn it into a small synthetic example.
 
-    docker build -t reposhift-flask:local sandbox
-    $env:REPOSHIFT_IMAGE = docker image inspect reposhift-flask:local --format '{{.Id}}'
-    .\dev.cmd run --locked pytest -q tests/integration
-    .\dev.cmd run --locked reposhift characterize fixtures/flask_demo --image $env:REPOSHIFT_IMAGE --out runs/demo
-    .\dev.cmd run --locked pytest -q runs/demo/test_characterization.py
+1. Fork the repo and add a failing test beside [the repair tests](tests/unit/test_repair.py). Include a similar case where the engine must refuse the edit.
+2. Implement the smallest safe change in [repair.py](src/reposhift/repair.py). Keep the saved response fixed.
+3. Follow the [review and isolation guide](AGENTS.md) before enabling a new fixture. Show the failing comparison and the successful replay in your pull request.
 
-Use an unused output directory for each run. The image ID must come from the reviewed Dockerfile build. The Python base is pinned by digest and pip verifies wheel hashes. Execution never pulls an image. The demo GET /hello/Ada must produce the same observations twice and pass a third fresh replay. Inspect baseline.json and report.md under runs/demo. Keep these files private and retain the same local image for replay.
+If this catches a migration risk you recognize, **star RepoShift** and share the smallest example you wish your team had tested.
 
-The flask_flaky fixture changes a UUID on each request and must be blocked with exit 2. Only these two reviewed app.py files are eligible. An unavailable engine, drift, failed request or incomplete baseline cannot pass. A matching sample does not establish equivalence across all inputs.
-
-## Run the migration
-
-After preparing the Flask image above, build the separate FastAPI image on the same authorized Linux Docker engine. Use a new output directory each time.
-
-    docker build -f sandbox/FastAPI.Dockerfile -t reposhift-fastapi:local sandbox
-    $env:REPOSHIFT_TARGET_IMAGE = docker image inspect reposhift-fastapi:local --format '{{.Id}}'
-    .\dev.cmd run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/migration
-    .\dev.cmd run --locked pytest -q runs/migration/tests
-    .\dev.cmd run --locked pytest -q tests/e2e
-
-Open runs/migration/report.md first. Check migration.patch against the fixture root. The controller already applied it with Git to a fresh copy in patched/ and replayed the saved request. Keep baseline.json, report.json, patched/ and tests/ together with the same image IDs and controller for replay. Nothing is applied to your checkout.
-
-Exit 0 means both target comparisons passed. Exit 1 means a response differed. Check the expected and actual records in report.json. Exit 2 means the run was blocked or incomplete. A blocked baseline may stop before any output is created.
+[Architecture and guardrails](AGENTS.md) &middot; [How Codex helped](CODEX_EVIDENCE_PACK.md) &middot; [Engineering log](EVIDENCE_PACK.md) &middot; [CI workflow](.github/workflows/deploy.yml)
