@@ -119,3 +119,8 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Browser regression reproduced "Equivalent JSON key order rejected". Replaced serialized text comparison with structural comparison. Reordered keys now match. A changed shipping amount fails.
 - .\dev.cmd run --locked python tools/build_dashboard.py and .\dev.cmd run --locked --with playwright==1.55.0 python tools/check_dashboard.py passed in offline Chromium. Tested six stages at widths 320, 390, 768, 1024 and 1440, playback controls, request selection, patch download and malformed report rejection. Reviewed desktop and mobile captures.
 - .\dev.cmd run --locked pytest -q passed 39 tests with three local Docker skips. Ruff passed. The private workflow additionally supplies the fresh checkout report and compares the download to the migration patch. No browser screenshot or run report is uploaded by CI.
+
+## 014 - Debug - Hosted browser compatibility
+
+- gh run view 50662759685 --log-failed showed all 45 pytest cases passed across the hosted stages. The Playwright 1.55.0 browser installer rejected ubuntu26.04-x64 before launching. The hosted browser comparison remained unverified on that run.
+- Recommended Medium for environment compatibility. Actual setting unavailable. Pin only the build job to ubuntu-24.04 for the existing Chromium shell. Retain the full browser regression suite, real report import and byte comparison. Rerun via push.

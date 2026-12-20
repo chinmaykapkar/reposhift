@@ -87,3 +87,5 @@ The first FastAPI run matched 1 of 2 cases. A single rule moved the status to th
 Codex implemented the offline build, wrote the [patch test](tests/unit/test_dashboard.py), then used [browser checks](tools/check_dashboard.py) to reproduce and fix field-order sensitivity. Five viewport widths passed locally. The [private workflow](.github/workflows/deploy.yml) also checks the real report and downloaded patch against the container run. The only screenshot in this section's walkthrough is synthetic. Raw run outputs stay private.
 
 Recommended Medium for interface design and High for report consistency and isolation. [FILL IN: Phase 7 session prompt, model and actual reasoning effort]
+
+The [initial hosted browser attempt](https://github.com/chinmaykapkar/reposhift/actions/runs/50662759685) surfaced a runner compatibility issue after the Docker tests passed. The build job now specifies Ubuntu 24.04 for the pinned Playwright browser. The browser checks remain mandatory.
