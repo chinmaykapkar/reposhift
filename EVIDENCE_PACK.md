@@ -33,3 +33,19 @@ Append entries in execution order. Keep failures visible and link fixes to their
 - Verification. git init -b main succeeded. git add -- AGENTS.md followed by git diff --cached --check returned 0 with no whitespace errors. Git warned of future LF to CRLF conversion.
 - Commit preparation. git var GIT_AUTHOR_IDENT returned 128 because no author was configured. Use a one-command Codex identity for this documentation commit.
 - Artifacts. AGENTS.md and EVIDENCE_PACK.md only. No application tests apply yet. Stack approval gates Phase 2.
+
+## 002 - Scaffold - 2026-12-20
+
+- Approval. User approved the Python stack, Flask-to-FastAPI scope, later dashboard and optional OpenAI assistance with deterministic fallback. System tools and downloads allowed with project data in D:\Codex.
+- Codex provisioned uv 0.14.0 from PyPI, verified the wheel SHA-256 against PyPI metadata, then ran uv python install 3.12 --no-bin successfully (3.12.16).
+- Debug. PowerShell blocked dot-sourcing dev.ps1. Replaced the new script with dev.cmd without changing execution policy. .\dev.cmd lock and .\dev.cmd sync --locked passed, resolving 19 packages and building the controller locally.
+- Recommended effort. Low for package metadata and Medium for environment isolation. Actual setting unavailable.
+
+## 003 - Test / Implement - 2026-12-20
+
+- Codex wrote CLI tests first. .\dev.cmd run --locked pytest -q failed during collection as expected because reposhift.cli did not exist.
+- Implemented typed inventory records, AST-based Flask discovery, JSON CLI and a synthetic app. Recommended Medium for CLI wiring and High for static analysis boundaries. Actual effort unavailable.
+- Rerun. .\dev.cmd run --locked pytest -q passed all 5 tests in 0.72s, covering an import trap, demo, invalid Python, unrelated decorator and unsupported method. .\dev.cmd run --locked ruff check src tests fixtures passed after formatting.
+- .\dev.cmd run --locked reposhift analyze fixtures/flask_demo exited 0 with one entry, one route /hello/<name> at line 6 and no issues.
+- Limits. Static declarations only. No Docker, model calls or migration tests executed. Next milestone covers dependency resolution and isolated execution.
+- Debug. Final pytest rerun passed 5 tests in 0.26s and Ruff confirmed 6 formatted files. Git flagged mixed CRLF endings in the staged diff. Added repository line-ending rules and normalized the index.

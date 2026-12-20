@@ -2,17 +2,17 @@
 
 ## Mission and scope
 
-Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Phase 1 is documentation only. Wait for stack approval before scaffolding.
+Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 2 implements static inventory only. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
 
 Start with local Flask applications using a module-level app, literal GET routes, simple path parameters and JSON responses. Support one goal, Flask to FastAPI. Flag factories, blueprints, sessions, database dependencies and dynamic registration for manual review. A skipped route prevents a full success claim. Add public GitHub snapshots after the local flow works.
 
-## Proposed stack
+## Approved stack
 
 - Use uv to provision Python 3.12 for the controller and lock dependencies. Keep legacy and target runtimes separate from the controller.
 - Use Typer for CLI validation, pathlib for workspace handling, ast and graphlib for analysis, and the Git CLI for snapshots and patches.
 - Use pytest with Flask and FastAPI test clients behind a common request adapter. Use Ruff for formatting and linting.
-- Run subject code in disposable Docker containers. Use subprocess only to invoke trusted tools. Render JSON and Markdown reports. Defer the web UI.
-- Codex assists development, fixture design, debugging and review. The first runtime uses deterministic transformation and repair rules. Record any future model integration separately.
+- Run subject code in disposable Docker containers. Use subprocess only to invoke trusted tools. Render JSON and Markdown reports. Add the approved dashboard after the core workflow.
+- Codex assists development, fixture design, debugging and review. The first runtime uses deterministic transformation and repair rules. Add optional OpenAI-assisted repair with deterministic fallback later. Require explicit data-sharing consent before transmitting repository content.
 
 ## Planned layout and ownership
 
@@ -56,21 +56,25 @@ Keep dependencies pointed toward contracts. The pipeline calls stage interfaces.
 
 Use typed Python, small pure functions, explicit exceptions and deterministic ordering. Use snake_case for modules and functions, PascalCase for types. Keep I/O at boundaries. Add a regression test before fixing each reproduced bug. Test negative paths including drift, nondeterminism, unsupported syntax, missing Docker and exhausted repairs.
 
-Planned commands from the repository root after scaffolding
+Working commands from the repository root in PowerShell (see README.md for bootstrap)
 
-    uv python install 3.12
-    uv sync --locked
-    uv run ruff format --check .
-    uv run ruff check .
-    uv run pytest -q tests/unit
+    .\dev.cmd python install 3.12 --no-bin
+    .\dev.cmd sync --locked
+    .\dev.cmd run --locked ruff format --check src tests fixtures
+    .\dev.cmd run --locked ruff check src tests fixtures
+    .\dev.cmd run --locked pytest -q tests/unit
+    .\dev.cmd run --locked reposhift analyze fixtures/flask_demo
+
+Planned once container execution is authorized and implemented
+
     docker info
-    uv run pytest -q tests/integration tests/e2e
-    uv run reposhift analyze fixtures/flask_demo
-    uv run reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/demo
+    .\dev.cmd run --locked pytest -q tests/integration tests/e2e
+    .\dev.cmd run --locked reposhift analyze fixtures/flask_demo
+    .\dev.cmd run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/demo
     git diff --check
     git diff --cached --check
 
-Create the initial lock with uv lock before the first locked sync. Document image preparation before enabling integration tests. A skipped container suite counts as unverified.
+Keep uv.lock committed. Run .\dev.cmd lock when changing dependencies. Document image preparation before enabling integration tests. A skipped container suite counts as unverified.
 
 ## Milestone discipline
 
