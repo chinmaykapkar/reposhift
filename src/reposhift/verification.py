@@ -6,13 +6,14 @@ import platform
 import subprocess
 from pathlib import Path
 
+from . import inventory
 from .gate import differences as field_changes
 from .harness import canonical, validate, verify
 from .migration import rewrite
 from .pipeline import characterize, reviewed
 from .repair import StopPolicy, repair
 from .runner import observe
-from .workspace import apply_patch, make_patch, snapshot
+from .workspace import apply_patch, copy_store, make_patch, snapshot
 
 TEST = """from pathlib import Path
 
@@ -57,7 +58,7 @@ def save(out: Path, report: dict) -> None:
         "",
         f"Result: {report['status']}",
         "",
-        f"Sampled GET requests: {report['cases']}",
+        f"Sampled requests: {report['cases']}",
         "",
         "Only the sampled responses were compared.",
         "",
@@ -117,6 +118,12 @@ def migrate(folder: Path, legacy: str, target: str, out: Path) -> int:
         before = source.read_text(encoding="utf-8")
         if original != frozen["source"] or checksum(before) != original:
             raise ValueError("source changed")
+        if original == inventory.APP:
+            report.update(
+                store_sha256=inventory.STORE,
+                routes=8,
+                methods=["GET", "POST", "PUT", "DELETE"],
+            )
         after = rewrite(before)
         policy = StopPolicy()
         stage = "staged"
@@ -134,6 +141,8 @@ def migrate(folder: Path, legacy: str, target: str, out: Path) -> int:
                 patch = out / "migration.patch"
                 make_patch(before, after, patch)
                 path = apply_patch(source, patch, out / "patched")
+            if original == inventory.APP:
+                copy_store(source, path.parent)
             if path.read_text(encoding="utf-8") != after:
                 raise ValueError("patch did not reproduce staged code")
             report["attempts"] += 1

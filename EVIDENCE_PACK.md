@@ -187,3 +187,9 @@ High recommended for startup semantics. The analyze command found one candidate.
 [Benchmark and trial](docs/compose-benchmark.md) ? [Private Actions run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668959924)
 
 Recommended High for AST and runtime behavior, Medium for test automation, Low for logging. Actual model and effort [FILL IN: session settings]. Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.
+
+## 026 | Phase 12 | Plan
+High recommended for state isolation and coverage. Use an eight-route synthetic SQLite stock ledger. Require complete method/path coverage, two fresh captures, legacy replay, staged replay, patch and regression replay. Compare observed results only. No external human timing inferred.
+
+## 027 | Implement and test
+High recommended. The initial inventory unit test failed at unsupported initialization. Static analysis blocked SQLite and four writes. Added digest-specific handling, dependency verification and 15 ordered requests. Corrected import ordering, digest and the sandbox-only execution annotation after lint. dev.cmd run --locked pytest -q passed 78, skipped three Docker cases. Ruff check and format --check passed across 51 files. Local pattern review of 335 Git objects and tracked plus nonignored files found no matches. Docker evidence pending.

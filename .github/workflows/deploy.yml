@@ -74,6 +74,18 @@ jobs:
           uv run --locked reposhift migrate fixtures/flask_demo --goal flask-to-fastapi --out runs/migration
           uv run --locked pytest -q runs/migration/tests
           git diff --exit-code -- fixtures
+      - name: Prove inventory migration
+        timeout-minutes: 6
+        run: |
+          uv run --locked reposhift migrate fixtures/inventory --goal flask-to-fastapi --plan
+          start=$SECONDS
+          uv run --locked reposhift migrate fixtures/inventory --goal flask-to-fastapi --out runs/inventory
+          echo "Migration seconds $((SECONDS-start))"
+          jq -e '.status=="passed" and .routes==8 and .cases==15 and .skipped_routes==0 and (.repairs|length)==1 and [.history[].passed]==[14,15,15]' runs/inventory/report.json
+          jq -e '[.expected[].status]==[200,200,400,201,200,400,200,200,409,200,200,200,404,404,200] and .expected[9].body.units==5 and .expected[14].body.units==0' runs/inventory/baseline.json
+          cmp fixtures/inventory/store.py runs/inventory/patched/store.py
+          uv run --locked pytest -q runs/inventory/tests
+          git diff --exit-code -- fixtures
       - name: Benchmark Docker Awesome Compose migration
         timeout-minutes: 3
         run: |

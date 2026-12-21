@@ -35,7 +35,15 @@ def freeze(
 ) -> dict:
     if not requests or [r["id"] for r in requests] != [r["id"] for r in first]:
         raise ValueError("empty or incomplete baseline")
-    if any(not 200 <= row["status"] < 300 for row in first):
+    from . import inventory
+
+    if source == inventory.APP:
+        if requests != inventory.scenario() or any(
+            type(row["status"]) is not int or row["status"] != case["status"]
+            for row, case in zip(first, requests, strict=True)
+        ):
+            raise ValueError("unexpected inventory baseline")
+    elif any(not 200 <= row["status"] < 300 for row in first):
         raise ValueError("failed baseline request")
     if canonical(first) != canonical(second):
         raise ValueError("unstable baseline")

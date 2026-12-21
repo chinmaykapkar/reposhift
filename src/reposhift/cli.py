@@ -1,5 +1,6 @@
 import json
 import subprocess
+import uuid
 from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
@@ -58,14 +59,36 @@ def characterize(
 def migrate(
     path: Path,
     goal: Annotated[str, typer.Option()],
-    out: Annotated[Path, typer.Option()],
-    image: Annotated[str, typer.Option(envvar="REPOSHIFT_IMAGE")],
-    target_image: Annotated[str, typer.Option(envvar="REPOSHIFT_TARGET_IMAGE")],
+    out: Annotated[Path | None, typer.Option()] = None,
+    image: Annotated[str, typer.Option(envvar="REPOSHIFT_IMAGE")] = "",
+    target_image: Annotated[str, typer.Option(envvar="REPOSHIFT_TARGET_IMAGE")] = "",
+    plan: Annotated[
+        bool, typer.Option(help="Show scope and approvals without Docker execution.")
+    ] = False,
 ) -> None:
     """Rewrite a reviewed Flask sample and verify its patch (source checkout only)."""
     if goal != "flask-to-fastapi":
         raise typer.BadParameter("expected flask-to-fastapi")
     try:
+        from .inventory import APP
+        from .pipeline import reviewed
+
+        _, sha = reviewed(path)
+        if plan:
+            typer.echo(
+                "Reviewed inventory only. 8 routes, 15 ordered requests, disposable SQLite."
+                if sha == APP
+                else "Reviewed fixture. GET requests only."
+            )
+            typer.echo(
+                "Execution needs separate REPOSHIFT_IMAGE and REPOSHIFT_TARGET_IMAGE IDs. Output stays under runs/."
+            )
+            return
+        if not image or not target_image:
+            raise ValueError(
+                "Prepare both Docker images and set REPOSHIFT_IMAGE and REPOSHIFT_TARGET_IMAGE. Use --plan to preview."
+            )
+        out = out or Path("runs") / uuid.uuid4().hex
         code = execute_migration(path, image, target_image, out)
     except (ValueError, OSError, subprocess.SubprocessError, KeyError) as error:
         typer.echo(f"Blocked: {error}", err=True)

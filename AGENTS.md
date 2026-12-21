@@ -125,3 +125,7 @@ validation/ holds test probes and pinned requirements for HTTPBin and Datasette.
 ## Phase 11 migration benchmark
 
 The migration and replay commands above are implemented. The reviewed Docker Awesome Compose Flask app is the sole additional third-party fixture. Preserve upstream bytes, including tabs. Never blanket-approve a checkout. Review new hashes explicitly. Keep startup testing in the offline target container. Run Ruff on validation too. Follow the benchmark step in .github/workflows/deploy.yml for reproduction. Keep the two Pages examples synthetic.
+
+## Phase 12 inventory
+
+Only the pinned fixtures/inventory pair can use the ordered write scenario. Preserve static warnings for other database and write apps. Review both module digests and all 15 expected statuses. Each run starts with an empty tmpfs database. Use dev.cmd run --locked reposhift migrate fixtures/inventory --goal flask-to-fastapi --plan before preparing both Docker images. Run the private workflow inventory step for full replay. Never send real data or put the ledger in the Pages demo.

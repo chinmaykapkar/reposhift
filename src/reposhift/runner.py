@@ -51,6 +51,14 @@ def observe(source: Path, image: str, requests: Records, checksum: str) -> Recor
         raise ValueError("Docker unavailable")
     name = "reposhift-" + uuid.uuid4().hex
     args = command(name, source, image, requests, checksum)
+    if any("method" in case for case in requests):
+        from .inventory import STORE, checked_store, scenario
+
+        if requests != scenario():
+            raise ValueError("unreviewed requests")
+        module = checked_store(source.parent)
+        args[-3:-3] = ["--mount", f"type=bind,src={module},dst=/store.py,readonly"]
+        args.append(STORE)
     output = bytearray()
     with subprocess.Popen(
         [docker, *args],

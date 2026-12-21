@@ -56,7 +56,9 @@ def repair(code: str, expected: dict, actual: dict) -> str | None:
                 else "Ada"
             )
             path = path.replace("{" + arg.arg + "}", value)
-        if "GET " + path == expected["id"] and not re.search(r"[{}]", path):
+        if "GET " + path == expected["id"].removesuffix(" #1") and not re.search(
+            r"[{}]", path
+        ):
             candidates.append((fn, call))
     if len(candidates) != 1:
         return None

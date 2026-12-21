@@ -32,3 +32,11 @@ def apply_patch(source: Path, patch: Path, folder: Path) -> Path:
         capture_output=True,
     )
     return copy
+
+
+def copy_store(source: Path, folder: Path) -> None:
+    from .inventory import checked_store
+
+    with (folder / "store.py").open("xb") as handle:
+        handle.write(checked_store(source.parent).read_bytes())
+    checked_store(folder)
