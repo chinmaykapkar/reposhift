@@ -211,3 +211,6 @@ Medium recommended for selecting evidence and Low for Markdown changes. Linked t
 
 ## 031 | Reader walkthrough
 Medium recommended. Reordered the guide around one inventory run from baseline through patch verification. The first dashboard commit passed [all three jobs](https://github.com/chinmaykapkar/reposhift/actions/runs/50856447678). A signed-out GitHub check displayed the chart at both widths and opened the repair example. The revised Markdown passed local image, link-target and layout checks.
+
+## 032 | Build, debug and automate the Pages walkthrough
+Medium recommended for the five-step guided checkout and browser controls. The first file preview timed out on downloads. Mocked browser routing also canceled the file transfer. Switched the browser test to a loopback server limited to the three static files. dev.cmd run --locked python tools/build_demo.py and tools/check_pages.py with Playwright 1.55 passed five widths, playback, reset, field simulation and both byte comparisons. Ruff passed 52 files. pytest -q tests/unit passed 78. The public illustration links to a real [Docker run](https://github.com/chinmaykapkar/reposhift/actions/runs/50857001899).

@@ -137,3 +137,6 @@ Recommended High for AST and runtime behavior, Medium for test automation, Low f
 ## Release evidence
 
 The owner asked Codex to “Demonstrate detecting a breaking change, repairing it and rerunning tests.” See [the repair rule](src/reposhift/repair.py), [the end-to-end test](tests/e2e/test_migrate.py) and [the inventory replay](docs/inventory.md). Recommended effort describes task complexity. Historical model and effort selections were not recorded in the repository.
+
+## Interactive submission demo
+[Play the five-step walkthrough](https://chinmaykapkar.github.io/reposhift/). Codex built the illustrated receipt, translated the checkout failure into a step-by-step explanation and added [browser checks](tools/check_pages.py) before deployment. The static page simulates the sequence. The workflow separately executes the migration and verifies the patch in Docker.

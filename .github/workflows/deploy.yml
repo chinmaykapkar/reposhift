@@ -109,6 +109,8 @@ jobs:
           uv run --locked --with playwright==1.55.0 python -m playwright install chromium --only-shell
           uv run --locked --with playwright==1.55.0 python tools/check_dashboard.py runs/checkout/report.json
       - run: uv run --locked python tools/build_demo.py
+      - name: Verify Pages walkthrough and downloads
+        run: uv run --locked --with playwright==1.55.0 python tools/check_pages.py
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: github.event.repository.visibility == 'public' && github.ref == 'refs/heads/main'
         with:

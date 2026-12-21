@@ -1,58 +1,245 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RepoShift | Will the app still work?</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RepoShift · The missing checkout total</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#132f30;background:#f5f6f0;font:17px/1.55 system-ui,sans-serif}
-main{max-width:1120px;margin:auto;padding:28px 5vw 64px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding-bottom:20px;border-bottom:1px solid #c6d2c9}header b{font-size:23px;letter-spacing:-1px}
-mark{background:#caf787;color:#11372d;border-radius:8px;padding:2px 8px;margin-right:5px}
-small,h3,strong,header span{font:bold 13px/1.6 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
-h1{max-width:850px;font-size:clamp(2.45rem,5.6vw,4.6rem);line-height:1.03;letter-spacing:-.055em;margin:42px 0 15px}
-h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;letter-spacing:-.035em;margin:12px 0}
-p{margin:12px 0}main>p{max-width:720px;color:#3d5956}
-section,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.panel{background:#103636;color:#fff;border-radius:22px;padding:clamp(17px,3vw,32px);margin:28px 0}
-.panel small{color:#bef48e}.panel .pair{margin:22px 0 14px}
-.response{border:1px solid #507270;border-radius:12px;background:#194242;padding:18px}
-.response code{display:block;font-size:clamp(16px,2vw,23px);padding-top:14px}
-code,pre{font-family:ui-monospace,Consolas,monospace}pre{overflow:auto;font-size:14px;line-height:1.7;padding:18px;border-radius:10px;background:#eaf0e9}
-label{display:inline-flex;align-items:center;gap:9px;cursor:pointer;border:1px solid #70918b;border-radius:40px;padding:7px 14px;font-size:15px}
-input{width:18px;height:18px;accent-color:#b7f580}
-.result{padding:15px 18px;border-radius:12px;background:#cdf698;color:#133525}
-.bad{display:none}.panel:has(input:checked) .good{display:none}.panel:has(input:checked) .bad{display:inline}
-.panel:has(input:checked) .result{background:#ffceaa;color:#632507}
-.panel:has(input:checked) .response:last-child{border-color:#ffaf84}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0}
-.steps div{border-top:2px solid #247860;padding-top:14px}h3{color:#006b53;margin:0 0 8px}
-article,details.box{background:white;border:1px solid #d4ded6;padding:20px;border-radius:14px;overflow-wrap:anywhere;min-width:0}
-.box{margin:16px 0}summary,a{color:#006953;cursor:pointer;font-weight:650}strong{padding:6px 10px;border-radius:6px}.candidate{background:#cdface}.blocked{background:#ffdfad}
-article details{margin:16px 0}li{color:#7e4004}footer{border-top:1px solid #c6d2c9;padding-top:16px;margin-top:34px;font-size:15px}
-@media(max-width:700px){section,.pair,.steps{grid-template-columns:1fr}.panel .pair{gap:8px}header span{font-size:11px}}
-</style></head><body><main>
-<header><b><mark aria-hidden="true">&#8644;</mark> RepoShift</b><span>Flask &rarr; FastAPI</span></header>
-<h1>Will Ada still get her greeting?</h1>
-<p>A mobile app looks for a field called <code>hello</code>. If an upgrade renames it, the greeting disappears even when the server says everything worked. RepoShift checks the reply before you ship the change.</p>
-<div class="panel">
-<div class="row"><small>Interactive example &nbsp; / &nbsp; GET /hello/Ada</small>
-<label><input type="checkbox">Simulate a renamed field</label></div>
-<div class="pair">
-<div class="response"><div class="row"><b>Before &middot; Flask</b><small>200 OK</small></div><code>{"hello": "Ada"}</code></div>
-<div class="response"><div class="row"><b>After &middot; FastAPI</b><small>200 OK</small></div><code>{"<span class="good">hello</span><span class="bad">name</span>": "Ada"}</code></div>
+*{box-sizing:border-box}
+:root{--ink:#103631;--paper:#f6f7f1;--mint:#d1fa91;--edge:#d3ded5;--muted:#476560}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:0 30px 40px}
+header,.row,footer,.brand,nav,button,.actions{display:flex;align-items:center;gap:12px}
+header,.row,footer,nav{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--edge)}
+.brand{font-size:24px;font-weight:800;letter-spacing:-1px}
+button,a{font:inherit;color:inherit;font-weight:650;cursor:pointer}
+button{border:1px solid var(--edge);border-radius:12px;background:white;padding:10px 16px;justify-content:center;font-size:15px}
+button:hover:not(:disabled){border-color:#518879;box-shadow:0 2px 5px #062a2412}
+:focus-visible{outline:3px solid #14947c;outline-offset:4px}
+button:disabled{opacity:.45;cursor:default}
+a{text-underline-offset:4px}
+header a{font-size:15px;text-decoration:none;margin-left:10px}
+nav{padding:24px 0;gap:6px}
+nav button{background:none;color:var(--muted);border:none;gap:9px;padding:6px}
+nav span{font:700 14px monospace;border-radius:50%;display:grid;place-items:center;width:30px;height:30px;background:#e5eae2}
+nav i{height:1px;flex:1;background:#c4d2c9}
+nav [aria-current]{color:var(--ink)}
+nav [aria-current] span,#next{background:var(--ink);color:white}
+nav .done span{background:var(--mint)}
+.scene{display:grid;grid-template-columns:1.32fr 1fr;border-radius:26px;overflow:hidden;background:#0e332f;box-shadow:0 9px 24px #1f352411}
+.copy{display:flex;flex-direction:column;padding:40px;min-height:475px;color:#fcfff6}
+small,.tag,.label{font:700 13px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}
+.tag{color:var(--mint)}
+h1{margin:19px 0 14px;letter-spacing:-1.9px;line-height:1.06;font-size:clamp(35px,4.2vw,54px);text-wrap:balance}
+p{margin:0 0 20px}
+.copy p{font-size:18px;color:#d6e9e2}
+.trace{margin-top:auto;border-radius:15px;background:#092723;padding:16px 19px;border:1px solid #32554b}
+.trace small{color:#92cebe;font-size:11px}
+pre,code{font:15px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:7px 0 0}
+#trace span{display:block}
+.add{color:#d2ff96}.bad{color:#ffb890}
+.stage{display:grid;place-items:center;padding:32px 22px;background:radial-gradient(#4870642c 1px,transparent 1px) 0 0/16px 16px,#cfe9da}
+.receipt{background:white;box-shadow:0 14px 28px #18483c21;padding:22px 25px 27px;width:min(100%,335px);border-radius:13px 13px 0 0;position:relative}
+.receipt:after{content:"";position:absolute;top:100%;left:0;width:100%;height:10px;background:linear-gradient(135deg,white 50%,transparent 51%) 0 0/16px 10px,linear-gradient(-135deg,white 50%,transparent 51%) 0 0/16px 10px}
+.receipt small{color:var(--muted)}
+#status{font:bold 13px monospace;background:#def5d1;border-radius:30px;padding:5px 10px}
+.product{display:flex;gap:12px;align-items:center;border-block:1px dashed #b6c7bf;margin:16px 0;padding:15px 0}
+.product div{flex:1}.product b{display:block}.product span{font-size:14px;color:var(--muted)}
+.money{font-variant-numeric:tabular-nums;margin:8px 0}
+.total{border-top:1px dashed #b6c7bf;padding:14px 0;margin-top:15px;font-weight:750}
+#price{font-size:32px;letter-spacing:-1px}
+#state{padding:9px;text-align:center;border-radius:9px;background:#e7f4ee;font-size:14px;font-weight:650}
+.failure .stage{background-color:#fce1cb}
+.failure #price{color:#b73915;font-size:26px}
+.failure #state{background:#ffe4d7;color:#9d3518}
+.failure .tag{color:#ffba87}
+.success #state{background:var(--mint)}
+.controls{padding:21px 0;gap:8px}
+#next{border:none;min-width:190px}
+#progress{font-size:14px;font-weight:650;color:var(--muted)}
+footer{align-items:flex-start;padding:20px 0;border-top:1px solid var(--edge);font-size:14px;color:var(--muted)}
+footer div{max-width:680px}
+details{padding:14px 0;border-top:1px solid var(--edge)}
+summary{cursor:pointer;font-weight:650}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0}
+article,.box{min-width:0;border:1px solid var(--edge);background:white;border-radius:12px;padding:18px;overflow-wrap:anywhere}
+article pre{font-size:13px}.blocked{color:#a33c19}
+#changed,.box:has(:checked) #same{display:none}
+.box:has(:checked) #changed{display:block}
+label{cursor:pointer}
+@media(max-width:900px){
+main{padding-inline:18px}nav button{flex-direction:column;font-size:13px;gap:5px}
+.copy{padding:25px}.scene{grid-template-columns:1.16fr 1fr}
+.stage{padding:22px 14px 31px}.receipt{padding:16px}.copy p{font-size:16px}
+}
+@media(max-width:700px){
+main{padding-inline:12px}header{padding:14px 2px}.brand{font-size:20px;gap:6px}
+header a{margin:0;font-size:13px}.actions{gap:9px}
+button{font-size:14px;padding:10px}
+nav{padding:13px 0;gap:0}nav i{display:none}nav button{font-size:11px;padding:4px 1px}
+.scene,.extra{grid-template-columns:1fr}.scene{border-radius:18px}
+.copy{min-height:0;padding:20px}.trace{padding:10px 13px}
+pre,code{font-size:13px}.tag{font-size:11px}h1{margin:12px 0;font-size:32px;letter-spacing:-1px}
+.copy p{margin-bottom:14px}
+.stage{padding:14px 14px 23px}.receipt{padding:12px 16px}
+.product,.money{display:none}.total{padding:6px 0;margin-top:7px}#price{font-size:26px}
+.controls{position:sticky;bottom:0;background:var(--paper);padding:12px 0;z-index:2}
+#progress{font-size:12px}#next{min-width:0}footer{flex-direction:column}
+}
+@media(max-width:370px){#progress{display:none}header a{font-size:12px}.brand svg{width:26px}nav button{font-size:10px}}
+.scores{display:grid;gap:7px;margin-top:10px}
+.scores div{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;align-items:center;gap:9px;font-size:14px}
+.scores i{border-radius:4px;background:var(--mint);height:12px}
+.scores div:first-child i:first-of-type{background:repeating-linear-gradient(135deg,#ffba87 0 4px,#a84c24 4px 6px)}
+.scores b{font-family:monospace}
+[hidden]{display:none!important}
+@media(max-width:420px){.scores div{grid-template-columns:1.7fr .65fr .65fr auto;font-size:13px;gap:5px}}
+@media(min-width:901px){.copy{padding-block:32px}h1{font-size:clamp(36px,4vw,50px)}}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#103631" rx="10"/><path d="M7 14h21l-6-6m7 14H8l6 6" stroke="#d1fa91" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>RepoShift</div>
+<div class="actions"><button id="play">▶ Play tour</button><a href="https://github.com/chinmaykapkar/reposhift">GitHub ↗</a></div>
+</header>
+<nav aria-label="Migration steps"></nav>
+<section class="scene" aria-label="Checkout walkthrough">
+<div class="copy" aria-live="polite" aria-atomic="true">
+<div class="tag" id="tag"></div><h1></h1><p id="story"></p>
+<div class="trace"><small id="label"></small><pre id="trace"></pre>
+<div hidden class="scores">
+<div>First rewrite<i></i><i></i><b>1 / 2</b></div>
+<div>After repair<i></i><i></i><b>2 / 2</b></div>
+<div>Fresh copy<i></i><i></i><b>2 / 2</b></div>
+</div></div>
 </div>
-<div class="result" role="status"><span class="good"><b>Match.</b> The app can still read Ada's greeting. Try renaming the field above.</span><span class="bad"><b>Stop the upgrade.</b> The app expects <code>hello</code> but received <code>name</code>. Both requests still returned 200.</span></div>
+<div class="stage">
+<div class="receipt">
+<div class="row"><small>Cart #7</small><span id="status">200 OK</span></div>
+<div class="product">
+<svg width="54" height="62" viewBox="0 0 54 62" aria-hidden="true">
+<g transform="rotate(10 27 31)"><rect x="14" y="5" width="34" height="48" rx="4" fill="#206257"/><path d="M18 49h29" stroke="white" stroke-width="3"/></g>
+<g transform="rotate(-9 27 31)" stroke="#103631" stroke-width="1.6"><rect x="5" y="10" width="34" height="46" rx="4" fill="#d1fa91"/><path d="M12 10v46M5 50h34"/><rect x="17" y="20" width="16" height="11" rx="2" fill="white"/><path d="M20 24h10m-10 3h7"/></g></svg>
+<div><b>Notebooks</b><span>2 × $15.00</span></div><b>$30.00</b></div>
+<div class="row money"><span>Discount</span><b>−$5.00</b></div>
+<div class="row money"><span>Shipping</span><b>$4.00</b></div>
+<div class="row total">Order total <span id="price">$29.00</span></div>
+<div id="state"></div>
 </div>
-<h2>How RepoShift checks an upgrade</h2>
-<div class="steps">
-<div><h3>01 &middot; Remember</h3><b>Ask Flask twice.</b><p>Save the answer only if it stays the same. Test it once more before editing any code.</p></div>
-<div><h3>02 &middot; Rewrite</h3><b>Change a copy.</b><p>Convert the route to FastAPI. Send the same request in a separate container and compare the reply.</p></div>
-<div><h3>03 &middot; Prove</h3><b>Test the patch itself.</b><p>Apply the changes to a fresh copy and check again. Keep the patch, the test and a report for review.</p></div>
 </div>
-<details class="box"><summary>See the actual route rewrite</summary>
-<div class="pair"><div><h3>Flask</h3><pre><!--before--></pre></div><div><h3>FastAPI</h3><pre><!--after--></pre></div></div>
-The route notation changes. The function still returns the same field.</details>
-<details class="box"><summary>Which apps can enter the migration step?</summary>
-<p>These two static scans show why a project may need human review. The mixed GET and POST route is outside this demo's scope.</p>
-<section><!--cards--></section></details>
-<p><a href="https://github.com/chinmaykapkar/reposhift">Get RepoShift</a> &middot; <a href="https://github.com/chinmaykapkar/reposhift/blob/main/docs/inventory.md">See the 15-request migration</a></p>
-<footer>This page illustrates one synthetic request. The switch simulates a bug locally. The real comparison runs in Docker and checks status, media type, selected headers and response content. One match cannot prove every request works.</footer>
-</main></body></html>
+</section>
+<div class="row controls"><button id="back">← Back</button><span id="progress"></span><button id="next"></button></div>
+<footer><div><b>Guided simulation.</b> This page illustrates a tested Flask-to-FastAPI migration. GitHub Actions runs the containers and tests. Only the two sampled requests were checked.</div><a href="https://github.com/chinmaykapkar/reposhift/actions/runs/50857001899">View verified run ↗</a></footer>
+<details><summary>Explore another failure · A renamed field</summary>
+<div class="box"><label><input type="checkbox"> Simulate a renamed field</label>
+<p>GET /hello/Ada · The client expects <code>hello</code>.</p>
+<pre id="same">200 OK   {"hello":"Ada"}   Match</pre>
+<pre id="changed">200 OK   {"name":"Ada"}   Stop the upgrade</pre>
+<div class="extra"><pre>Flask
+<!--before--></pre><pre>FastAPI
+<!--after--></pre></div></div></details>
+<details><summary>Inspect two sample route reports</summary><div class="extra"><!--cards--></div></details>
+<noscript>Enable JavaScript for the five steps or open the verified run above.</noscript>
+</main>
+<script>
+"use strict";
+const steps = [
+  {
+    name:"Problem", tag:"RepoShift · API migration demo", title:"Would you trust a 200 OK?",
+    story:"Two notebooks cost $30. A $5 discount and $4 shipping bring the total to $29. Can the checkout still read that total after a move from Flask to FastAPI?",
+    label:"What the client reads · selected fields",
+    lines:['GET /checkout/7    {"total": 29}', 'GET /shipping      {"standard": 4}'],
+    state:"Original total visible", action:"Migrate a copy"
+  },
+  {
+    name:"Migration", tag:"Flask → FastAPI · Working copy", title:"Save the answers. Change a copy.",
+    story:"RepoShift runs both requests twice in fresh Flask containers. It saves the matching replies as a baseline and checks them again. Then it rewrites the route in a copy.",
+    label:"Route change · pricing stays the same",
+    lines:['- /checkout/<int:cart_id>', '+ /checkout/{cart_id}', '  return quote, 200'],
+    state:"$29 expected · Baseline saved", action:"Compare replies"
+  },
+  {
+    name:"Failure", tag:"Breaking change · 1 of 2 matched", title:"The server says OK. The total is missing.",
+    story:"Flask treats 200 as the HTTP status. FastAPI puts it in an array with the quote. The client looks for total on the outer object and finds nothing. Shipping still matches.",
+    label:"GET /checkout/7 · response excerpts",
+    lines:['Expected   {"total": 29}', 'Received   [{"total": 29}, 200]'],
+    state:"Client cannot read the total", action:"See automatic repair"
+  },
+  {
+    name:"Repair", tag:"Automatic repair · 2 of 2 matched", title:"The $29 total is back.",
+    story:"RepoShift checks the code, the status and every field in the quote. Only the wrapper changed. It moves the status to the route and reruns both tests. A price change would require review.",
+    label:"FastAPI patch · simplified",
+    lines:['+ @app.get("/checkout/{cart_id}",','+          status_code=200)', '- return quote, 200', '+ return quote'],
+    state:"Both responses match", action:"Verify the patch"
+  },
+  {
+    name:"Results", tag:"Verified results · 1 automatic repair", title:"A fresh copy passes both tests.",
+    story:"RepoShift applies the patch to a clean copy and tests it in a new container. Both replies match the original Flask baseline. The developer gets a patch, regression tests and a report.",
+    label:"Full response matches · checkout and shipping",
+    lines:[],
+    state:"✓ Patch verified · 2 of 2", action:"Start again"
+  }
+];
+const $ = selector => document.querySelector(selector);
+let current=0, timer=null;
+const tabs=steps.map((step,i)=>{
+  if(i) $("nav").append(document.createElement("i"));
+  const button=document.createElement("button");
+  const badge=document.createElement("span");
+  button.append(badge, step.name);
+  button.onclick=()=>go(i);
+  $("nav").append(button);
+  return button;
+});
+function render(){
+  const step=steps[current];
+  tabs.forEach((button,i)=>{
+    button.classList.toggle("done",i<current);
+    button.firstChild.textContent=i<current?"✓":i+1;
+    if(i===current) button.setAttribute("aria-current","step");
+    else button.removeAttribute("aria-current");
+  });
+  $(".scene").className="scene"+(current===2?" failure":current>2?" success":"");
+  $("#tag").textContent=step.tag;
+  $("h1").textContent=step.title;
+  $("#story").textContent=step.story;
+  $("#label").textContent=step.label;
+  $(".scores").hidden=current!==4;
+  $("#trace").hidden=current===4;
+  $("#trace").replaceChildren(...step.lines.map(line=>{
+    const span=document.createElement("span");
+    span.textContent=line;
+    span.className=line.startsWith("+")?"add":line.startsWith("-")||line.startsWith("Received")?"bad":"";
+    return span;
+  }));
+  $("#price").textContent=current===2?"Missing":"$29.00";
+  $("#state").textContent=step.state;
+  $("#progress").textContent="Step "+(current+1)+" of "+steps.length;
+  $("#back").disabled=current===0;
+  $("#next").textContent=step.action+(current===4?" ↻":" →");
+}
+function stop(){
+  clearInterval(timer);
+  timer=null;
+  $("#play").textContent=current===4?"▶ Replay":"▶ Play tour";
+}
+function go(i){
+  current=i;
+  stop();
+  render();
+}
+$("#next").onclick=()=>go((current+1)%steps.length);
+$("#back").onclick=()=>go(Math.max(0,current-1));
+$("#play").onclick=()=>{
+  if(timer!==null){stop();return;}
+  if(current===4)go(0);
+  $("#play").textContent="Ⅱ Pause";
+  timer=setInterval(()=>{
+    current++;
+    render();
+    if(current===4)stop();
+  },13000);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+render();
+</script></body></html>

@@ -29,7 +29,7 @@ Open the [Actions log](https://github.com/chinmaykapkar/reposhift/actions/workfl
 
 ## Live demo
 
-Open [the greeting example](https://chinmaykapkar.github.io/reposhift/). Select **Simulate a renamed field**. Both responses show 200. The client expects `hello` and receives `name`. The page simulates the change without running user code.
+Open [the checkout demo](https://chinmaykapkar.github.io/reposhift/). Select **Play tour**. Pause at **Failure** to see the missing total despite a 200 response. Compare the repair with the final fresh-copy result. Select **View verified run** for the Docker checks. The browser simulates the sequence without executing user code.
 
 ## Three-minute inventory walkthrough
 

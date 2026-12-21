@@ -134,7 +134,7 @@ The local dashboard shows a second migration. The checkout total disappears, but
 
 [![Checkout dashboard. The checkout total is missing while the shipping response still matches.](docs/dashboard.png)](docs/setup.md#open-the-checkout-dashboard)
 
-[Open the local dashboard](docs/setup.md#open-the-checkout-dashboard) to download the example patch. The [browser demo](https://chinmaykapkar.github.io/reposhift/) uses a smaller greeting example. Select **Simulate a renamed field** to see the failure.
+[Open the local dashboard](docs/setup.md#open-the-checkout-dashboard) to download the example patch. Select **Play tour** in the [browser demo](https://chinmaykapkar.github.io/reposhift/) to follow the five steps from the original receipt to the verified patch. The browser illustrates a tested run. GitHub Actions runs the migration.
 
 ## How we built RepoShift with Codex
 
