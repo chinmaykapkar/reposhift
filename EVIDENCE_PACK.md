@@ -205,3 +205,6 @@ Medium recommended for simplifying the README and checking release claims. The o
 
 
 The three README commands froze three stable cases, matched 3/3, then flagged discount-threshold /body/total with exit 1. The local demo build passed. A pattern scan returned zero matches across 380 historical objects and the nonignored worktree. This is a limited check.
+
+## 030 | Present the verification results
+Medium recommended for selecting evidence and Low for Markdown changes. Linked the inventory chart to the measured 14/15, 15/15 and fresh 15/15 replay. Checked local link targets and SVG parsing. Chromium previews at 390 and 970 pixels showed both images without page overflow. Increased label size after the first mobile review.
