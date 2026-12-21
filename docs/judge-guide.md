@@ -10,11 +10,11 @@ Run the [three commands in the README](../README.md#try-the-price-regression-in-
 
 ### 0:45 to 1:45 | Show an upgrade it can repair
 
-Open the offline dashboard. Press **Play walkthrough**. Pause at step 4 and switch between checkout and shipping. The quote is present but trapped inside a list. Show the repair and download the patch. No model or server is running in the page.
+Open the [offline dashboard](setup.md#open-the-checkout-dashboard). Press **Play walkthrough**. Pause at step 4 and switch between checkout and shipping. The quote is present but trapped inside a list. Show the repair and download the patch. No model or server is running in the page.
 
 ### 1:45 to 2:30 | Show the proof
 
-Open the [private Actions log](https://github.com/chinmaykapkar/reposhift/actions/runs/50665647231). Expand **Detect checkout regression, repair and replay**. The real Flask and FastAPI samples went from one of two matches to two of two after a single repair. The fresh Git patch matched again. The browser job checks that the download is byte-identical to that patch.
+Open the [Actions log](https://github.com/chinmaykapkar/reposhift/actions/workflows/deploy.yml). Expand **Detect checkout regression, repair and replay**. The real Flask and FastAPI samples went from one of two matches to two of two after a single repair. The fresh Git patch matched again. The browser job checks that the download is byte-identical to that patch.
 
 ### 2:30 to 3:00 | Answer the difficult questions
 
@@ -27,12 +27,9 @@ Open the [private Actions log](https://github.com/chinmaykapkar/reposhift/action
 | How is Codex involved? | Codex assisted design, implementation, debugging, packaging, tests and verification. The runtime is deterministic. No live model is necessary. |
 | What is left to validate? | External adoption and broader error rates. [Two released projects](release-validation.md) showed 0/36 unchanged alerts and one compatible metadata alert across 12 upgrade cases. The sample is small. |
 
-## Before public submission
+## Live demo
 
-- Keep the repository and any local package private until the owner approves publication.
-- Confirm actual model and effort settings using session records if available. Never infer them from recommendations.
-- Review public-facing evidence and current challenge requirements. After owner approval, verify repository access and the final links as a signed-out visitor. Pages currently serves the smaller sample demo only when enabled. The full checkout walkthrough stays offline.
-- Keep raw customer captures, Docker reports, local authentication and environment files out of submissions.
+Open [the greeting example](https://chinmaykapkar.github.io/reposhift/). Select **Simulate a renamed field**. Both responses show 200. The client expects `hello` and receives `name`. The page simulates the change without running user code.
 
 ## Three-minute inventory walkthrough
 

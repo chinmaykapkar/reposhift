@@ -2,7 +2,7 @@
 
 ## Mission and scope
 
-Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 9 adds project-local onboarding, a Codex skill and an opt-in pytest plugin. Keep the GitHub repository private until the owner explicitly approves publication. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
+Help a maintainer answer “Which observable API behaviors changed during this upgrade?” Deliver a reviewable patch, executable regression suite and evidence for every comparison. Stack approved. Phase 9 adds project-local onboarding, a Codex skill and an opt-in pytest plugin. The owner approved the public GitHub repository and the two-example Pages demo. Keep local reports, authentication and private observations out of Git. Keep project data, tools and temporary files under D:\Codex. Use the local dev.cmd launcher.
 
 Start with local Flask applications using a module-level app, literal GET routes, simple path parameters and JSON responses. Support one goal, Flask to FastAPI. Flag factories, blueprints, sessions, database dependencies and dynamic registration for manual review. A skipped route prevents a full success claim. Add public GitHub snapshots after the local flow works.
 

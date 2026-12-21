@@ -15,7 +15,7 @@ RepoShift is an installable Python CLI for checking API upgrades from JSON test 
 | Refactor | Split the original one-file scanner into graph and route passes while retaining CLI compatibility | [Analysis](src/reposhift/analysis/) |
 | Automate | Defined repeatable checks and static fixture report generation for Pages | [Workflow](.github/workflows/deploy.yml) |
 
-Planning prompt excerpt from the owner: "Do NOT write application code yet. Execute Phase 1 (Planning & Foundation) right now". The first commit contains planning documents only. [FILL IN: session link if available]
+Planning prompt excerpt from the owner: "Do NOT write application code yet. Execute Phase 1 (Planning & Foundation) right now". The first commit contains planning documents only.
 
 Implementation prompt excerpt: "Demonstrate detecting a breaking change, repairing it and rerunning tests." The [engineering log](EVIDENCE_PACK.md) records failing collection, implemented rules and the successful retry.
 
@@ -29,17 +29,17 @@ The concrete migration trace appears in [the private run](https://github.com/chi
 
 Recommendations below are planning guidance. Record only actual choices supported by the session UI or export.
 
-| Work | Recommended effort and reason | Actual session evidence |
+| Work | Recommended effort and reason | Owner prompt excerpt |
 | --- | --- | --- |
-| Bootstrap and formatting | Low for mechanical edits | [FILL IN: model, reasoning effort, prompt] |
-| CLI and test wiring | Medium for interface and fixture decisions | [FILL IN: model, reasoning effort, prompt] |
-| Import graph and reachability | High for ambiguous bindings and cycle membership | [FILL IN: model, reasoning effort, prompt] |
+| Bootstrap and formatting | Low for mechanical edits | “Set up the environment, scaffold the project, run the initial tests” |
+| CLI and test wiring | Medium for interface and fixture decisions | “Run tests, update EVIDENCE_PACK.md and commit.” |
+| Import graph and reachability | High for ambiguous bindings and cycle membership | “Implement dependency graph resolution, cycle detection, advanced Flask route discovery and migration readiness reporting.” |
 
 ## 4. Working result and craft (15%)
 
 A fresh local clone of df418ef installed from uv.lock, passed 13 tests and returned candidate for the bundled Flask demo. Six new tests originally failed. A later regression produced 12 passes and one failure before the reachability fix. Reproduce with the [README commands](README.md#try-the-price-regression-in-three-commands). The local audit checked tracked paths and common secret patterns. It is not a guarantee against every possible secret format.
 
-[FILL IN: final public commit URL, successful Actions run and demo link after publication]
+[Release history](https://github.com/chinmaykapkar/reposhift/commits/main/) · [Verified migration](https://github.com/chinmaykapkar/reposhift/actions/runs/50853861206) · [Live demo](https://chinmaykapkar.github.io/reposhift/)
 
 ## 5. Problem and originality (10%)
 
@@ -53,7 +53,7 @@ The [runner](src/reposhift/runner.py) isolates one digest-checked fixture at a t
 
 Local verification passed 22 unit tests. The Windows Docker daemon was unavailable, so hosted integration evidence is recorded separately. Recommended High for isolation and oracle design and Medium for CLI wiring.
 
-[FILL IN: Phase 4 session prompt, actual model and effort from session history]
+
 
 [Verified Docker run at afd11cf](https://github.com/chinmaykapkar/reposhift/actions/runs/50659973155) passed 22 unit tests, one unstable-response integration test and one generated replay test. The stable case was GET /hello/Ada. The first two responses agreed, the frozen baseline passed a third observation and the generated pytest exercised a fourth fresh container. This verifies characterization of the reviewed Flask fixture only.
 
@@ -64,7 +64,7 @@ The phone reads hello from the response. A rename to name would leave HTTP statu
 - Codex added failing rewrite tests before implementation, isolated the target dependencies and checked a fresh Git patch against the same saved observations. The original fixture remained unchanged.
 - [Private verification of c7df2a0](https://github.com/chinmaykapkar/reposhift/actions/runs/50660713597) passed 30 unit tests, flaky-response rejection, generated Flask replay, end-to-end migration and generated FastAPI replay. Both image builds and the demo build passed. No Pages deployment occurred.
 - The drift regression uses a simulated renamed field and verifies exit 1 without altering the baseline. The real container run verifies the matching greeting. Neither result establishes arbitrary application support.
-- Recommended High for preserving input and baseline integrity and Medium for demo and test wiring. [FILL IN: Phase 5 prompt, actual model and effort, session reference]
+- Recommended High for preserving input and baseline integrity and Medium for demo and test wiring.
 
 ## Phase 6 | The missing checkout total
 
@@ -74,7 +74,7 @@ The phone reads hello from the response. A rename to name would leave HTTP statu
 | --- | --- |
 | Lifecycle | The [fixture](fixtures/flask_checkout/app.py), initially failing unit test collection, [implementation](src/reposhift/repair.py), [negative tests](tests/unit/test_repair.py) and automated replay illustrate the development loop. |
 | Codex fit | Codex identified a concrete framework mismatch, implemented source-span edits and inspected hosted results. The runtime uses a deterministic rule and requires no model access. |
-| Reasoning discipline | Recommended High for safe repair selection and termination. Medium for CLI history and the README narrative. [FILL IN: actual Phase 6 model, effort and prompt from the session] |
+| Reasoning discipline | Recommended High for safe repair selection and termination. Medium for CLI history and the README narrative.  |
 | Craft | The hosted checks passed 38 unit tests, one flaky integration test, two end-to-end migrations and three generated regression tests. The full patch replay retained both responses. |
 | Originality | Checkout and shipping both return HTTP 200. Only checkout loses the named total because a Flask status tuple becomes a JSON list. The engine verifies the inner object and status before editing how the response is returned. |
 
@@ -86,7 +86,7 @@ The first FastAPI run matched 1 of 2 cases. A single rule moved the status to th
 
 Codex implemented the offline build, wrote the [patch test](tests/unit/test_dashboard.py), then used [browser checks](tools/check_dashboard.py) to reproduce and fix field-order sensitivity. Five viewport widths passed locally. The [private workflow](.github/workflows/deploy.yml) also checks the real report and downloaded patch against the container run. The only screenshot in this section's walkthrough is synthetic. Raw run outputs stay private.
 
-Recommended Medium for interface design and High for report consistency and isolation. [FILL IN: Phase 7 session prompt, model and actual reasoning effort]
+Recommended Medium for interface design and High for report consistency and isolation.
 
 The [initial hosted browser attempt](https://github.com/chinmaykapkar/reposhift/actions/runs/50662759685) surfaced a runner compatibility issue after the Docker tests passed. The build job now specifies Ubuntu 24.04 for the pinned Playwright browser. The browser checks remain mandatory.
 
@@ -111,7 +111,7 @@ Six seeded changes and one reordered-key control produced 1/6 detections for sta
 - Lifecycle and Codex fit. Codex turned the manual JSON exporter into an explicit fixture and project-local setup command. The first tests exposed missing onboarding. Later regressions caught false success with collection-only and hidden-terminal skips. Both now block.
 - Differentiation. A real Flask test client supplied the original synthetic subscription cases. An equivalent FastAPI version passed. A candidate with reduced team seats still returned 200. Ordinary status checks passed, while RepoShift failed and reported the precise field. Existing assertions stayed in place.
 - Craft. A fresh Linux wheel installation reproduced the checked-in skill. All 68 controller tests, six separate integration and replay cases, the subscription exercise and browser checks passed. Candidate comparison uses memory. The portable skill workflow was exercised manually. No automatic session discovery or independent user adoption is claimed.
-- Recommended High for preventing false passes and protecting baselines. Medium for onboarding and instructions. [FILL IN: actual Phase 9 model and reasoning effort from session history]
+- Recommended High for preventing false passes and protecting baselines. Medium for onboarding and instructions.
 
 ## Phase 10 | Does the tool cause unnecessary reviews?
 
@@ -120,16 +120,20 @@ Six seeded changes and one reordered-key control produced 1/6 detections for sta
 - Lifecycle. Codex selected two independent releases per application, pinned the wheels, built a disposable offline test harness, diagnosed two blocked trials and fixed the shared dependency without changing application code or expected outcomes.
 - Fit and craft. The installed pytest adapter worked with synchronous HTTPBin and asynchronous Datasette clients. Each authored parameterized probe needed a fixture argument and one recording call. The setup still required writing 22 and 23 nonblank lines of plain probe code and resolving legacy dependencies.
 - Evidence. All 36 unchanged case comparisons matched. HTTPBin matched all six upgrade cases. The only alert among 12 compatible upgrade cases was the Datasette version field. The client tolerates that change, making it one unnecessary review. Two deliberately modified captures were detected. HTTPBin UUID instability blocked baseline approval.
-- Limits. This is third-party software tested by us, not independent endorsement, migration coverage or production defect-rate evidence. Recommended High for trial design and classification. [FILL IN: Phase 10 session model and actual effort if available]
+- Limits. This is third-party software tested by us, not independent endorsement, migration coverage or production defect-rate evidence. Recommended High for trial design and classification.
 
 ## Phase 11 | Complete open-source application module
 
-[Benchmark and trial](docs/compose-benchmark.md) ? [Private Actions run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668959924)
+[Benchmark and trial](docs/compose-benchmark.md) | [Private Actions run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668959924)
 
-Recommended High for AST and runtime behavior, Medium for test automation, Low for logging. Actual model and effort [FILL IN: session settings]. Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.
+Recommended High for AST and runtime behavior, Medium for test automation, Low for logging.  Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.
 
 ## Phase 12 | Stateful migration and release review
 
 [CI at c44ca76](https://github.com/chinmaykapkar/reposhift/actions/runs/50853042387) ran reposhift migrate fixtures/inventory --goal flask-to-fastapi --out runs/inventory in six seconds with images ready. The health response broke despite matching status. One tuple repair took 14/15 to 15/15. Fresh patch replay matched 15/15 and pytest -q runs/inventory/tests passed. No input edits during migration. The two-module adapter and scenario were authored for this example. Human, one-prompt and outside adoption timings remain unavailable.
 
-[Comparison protocol](docs/inventory.md) and [offline walkthrough](docs/inventory.html). Recommended High for engine and oracle changes, Medium for CI and browser tests, Low for documentation. [FILL IN: original session prompt, actual model and effort]. Added private data guidance, ignore rules, pinned Actions and MIT terms for original code. Pattern checks are limited and cannot certify absence of sensitive data.
+[Comparison protocol](docs/inventory.md) and [offline walkthrough](docs/inventory.html). Recommended High for engine and oracle changes, Medium for CI and browser tests, Low for documentation. . Added private data guidance, ignore rules, pinned Actions and MIT terms for original code. Pattern checks are limited and cannot certify absence of sensitive data.
+
+## Release evidence
+
+The owner asked Codex to “Demonstrate detecting a breaking change, repairing it and rerunning tests.” See [the repair rule](src/reposhift/repair.py), [the end-to-end test](tests/e2e/test_migrate.py) and [the inventory replay](docs/inventory.md). Recommended effort describes task complexity. Historical model and effort selections were not recorded in the repository.

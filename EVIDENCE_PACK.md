@@ -186,7 +186,7 @@ High recommended for startup semantics. The analyze command found one candidate.
 
 [Benchmark and trial](docs/compose-benchmark.md) ? [Private Actions run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668959924)
 
-Recommended High for AST and runtime behavior, Medium for test automation, Low for logging. Actual model and effort [FILL IN: session settings]. Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.
+Recommended High for AST and runtime behavior, Medium for test automation, Low for logging.  Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.
 
 ## 026 | Phase 12 | Plan
 High recommended for state isolation and coverage. Use an eight-route synthetic SQLite stock ledger. Require complete method/path coverage, two fresh captures, legacy replay, staged replay, patch and regression replay. Compare observed results only. No external human timing inferred.
@@ -198,4 +198,10 @@ High recommended. The initial inventory unit test failed at unsupported initiali
 
 [CI at c44ca76](https://github.com/chinmaykapkar/reposhift/actions/runs/50853042387) ran reposhift migrate fixtures/inventory --goal flask-to-fastapi --out runs/inventory in six seconds with images ready. The health response broke despite matching status. One tuple repair took 14/15 to 15/15. Fresh patch replay matched 15/15 and pytest -q runs/inventory/tests passed. No input edits during migration. The two-module adapter and scenario were authored for this example. Human, one-prompt and outside adoption timings remain unavailable.
 
-[Comparison protocol](docs/inventory.md) and [offline walkthrough](docs/inventory.html). Recommended High for engine and oracle changes, Medium for CI and browser tests, Low for documentation. [FILL IN: original session prompt, actual model and effort]. Added private data guidance, ignore rules, pinned Actions and MIT terms for original code. Pattern checks are limited and cannot certify absence of sensitive data.
+[Comparison protocol](docs/inventory.md) and [offline walkthrough](docs/inventory.html). Recommended High for engine and oracle changes, Medium for CI and browser tests, Low for documentation. . Added private data guidance, ignore rules, pinned Actions and MIT terms for original code. Pattern checks are limited and cannot certify absence of sensitive data.
+
+## 029 | Submission preparation
+Medium recommended for simplifying the README and checking release claims. The owner authorized public GitHub and the synthetic Pages demo. Condensed the example, separated installation steps and retained verifiable prompt excerpts. Historical model settings are unavailable. Use the [release workflow](https://github.com/chinmaykapkar/reposhift/actions/workflows/deploy.yml) for the final commit and deployment outcome.
+
+
+The three README commands froze three stable cases, matched 3/3, then flagged discount-threshold /body/total with exit 1. The local demo build passed. A pattern scan returned zero matches across 380 historical objects and the nonignored worktree. This is a limited check.
