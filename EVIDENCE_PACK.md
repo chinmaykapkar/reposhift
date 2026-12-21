@@ -214,3 +214,13 @@ Medium recommended. Reordered the guide around one inventory run from baseline t
 
 ## 032 | Build, debug and automate the Pages walkthrough
 Medium recommended for the five-step guided checkout and browser controls. The first file preview timed out on downloads. Mocked browser routing also canceled the file transfer. Switched the browser test to a loopback server limited to the three static files. dev.cmd run --locked python tools/build_demo.py and tools/check_pages.py with Playwright 1.55 passed five widths, playback, reset, field simulation and both byte comparisons. Ruff passed 52 files. pytest -q tests/unit passed 78. The public illustration links to a real [Docker run](https://github.com/chinmaykapkar/reposhift/actions/runs/50857001899).
+
+## 033 | Phase 13 | Inspect and record
+Reviewed the conversation, Git history and workspace records. No historical effort metadata was recovered. Codex identified as GPT-6 for this review. Recommended High for the decision test, Medium for replay provenance and Low for link checks. Original excerpts are mapped retrospectively in CODEX_EVIDENCE_PACK.md.
+
+Used gh run view 50858487480 --log to select migration commands, case paths, counts and pytest summaries. The initial extractor missed formatted command lines. After handling terminal formatting it captured both sequences. A width assertion rejected the first local recording. A shorter fresh path and smaller type for long commands fixed it. The local dev.cmd freeze and two checks returned 0, 0 and 1 as expected. The three recordings use adjusted playback timing.
+
+## 034 | Phase 13 | Test and explain
+dev.cmd run --locked pytest -q tests/unit/test_checkout_decision.py passed both cases. The same wrapped body with only the amount changed tested the boundary between repair and refusal. Docker observations are substituted in this test. The linked hosted runs supply independent execution evidence for the positive path.
+
+Full local pytest returned 80 passed and 3 Docker skips. Ruff lint and format checks passed for 53 files. A first link check assumed every link targeted a file. The corrected check accepted directory targets and verified the mapped Git commits. The [workflow](https://github.com/chinmaykapkar/reposhift/actions/workflows/deploy.yml) runs the container tests and Pages checks.

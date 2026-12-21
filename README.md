@@ -11,6 +11,10 @@ RepoShift is a Python command-line tool that finds these changes before release.
 
 [**Try the live demo**](https://chinmaykapkar.github.io/reposhift/) · [Quick start](#try-the-price-regression-in-three-commands) · [Use pytest](#use-reposhift-in-your-project) · [Judge guide](docs/judge-guide.md)
 
+**Choose your example.** The [checkout simulation](https://chinmaykapkar.github.io/reposhift/) follows two requests and a missing $29 total. The inventory benchmark below follows 15 requests across eight routes. Both expose the same Flask return-pair problem.
+
+[Checkout CLI replay](docs/checkout-cli.gif) | [Inventory CLI replay](docs/inventory-cli.gif) | [Price check recording](docs/compare-cli.gif)
+
 ## One migration from start to finish
 
 We tested a sample inventory API with eight routes and a SQLite database. The chart shows the same 15 requests at each step.

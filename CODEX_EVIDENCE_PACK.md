@@ -27,13 +27,33 @@ The concrete migration trace appears in [the private run](https://github.com/chi
 
 ## 3. Model and reasoning discipline (20%)
 
-Recommendations below are planning guidance. Record only actual choices supported by the session UI or export.
+Phase 13 used Codex (GPT-6, as identified in this session). No explicit effort selection was visible. Earlier model and effort settings could not be verified from workspace records. The following levels describe recommended allocation. They do not prove model switches.
 
-| Work | Recommended effort and reason | Owner prompt excerpt |
+### Original requests and implementation
+
+These excerpts come from the owner conversation. The linked commits show outcomes. The mapping is retrospective.
+
+| Stage | Owner prompt excerpt | Commit |
 | --- | --- | --- |
-| Bootstrap and formatting | Low for mechanical edits | “Set up the environment, scaffold the project, run the initial tests” |
-| CLI and test wiring | Medium for interface and fixture decisions | “Run tests, update EVIDENCE_PACK.md and commit.” |
-| Import graph and reachability | High for ambiguous bindings and cycle membership | “Implement dependency graph resolution, cycle detection, advanced Flask route discovery and migration readiness reporting.” |
+| Plan | “Do NOT write application code yet. Execute Phase 1 (Planning & Foundation) right now” | [76dfc2b](https://github.com/chinmaykapkar/reposhift/commit/76dfc2b20c63f0a2baa5b0f617d842aaf90dc96c) |
+| Build | “Set up the environment, scaffold the project, run the initial tests” | [92c81d8](https://github.com/chinmaykapkar/reposhift/commit/92c81d8681b604a9170985d73e6b9278e7a65d4e) |
+| Analyze | “Implement dependency graph resolution, cycle detection, advanced Flask route discovery and migration readiness reporting.” | [df418ef](https://github.com/chinmaykapkar/reposhift/commit/df418eff66b7201034ea2142c27c05173bd57aa2) |
+| Isolate | “Proceed with Phase 4 — Docker sandboxing and characterization testing.” | [afd11cf](https://github.com/chinmaykapkar/reposhift/commit/afd11cf0cec6e6b7e5260407c9ff46c19dd65a8b) |
+| Test | “Verify migrated behavior against the frozen baseline” | [c7df2a0](https://github.com/chinmaykapkar/reposhift/commit/c7df2a001d3e089950808746a01e739a29cb15cd) |
+| Repair | “Demonstrate detecting a breaking change, repairing it and rerunning tests.” | [f9dad4b](https://github.com/chinmaykapkar/reposhift/commit/f9dad4b6259827795afe34d0f234ae3c135f7a29) |
+| Integrate | “Make RepoShift easy to integrate into existing projects and add a Codex skill.” | [d3caa09](https://github.com/chinmaykapkar/reposhift/commit/d3caa0925a1b8ac5135995542fe22e04d6a06df8) |
+| Validate | “Test RepoShift against existing open-source projects, measure integration effort and false positives” | [a55255f](https://github.com/chinmaykapkar/reposhift/commit/a55255f3004c831386c09f392a7a7560293a2468) |
+| Benchmark | “Migrate an existing open-source Flask app, measure manual intervention” | [a6f9f52](https://github.com/chinmaykapkar/reposhift/commit/a6f9f5285bfa02d8066d9242ba977b152bfbc3f6) |
+| Demonstrate | “It should take judges through the problem, migration, breaking change, automatic repair and verified results in chronological order.” | [db0965a](https://github.com/chinmaykapkar/reposhift/commit/db0965a73ef5ed600730bd9c48fa88a5e9da092b) |
+
+### Why the work required different levels of review
+
+| Recommended effort | Decision and check |
+| --- | --- |
+| Low | Link the supplied prompts to the Git history. Verify each full SHA locally instead of retyping identifiers. |
+| Medium | Separate a simulated receipt from an actual CLI run. [Judge brief](docs/judge-guide.md) links the replay to the original workflow and names both steps. |
+| High | A wrapped response could hide a price change. The [paired test](tests/unit/test_checkout_decision.py) varies only the amount. It verifies the repair, refusal, exported artifacts and unchanged baseline. |
+| High | A failed HTTPBin import was a runtime problem. [Diagnostics](https://github.com/chinmaykapkar/reposhift/commit/7e0023d) identified the removed imp module. [Pinning compatible Flasgger](https://github.com/chinmaykapkar/reposhift/commit/7845e8c) let [both comparisons run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668000569) without changing the expected results. |
 
 ## 4. Working result and craft (15%)
 

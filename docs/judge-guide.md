@@ -1,36 +1,23 @@
-# RepoShift | Three-minute judge guide
+# RepoShift | Judge brief
 
-**The question**
+**Can a migration tool tell a broken response from a changed business decision?** RepoShift checks a candidate against responses captured before an upgrade. The Python CLI works with JSON or pytest. Only reviewed examples can use automatic migration.
 
-Can an upgrade tool tell when to change code and when to stop?
+## Three minutes to verify the claim
 
-### 0:00 to 0:45 | Show an upgrade it must refuse
+| Time | What to open | What to look for |
+| --- | --- | --- |
+| 0:00–1:00 | [Play the checkout demo](https://chinmaykapkar.github.io/reposhift/) | A simulated receipt loses its $29 total despite HTTP 200. Shipping still works. |
+| 1:00–1:30 | [Checkout CLI replay](checkout-cli.gif) | The real Docker run matches 1/2, repairs the wrapper, then matches 2/2 twice. |
+| 1:30–2:00 | [Inventory CLI replay](inventory-cli.gif) | A separate SQLite example tests eight routes. Only the health response fails. The fresh patch matches 15/15. |
+| 2:00–2:30 | [Local CLI recording](compare-cli.gif) | The price comparison detects a changed total and exits 1. [Try it yourself](../README.md#try-the-price-regression-in-three-commands). |
+| 2:30–3:00 | [Prompt and decision evidence](../CODEX_EVIDENCE_PACK.md#3-model-and-reasoning-discipline-20) | Follow the original requests to commits and inspect the engineering trade-offs. |
 
-Run the [three commands in the README](../README.md#try-the-price-regression-in-three-commands). The fixture files represent three test scenarios. A missing discount changes the total from 29 to 34. HTTP status and JSON shape stay the same. Show the exact case and field, then explain why the tool must never guess whether the discount is intentional.
+## Check the source
 
-### 0:45 to 1:45 | Show an upgrade it can repair
+The [hosted run](https://github.com/chinmaykapkar/reposhift/actions/runs/50858487480) at db0965a contains **Detect checkout regression, repair and replay** and **Prove inventory migration**. The two migration GIFs render selected commands and output from those logs. The third records a separate Windows CLI run. Playback pauses were adjusted for readability. No raw response files are included.
 
-Open the [offline dashboard](setup.md#open-the-checkout-dashboard). Press **Play walkthrough**. Pause at step 4 and switch between checkout and shipping. The quote is present but trapped inside a list. Show the repair and download the patch. No model or server is running in the page.
+[Pair the two failure modes](../tests/unit/test_checkout_decision.py). A pipeline test supplies the same array wrapper twice. With $29 it permits one repair. With $34 it refuses to export a patch. The test substitutes responses for Docker and checks that the baseline bytes stay fixed.
 
-### 1:45 to 2:30 | Show the proof
+**Limits.** A full equality check also caught all six seeded changes. RepoShift adds baseline checks, missing-case detection and patch replay. The [release study](release-validation.md) exercised HTTPBin and Datasette comparison only. Independent adoption and human time savings remain unmeasured.
 
-Open the [Actions log](https://github.com/chinmaykapkar/reposhift/actions/workflows/deploy.yml). Expand **Detect checkout regression, repair and replay**. The real Flask and FastAPI samples went from one of two matches to two of two after a single repair. The fresh Git patch matched again. The browser job checks that the download is byte-identical to that patch.
-
-### 2:30 to 3:00 | Answer the difficult questions
-
-| Question | Honest answer |
-| --- | --- |
-| Could a prompt write these tests? | Yes. A full comparison script caught the same six seeded changes. RepoShift supplies the reusable CLI, baseline checks, missing-case detection and separate patch replay. |
-| What would make this unnecessary? | A team that already does stable snapshots and controlled migration replay may have little reason to adopt it. |
-| Can I use it on my own project? | Add a recording call to a trusted pytest suite or bring sanitized JSON from your test client. See [the integration guide](pytest-integration.md). The comparison works across frameworks. Arbitrary source migration is outside the reviewed fixture scope. |
-| What if the original behavior is wrong? | The baseline preserves observations. Product owners still decide correctness. |
-| How is Codex involved? | Codex assisted design, implementation, debugging, packaging, tests and verification. The runtime is deterministic. No live model is necessary. |
-| What is left to validate? | External adoption and broader error rates. [Two released projects](release-validation.md) showed 0/36 unchanged alerts and one compatible metadata alert across 12 upgrade cases. The sample is small. |
-
-## Live demo
-
-Open [the checkout demo](https://chinmaykapkar.github.io/reposhift/). Select **Play tour**. Pause at **Failure** to see the missing total despite a 200 response. Compare the repair with the final fresh-copy result. Select **View verified run** for the Docker checks. The browser simulates the sequence without executing user code.
-
-## Three-minute inventory walkthrough
-
-Open [the local tour](inventory.html), press Play and follow the stock balance. At 01:30 compare the health response shapes. At 02:30 show the fresh patch replay. [Evidence and limitations](inventory.md).
+[Implementation](../src/reposhift/verification.py) · [Engineering log](../EVIDENCE_PACK.md) · [Latest CI](https://github.com/chinmaykapkar/reposhift/actions/workflows/deploy.yml)
