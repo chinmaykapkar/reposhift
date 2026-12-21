@@ -208,3 +208,6 @@ The three README commands froze three stable cases, matched 3/3, then flagged di
 
 ## 030 | Present the verification results
 Medium recommended for selecting evidence and Low for Markdown changes. Linked the inventory chart to the measured 14/15, 15/15 and fresh 15/15 replay. Checked local link targets and SVG parsing. Chromium previews at 390 and 970 pixels showed both images without page overflow. Increased label size after the first mobile review.
+
+## 031 | Reader walkthrough
+Medium recommended. Reordered the guide around one inventory run from baseline through patch verification. The first dashboard commit passed [all three jobs](https://github.com/chinmaykapkar/reposhift/actions/runs/50856447678). A signed-out GitHub check displayed the chart at both widths and opened the repair example. The revised Markdown passed local image, link-target and layout checks.
