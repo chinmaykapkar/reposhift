@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RepoShift · The order that should fail</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:5vw 5%;background:#102d2b;color:#f5f4e9;font:18px/1.5 system-ui}header,footer{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}small,label{font:600 13px monospace;letter-spacing:1px;color:#bded92}h1{font-size:clamp(32px,5vw,62px);line-height:1.08;letter-spacing:-.04em;margin:24px 0}p{max-width:630px;color:#d3e3dc}article{padding:clamp(18px,4vw,42px);background:#f5f4e9;color:#133633;border-radius:20px;margin:32px 0}strong{font-size:clamp(28px,5vw,58px);letter-spacing:-.04em}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:600 clamp(14px,2vw,20px)/1.7 monospace}button{font:inherit;border:1px solid #7da196;border-radius:16px;color:inherit;background:none;padding:10px 16px;cursor:pointer}#play{background:#bded92;color:#102d2b}progress{width:100%;height:7px;accent-color:#bded92;margin:24px 0}button:disabled{opacity:.45}#time{font:15px monospace}
+</style>
+<header><b>RepoShift / Inventory</b><small>OFFLINE WALKTHROUGH · 03:00</small></header>
+<progress max="180" value="0" aria-label="Elapsed time"></progress>
+<main aria-live="polite"><small id="stage"></small><h1></h1><p></p><article><strong></strong><pre></pre></article></main>
+<footer><button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button><span id="time"></span></footer>
+<p>Illustration of the synthetic CI run on c44ca76. No code runs against an application here.</p>
+<script>
+const frames=[
+["The promise","Can we reserve six items when only five remain?","A warehouse upgrade must keep the same stock rules. One bad reservation can sell inventory twice.","8 routes · 2 modules","Flask  →  FastAPI\nSQLite  ·  disposable data"],
+["Characterize","Record the decisions before rewriting.","Start with a clean ledger. Run the same sequence twice. Reject unstable results and replay the frozen copy before editing.","15 requests","Create 5  →  update to 8  →  reserve 3\nRemaining stock  =  5"],
+["Check the refusal","A rejected order is a passing test.","The second reservation asks for six. The API must reject it and leave the count at five. A later delete must bring the total to zero.","409 Conflict","POST /items/1/reserve   qty 6\nGET  /stock             units 5"],
+["Detect","Every status matches. One client breaks.","A monitor expects an object with a ready flag. FastAPI serialized the Flask return pair as an array. Both servers replied 200.","14 / 15 match",'Flask     {"ready": true}\nFastAPI   [{"ready": true}, 200]'],
+["Repair","Move the status out of the body.","The repair rule checks the response, status and source together. Only the target changes. All 15 requests run again.","15 / 15 match",'@app.get("/health", status_code=200)\nreturn {"ready": True}'],
+["Verify","Does the patch work on a clean copy?","Apply the patch to fresh source and replay the entire sequence. The generated test passes too. These results cover the sampled requests only.","15 / 15 again","1 automated repair  ·  0 skipped routes\nReview migration.patch and report.md"]
+]
+const el=s=>document.querySelector(s)
+let t=0,timer=null
+function render(){
+ const i=Math.min(5,Math.floor(t/30)),f=frames[i]
+ el('#stage').textContent='0'+(i+1)+' / 06   '+f[0].toUpperCase()
+ ;['h1','p','strong','pre'].forEach((s,j)=>el(s).textContent=f[j+1])
+ el('progress').value=t
+ el('#time').textContent='0'+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+ el('#prev').disabled=i===0
+ el('#next').disabled=i===5
+ el('#play').textContent=timer?'Pause':t===180?'Replay':'Play'
+}
+function stop(){clearInterval(timer);timer=null}
+el('#play').onclick=()=>{if(timer)stop();else{if(t===180)t=0;timer=setInterval(()=>{if(++t===180)stop();render()},1000)}render()}
+for(const [s,d] of [['#prev',-1],['#next',1]])el(s).onclick=()=>{stop();t=(Math.min(5,Math.floor(t/30))+d)*30;render()}
+render()
+</script></html>

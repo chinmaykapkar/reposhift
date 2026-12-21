@@ -65,6 +65,22 @@ def check() -> None:
                 ), (width, i)
                 if width == 390 and i == 3:
                     page.screenshot(path="build/mobile.png", full_page=True)
+        page.goto(Path("docs/inventory.html").resolve().as_uri())
+        page.click("#play")
+        assert page.inner_text("#play") == "Pause"
+        page.click("#play")
+        for width in (320, 1350):
+            page.set_viewport_size({"width": width, "height": 850})
+            page.reload()
+            for i in range(6):
+                assert page.evaluate(
+                    "document.documentElement.scrollWidth <= innerWidth"
+                )
+                if i == 3:
+                    assert "14 / 15" in page.inner_text("strong")
+                if i < 5:
+                    page.click("#next")
+            assert "15 / 15 again" in page.inner_text("strong")
         assert not errors, errors
         browser.close()
         print("Dashboard checks passed at five widths")

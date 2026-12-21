@@ -33,3 +33,7 @@ Open the [private Actions log](https://github.com/chinmaykapkar/reposhift/action
 - Confirm actual model and effort settings using session records if available. Never infer them from recommendations.
 - Review public-facing evidence and current challenge requirements. After owner approval, verify repository access and the final links as a signed-out visitor. Pages currently serves the smaller sample demo only when enabled. The full checkout walkthrough stays offline.
 - Keep raw customer captures, Docker reports, local authentication and environment files out of submissions.
+
+## Three-minute inventory walkthrough
+
+Open [the local tour](inventory.html), press Play and follow the stock balance. At 01:30 compare the health response shapes. At 02:30 show the fresh patch replay. [Evidence and limitations](inventory.md).

@@ -127,3 +127,9 @@ Six seeded changes and one reordered-key control produced 1/6 detections for sta
 [Benchmark and trial](docs/compose-benchmark.md) ? [Private Actions run](https://github.com/chinmaykapkar/reposhift/actions/runs/50668959924)
 
 Recommended High for AST and runtime behavior, Medium for test automation, Low for logging. Actual model and effort [FILL IN: session settings]. Static inspection accepted Docker's Flask module. A failing startup regression drove two engine changes, module-mode observation and one direct runtime addition. Local pytest passed 72 with three Docker skips. CI ran reposhift migrate fixtures/awesome_compose --goal flask-to-fastapi --out runs/compose and pytest -q runs/compose/tests. All declared GETs matched (1/1), patch +6/-4, zero manual source or generated edits, zero repairs. Isolated HTTP launch passed on port 8000. This measures a known example after engineering intervention. Independent developer adoption remains unmeasured.
+
+## Phase 12 | Stateful migration and release review
+
+[CI at c44ca76](https://github.com/chinmaykapkar/reposhift/actions/runs/50853042387) ran reposhift migrate fixtures/inventory --goal flask-to-fastapi --out runs/inventory in six seconds with images ready. The health response broke despite matching status. One tuple repair took 14/15 to 15/15. Fresh patch replay matched 15/15 and pytest -q runs/inventory/tests passed. No input edits during migration. The two-module adapter and scenario were authored for this example. Human, one-prompt and outside adoption timings remain unavailable.
+
+[Comparison protocol](docs/inventory.md) and [offline walkthrough](docs/inventory.html). Recommended High for engine and oracle changes, Medium for CI and browser tests, Low for documentation. [FILL IN: original session prompt, actual model and effort]. Added private data guidance, ignore rules, pinned Actions and MIT terms for original code. Pattern checks are limited and cannot certify absence of sensitive data.

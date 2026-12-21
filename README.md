@@ -6,7 +6,19 @@ A cart reaches the $30 discount threshold. Yesterday it cost $29 after shipping.
 
 **RepoShift is an installable Python CLI for checking API behavior across upgrades.** Save two stable sets of replies from your existing tests. Check every proposed change against them. Get a case name, the field that changed and an exit code your CI job can enforce.
 
-[Add to pytest](docs/pytest-integration.md) | [Use JSON files](docs/using-reposhift.md) | [Watch the migration](#watch-the-checkout-recover) | [Judge guide](docs/judge-guide.md) | [Verified build](https://github.com/chinmaykapkar/reposhift/actions/runs/50668000569)
+[Add to pytest](docs/pytest-integration.md) | [Use JSON files](docs/using-reposhift.md) | [Watch the migration](#watch-the-checkout-recover) | [Judge guide](docs/judge-guide.md) | [Verified build](https://github.com/chinmaykapkar/reposhift/actions/runs/50853042387)
+
+## Can an upgrade pass every status check and break a client?
+
+[Open the three-minute tour locally](docs/inventory.html) after cloning. [Read the benchmark](docs/inventory.md) or [inspect the CI run](https://github.com/chinmaykapkar/reposhift/actions/runs/50853042387).
+
+**8 routes → 15 status matches → 1 broken JSON response → 1 repair → 15 verified matches.**
+
+The inventory example reserves three of eight units, rejects a second reservation for six, and proves that five remain. Try the preview without starting Docker.
+
+```sh
+uv run --locked reposhift migrate fixtures/inventory --goal flask-to-fastapi --plan
+```
 
 ## Already using pytest?
 
@@ -220,7 +232,7 @@ $env:REPOSHIFT_TARGET_IMAGE = docker image inspect reposhift-fastapi:local --for
 ## Where it stops
 
 - **Static inspection** maps local imports, cycles and Flask routes. Dynamic registration, database access, sessions and blueprints need review.
-- **Application execution** is restricted to reviewed single-file fixtures. Greeting, checkout and the pinned Docker Awesome Compose Flask app migrate. An unstable UUID example stops before rewriting. Arbitrary production apps are outside the current demo.
+- **Application execution** is restricted to reviewed fixtures including one two-module SQLite scenario. Greeting, checkout and the pinned Docker Awesome Compose Flask app migrate. An unstable UUID example stops before rewriting. Arbitrary production apps are outside the current demo.
 - **Repair** is deterministic and handles one observed response pattern. Unknown changes, a repeated failure, lack of progress or three repairs stop the loop. A matching sample cannot prove every input works.
 - **Migration exit codes** are `0` for verified patch replay, `1` for unresolved drift and `2` for an incomplete or blocked run. Keep raw run files private.
 
@@ -235,3 +247,7 @@ Have a framework quirk that broke your migration? Turn it into a small synthetic
 If this catches a migration risk you recognize, **star RepoShift** and share the smallest example you wish your team had tested.
 
 [Architecture and guardrails](AGENTS.md) &middot; [How Codex helped](CODEX_EVIDENCE_PACK.md) &middot; [Engineering log](EVIDENCE_PACK.md) &middot; [CI workflow](.github/workflows/deploy.yml)
+
+## License and data
+
+Original RepoShift code uses the [MIT license](LICENSE). The [Docker sample](fixtures/awesome_compose/README.md) retains its upstream CC0 terms. See [private data handling](SECURITY.md).

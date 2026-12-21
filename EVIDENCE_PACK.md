@@ -193,3 +193,9 @@ High recommended for state isolation and coverage. Use an eight-route synthetic 
 
 ## 027 | Implement and test
 High recommended. The initial inventory unit test failed at unsupported initialization. Static analysis blocked SQLite and four writes. Added digest-specific handling, dependency verification and 15 ordered requests. Corrected import ordering, digest and the sandbox-only execution annotation after lint. dev.cmd run --locked pytest -q passed 78, skipped three Docker cases. Ruff check and format --check passed across 51 files. Local pattern review of 335 Git objects and tracked plus nonignored files found no matches. Docker evidence pending.
+
+## 028 | Verify, demonstrate and review
+
+[CI at c44ca76](https://github.com/chinmaykapkar/reposhift/actions/runs/50853042387) ran reposhift migrate fixtures/inventory --goal flask-to-fastapi --out runs/inventory in six seconds with images ready. The health response broke despite matching status. One tuple repair took 14/15 to 15/15. Fresh patch replay matched 15/15 and pytest -q runs/inventory/tests passed. No input edits during migration. The two-module adapter and scenario were authored for this example. Human, one-prompt and outside adoption timings remain unavailable.
+
+[Comparison protocol](docs/inventory.md) and [offline walkthrough](docs/inventory.html). Recommended High for engine and oracle changes, Medium for CI and browser tests, Low for documentation. [FILL IN: original session prompt, actual model and effort]. Added private data guidance, ignore rules, pinned Actions and MIT terms for original code. Pattern checks are limited and cannot certify absence of sensitive data.

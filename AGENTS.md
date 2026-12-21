@@ -129,3 +129,5 @@ The migration and replay commands above are implemented. The reviewed Docker Awe
 ## Phase 12 inventory
 
 Only the pinned fixtures/inventory pair can use the ordered write scenario. Preserve static warnings for other database and write apps. Review both module digests and all 15 expected statuses. Each run starts with an empty tmpfs database. Use dev.cmd run --locked reposhift migrate fixtures/inventory --goal flask-to-fastapi --plan before preparing both Docker images. Run the private workflow inventory step for full replay. Never send real data or put the ledger in the Pages demo.
+
+The local three-minute tour is docs/inventory.html. Check it with tools/check_dashboard.py. Keep it outside Pages. Pin Actions by reviewed commit. Keep LICENSE and the Docker sample's CC0 attribution distinct.
